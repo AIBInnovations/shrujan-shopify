@@ -2311,76 +2311,10 @@ html.sj-pre .dh__strip {
 .hst__card--1 { left: 80.4%; top: 2.3cqw; width: 17%; }
 .hst__card--3 { left: 80.6%; top: 37.5cqw; width: 16.8%; }
 
-/* the Rolex Award, as a plaque: the year in a gold laurel, the award and
-   the laureate under it; sized by its own width */
+/* the Rolex Award: Chanda Shroff's 2006 certificate, linked to rolex.org */
 .hst__award {
-  container-type: inline-size;
-}
-
-.hst__award-in {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 11cqw 9cqw 12cqw;
-  border-radius: var(--radius);
-  background: radial-gradient(120% 85% at 50% 22%, #4a4a4b 0%, #2f2f30 58%, #262627 100%);
-  text-align: center;
-  color: #ccbe9e;
-}
-
-.hst__award-in::before {
-  content: '';
-  position: absolute;
-  inset: 4cqw;
-  border: 1px solid rgba(204, 190, 158, 0.38);
-  border-radius: var(--radius);
-  pointer-events: none;
-}
-
-.hst__award-seal {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 74cqw;
-  aspect-ratio: 1;
-}
-
-.hst__laurel {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  color: #ccbe9e;
-}
-
-.hst__award-seal b {
-  margin-top: 3cqw;
-  font: 400 11.5cqw / 1 var(--font-display);
-  letter-spacing: 0.02em;
-  color: #e4dcc6;
-}
-
-.hst__award-name {
-  margin-top: 4cqw;
-  font: 400 8.2cqw / 1.22 var(--font-display);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #e4dcc6;
-}
-
-.hst__award-rule {
   display: block;
-  width: 12cqw;
-  height: 1px;
-  margin: 5cqw 0 4.4cqw;
-  background: rgba(204, 190, 158, 0.6);
-}
-
-.hst__award-who {
-  font: 400 6.6cqw / 1.35 var(--font-sans);
-  letter-spacing: 0.04em;
-  color: rgba(228, 220, 198, 0.85);
+  border-radius: var(--radius);
 }
 
 /* the head: title, rule, lines, the way on */
