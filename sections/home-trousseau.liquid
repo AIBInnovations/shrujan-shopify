@@ -145,6 +145,7 @@
     {%- assign taken = 0 %}
     {%- for product in tab_src %}
     {%- if taken >= 5 %}{% break %}{% endif %}
+    {%- unless product.available -%}{%- continue -%}{%- endunless -%}
     {%- assign occasion = product.metafields.shrujan.occasion.value %}
     {%- if tab_takes_all or occasion == group %}
     {%- liquid

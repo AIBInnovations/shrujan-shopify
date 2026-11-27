@@ -1,0 +1,66 @@
+{%- render 'section-design', section: section -%}
+
+{%- comment -%}
+  The heritage strip on its own (2026-11-27): the captioned photographs of
+  Kutch's makers, villages, crafts and land that used to run under the hero
+  film now sit after the Shrujan story (the client asked for it after the Kaki
+  section). Same markup and look as before (assets/sj-home.css .dh__strip);
+  the drift and drag come from sj-home.js, which finds the strip wherever it
+  is on the page. Tiles are blocks; with none added, the defaults below show.
+{%- endcomment -%}
+{%- liquid
+  assign tile_defaults = 'The Shrujan campus|Place|/pages/visit-experience|visit-banni.webp|Craftswomen embroidering together at the Shrujan campus^The People of Shrujan|People|/pages/the-shrujan-story|journal-10.webp|A craftswoman beside a finished embroidered panel^Ajrakh Block Print|Craft|/pages/video|visit-ajrakhpur.webp|A printer working a block along a long table of cloth^The Rann of Kutch|Place|/pages/visit-experience|kutch-rann.webp|Camels on the salt flat of the Rann of Kutch^Continuity of Craft|Heritage|/pages/the-shrujan-story|story-continuity.webp|A younger embroiderer learning the craft^Kutch weaving|Craft|/pages/video|bottom-left.webp|Master weaver working threads at his handloom^The exhibition hall|Heritage|/pages/the-shrujan-story|journal-7.webp|Craftswomen seated in the exhibition hall, textiles hung on the walls^Dignity and Respect|People|/pages/the-shrujan-story|story-dignity.webp|A craftswoman beside her embroidery^Pottery|Craft|/pages/video|lldc-studio.webp|A potter throwing a vessel on the wheel in the LLDC crafts studio^Lakhpat|Place|/pages/visit-experience|visit-lakhpat.webp|The walled fort at Lakhpat above the salt flat^The LLDC galleries|Museum|/pages/lldc|lldc-gallery-3.webp|A curved gallery of Kutchi costume under museum lighting^From the archive|Archive|/pages/the-shrujan-story|journal-3.webp|A craftswoman bent over her embroidery frame' | split: '^'
+  assign tiles = section.blocks | where: 'type', 'tile'
+-%}
+<section class="home-strip" aria-label="{{ section.settings.strip_label | escape }}">
+  <div class="dh__strip" aria-label="{{ section.settings.strip_label | escape }}">
+    <div class="dh__track">
+      <ul class="dh__list">
+        {%- if tiles.size > 0 -%}
+          {%- for b in tiles -%}
+            {%- liquid
+              if b.settings.image != blank
+                assign t_img = b.settings.image | image_url: width: 640
+                assign t_alt = b.settings.alt | default: b.settings.image.alt | default: b.settings.label
+              else
+                assign t_img = b.settings.asset | default: 'visit-banni.webp' | asset_url
+                assign t_alt = b.settings.alt | default: b.settings.label
+              endif
+            -%}
+            <li class="dh__tile" {{ b.shopify_attributes }}><a href="{{ b.settings.link | escape }}" draggable="false"><span class="dh__tmedia"><img src="{{ t_img }}" alt="{{ t_alt | escape }}" loading="lazy"><span class="dh__tname"><span class="dh__kicker">{{ b.settings.kicker | escape }}</span><span class="dh__tlabel">{{ b.settings.label | escape }}</span></span></span></a></li>
+          {%- endfor -%}
+        {%- else -%}
+          {%- for d in tile_defaults -%}
+            {%- assign t = d | split: '|' -%}
+            <li class="dh__tile"><a href="{{ t[2] }}" draggable="false"><span class="dh__tmedia"><img src="{{ t[3] | asset_url }}" alt="{{ t[4] | escape }}" loading="lazy"><span class="dh__tname"><span class="dh__kicker">{{ t[1] | escape }}</span><span class="dh__tlabel">{{ t[0] | escape }}</span></span></span></a></li>
+          {%- endfor -%}
+        {%- endif -%}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Home — Heritage strip",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "strip_label", "label": "Name read out to screen readers", "default": "The heritage of Kutch" }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Photograph",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Photograph" },
+        { "type": "text", "id": "asset", "label": "Or theme image file", "default": "kutch-rann.webp" },
+        { "type": "text", "id": "kicker", "label": "Small word above", "default": "Place" },
+        { "type": "text", "id": "label", "label": "Caption", "default": "The Rann of Kutch" },
+        { "type": "text", "id": "link", "label": "Link", "default": "/pages/visit-experience" },
+        { "type": "text", "id": "alt", "label": "Description" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Home — Heritage strip" } ]
+}
+{% endschema %}

@@ -164,6 +164,12 @@
           "settings": {
             "collection": "stoles"
           }
+        },
+        "collection_kurta": {
+          "type": "collection",
+          "settings": {
+            "collection": "kurta"
+          }
         }
       },
       "block_order": [
@@ -188,6 +194,7 @@
         "c8",
         "c9",
         "c10",
+        "collection_kurta",
         "c11"
       ],
       "settings": {
@@ -919,7 +926,7 @@
             "copy": "Kutch is a land of vast landscapes, living traditions and quiet beauty. A journey here is shaped as much by the people you meet as by the places you see. Craft, music, food and everyday life are deeply connected, offering a glimpse into cultures that continue to evolve while remaining rooted.\nThrough thoughtfully designed journeys, visitors can explore Kutch in a way that goes beyond sightseeing — spending time with artisan communities, understanding their environments and experiencing the region at a slower pace. For many, the journey becomes not only a travel experience but a personal one.",
             "points": "Craft villages & workshops\nThe LLDC museum\nPalaces, port towns, the Rann",
             "cta_label": "Plan Your Trip",
-            "cta_link": "https:\/\/www.craftandculturejourneys.com\/"
+            "cta_link": "https://www.craftandculturejourneys.com/"
           }
         },
         "b3": {
@@ -940,7 +947,7 @@
             "where": "Ajrakhpur · 20 min from Bhuj",
             "name": "LLDC Museum",
             "copy": "The Living & Learning Design Centre — galleries, archive and teaching studios.",
-            "link": "\/pages\/lldc",
+            "link": "/pages/lldc",
             "go_label": "Read more"
           }
         },
@@ -967,11 +974,11 @@
         "b7": {
           "type": "stop",
           "settings": {
-            "asset": "visit-banni.webp",
-            "image_alt": "Artisan women embroidering together at the centre",
+            "asset": "kutch-rann.webp",
+            "image_alt": "Camels grazing on the open grassland of northern Kutch",
             "where": "Northern Kutch",
             "name": "The Banni Villages",
-            "copy": "Suf, Mutava and Jat embroidery, in the grasslands the stitches are named after."
+            "copy": "Soof, Mutava and Jat embroidery, in the grasslands the stitches are named after."
           }
         },
         "b8": {
@@ -1079,7 +1086,7 @@
           "settings": {
             "asset": "frame-r2t24.webp",
             "image_alt": "Densely hand-embroidered heritage textile in crimson and gold",
-            "link": "\/pages\/studio-heritage",
+            "link": "/pages/studio-heritage",
             "name": "Heritage",
             "copy": "Heirloom textiles that carry the depth and detail of Kutch’s craft traditions. Each piece is made with exceptional skill and intended to be collected, preserved and passed on.",
             "note": "Available by enquiry.",
@@ -1089,7 +1096,7 @@
         "b2": {
           "type": "strand",
           "settings": {
-            "link": "\/pages\/studio-avinya",
+            "link": "/pages/studio-avinya",
             "asset": "story-origin-3.webp",
             "image_alt": "Craftswomen of Kutch working together on embroidery",
             "name": "Avinya",
@@ -1100,7 +1107,7 @@
         "b3": {
           "type": "strand",
           "settings": {
-            "link": "\/pages\/studio-gifting",
+            "link": "/pages/studio-gifting",
             "asset": "sj-jat-garasiya-party-bag-1.webp",
             "image_alt": "Hand-embroidered Jat Garasiya party bag",
             "name": "Gifting & Collaborations",
@@ -1112,26 +1119,26 @@
           "type": "row",
           "settings": {
             "asset": "sj-black-pakko-hand-embroidered-kanchli-1.webp",
-            "image_alt": "Model in a dark embroidered kanchli with a black silk drape",
-            "craft": "Aabhla · Kutch",
-            "name": "The Kanchli, reworked",
-            "copy": "The Kutchi bodice cut for a modern silhouette, the mirror-work kept exactly as it has always been stitched.",
+            "image_alt": "Model in a dark embroidered kanchli blouse with a black silk drape",
+            "craft": "Kanchli blouse · Kutch",
+            "name": "The Kanchli blouse, reworked",
+            "copy": "The Kutchi kanchli blouse, cut for a modern silhouette, with the mirror-work kept exactly as it has always been stitched.",
             "facts": "Hand-embroidered\nMirror-work",
             "link_label": "Enquire about this piece",
-            "link": "mailto:marketing@shrujan.com?subject=Studio%20enquiry%20%E2%80%94%20The%20Kanchli%2C%20reworked"
+            "link": "mailto:marketing@shrujan.com?subject=Studio%20enquiry%20%E2%80%94%20The%20Kanchli%20blouse%2C%20reworked"
           }
         },
         "b5": {
           "type": "row",
           "settings": {
             "asset": "sj-dupatta-copy-2-1.webp",
-            "image_alt": "Blue and orange bandhani dupatta over an ivory kurta",
-            "craft": "Bandhani · Kutch",
-            "name": "Bandhani, tied by hand",
-            "copy": "Points tied one at a time before the cloth ever meets dye. The pattern only reveals itself when the knots come loose, and no two lengths finish alike.",
-            "facts": "Tied by hand",
+            "image_alt": "Black hand-embroidered dupatta with a woven gold border, worn over an ivory kurta",
+            "craft": "Dupatta · Kutch",
+            "name": "A dupatta, embroidered by hand",
+            "copy": "Small motifs embroidered by hand across a black ground, finished with a woven gold border. Each one is stitched separately, so no two dupattas are quite alike.",
+            "facts": "Hand-embroidered\nWoven border",
             "link_label": "Enquire about this piece",
-            "link": "mailto:marketing@shrujan.com?subject=Studio%20enquiry%20%E2%80%94%20Bandhani%2C%20tied%20by%20hand"
+            "link": "mailto:marketing@shrujan.com?subject=Studio%20enquiry%20%E2%80%94%20A%20dupatta%2C%20embroidered%20by%20hand"
           }
         },
         "b6": {
@@ -1139,12 +1146,12 @@
           "settings": {
             "asset": "sj-green-hand-woven-top-1.webp",
             "image_alt": "Model in a green embroidered shirt",
-            "craft": "Suf · Kutch",
-            "name": "Suf, counted from the reverse",
-            "copy": "Suf is worked from the back of the cloth, counted thread by thread, with no pattern ever drawn. The embroiderer holds the whole geometry in her head.",
+            "craft": "Soof · Kutch",
+            "name": "Soof, counted from the reverse",
+            "copy": "Soof is worked from the back of the cloth, counted thread by thread, with no pattern ever drawn. The embroiderer holds the whole geometry in her head.",
             "facts": "Counted thread\nNo pattern drawn",
             "link_label": "Enquire about this piece",
-            "link": "mailto:marketing@shrujan.com?subject=Studio%20enquiry%20%E2%80%94%20Suf%2C%20counted%20from%20the%20reverse"
+            "link": "mailto:marketing@shrujan.com?subject=Studio%20enquiry%20%E2%80%94%20Soof%2C%20counted%20from%20the%20reverse"
           }
         },
         "b7": {
@@ -1181,7 +1188,7 @@
           "type": "strand",
           "settings": {
             "label": "Heritage",
-            "link": "\/pages\/studio-heritage",
+            "link": "/pages/studio-heritage",
             "current": true
           }
         },
@@ -1189,7 +1196,7 @@
           "type": "strand",
           "settings": {
             "label": "Avinya",
-            "link": "\/pages\/studio-avinya",
+            "link": "/pages/studio-avinya",
             "current": false
           }
         },
@@ -1197,7 +1204,7 @@
           "type": "strand",
           "settings": {
             "label": "Gifting & Collaborations",
-            "link": "\/pages\/studio-gifting",
+            "link": "/pages/studio-gifting",
             "current": false
           }
         },
@@ -1322,7 +1329,7 @@
           "type": "strand",
           "settings": {
             "label": "Heritage",
-            "link": "\/pages\/studio-heritage",
+            "link": "/pages/studio-heritage",
             "current": false
           }
         },
@@ -1330,7 +1337,7 @@
           "type": "strand",
           "settings": {
             "label": "Avinya",
-            "link": "\/pages\/studio-avinya",
+            "link": "/pages/studio-avinya",
             "current": true
           }
         },
@@ -1338,7 +1345,7 @@
           "type": "strand",
           "settings": {
             "label": "Gifting & Collaborations",
-            "link": "\/pages\/studio-gifting",
+            "link": "/pages/studio-gifting",
             "current": false
           }
         },
@@ -1439,7 +1446,7 @@
           "type": "strand",
           "settings": {
             "label": "Heritage",
-            "link": "\/pages\/studio-heritage",
+            "link": "/pages/studio-heritage",
             "current": false
           }
         },
@@ -1447,7 +1454,7 @@
           "type": "strand",
           "settings": {
             "label": "Avinya",
-            "link": "\/pages\/studio-avinya",
+            "link": "/pages/studio-avinya",
             "current": false
           }
         },
@@ -1455,7 +1462,7 @@
           "type": "strand",
           "settings": {
             "label": "Gifting & Collaborations",
-            "link": "\/pages\/studio-gifting",
+            "link": "/pages/studio-gifting",
             "current": true
           }
         },

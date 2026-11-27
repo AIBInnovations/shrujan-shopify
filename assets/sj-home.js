@@ -386,7 +386,8 @@
   else document.addEventListener('sj:revealed', begin, { once: true });
 
   /* ---- the collections strip: an endless drift, a drag with a throw ---- */
-  var strip = root.querySelector('.dh__strip');
+  // the strip has its own section after the Shrujan story now (sections/home-strip)
+  var strip = root.querySelector('.dh__strip') || document.querySelector('.dh__strip');
   if (!strip) return;
   var track = strip.querySelector('.dh__track');
   var list = strip.querySelector('.dh__list');

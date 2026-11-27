@@ -161,7 +161,7 @@
   var search = make(
     '<div class="sjs" role="dialog" aria-modal="true" aria-label="Search Shrujan" hidden>' +
       '<div class="sjs__scrim" data-close></div>' +
-      '<div class="sjs__panel"><div class="sjs__in">' +
+      '<div class="sjs__panel" data-lenis-prevent><div class="sjs__in">' +
         '<form class="sjs__bar" action="/search" method="get" role="search">' + ic('magnifying-glass') +
           '<input class="sjs__input" type="search" name="q" placeholder="Search kanchlis, stoles, ajrakh, bags…" autocomplete="off" spellcheck="false" aria-label="Search the store">' +
           '<input type="hidden" name="type" value="product">' +
@@ -243,11 +243,26 @@
     sIdle.hidden = true;
     sStatus.textContent = 'Looking…';
     ctrl = window.AbortController ? new AbortController() : null;
+    var sig = ctrl ? ctrl.signal : undefined;
+    var getJSON = function (url) {
+      return fetch(url, { signal: sig, headers: { Accept: 'application/json' } })
+        .then(function (res) { if (!res.ok) throw new Error(res.status); return res.json(); });
+    };
     var url = '/search/suggest.json?q=' + encodeURIComponent(q) +
       '&resources[type]=product,collection,page&resources[limit]=8&resources[options][unavailable_products]=last';
-    fetch(url, { signal: ctrl ? ctrl.signal : undefined, headers: { Accept: 'application/json' } })
-      .then(function (res) { if (!res.ok) throw new Error(res.status); return res.json(); })
-      .then(function (data) { render(q, data); })
+    /* Pieces come from the full search (the search page's own engine, through
+       templates/search.quick.liquid). Shopify's predictive index ignores some
+       short words: "qlo" returned its default list while the search page found
+       all nine Qlo bags. The predictive call still supplies collections and
+       pages, and its products are the fallback if the full search fails. */
+    var full = getJSON('/search?type=product&view=quick&q=' + encodeURIComponent(q))
+      .then(function (d) { return d && d.products; }, function (e) { if (e && e.name === 'AbortError') throw e; return null; });
+    Promise.all([getJSON(url), full])
+      .then(function (both) {
+        var data = both[0] || {}, prods = both[1];
+        if (prods && prods.length && data.resources && data.resources.results) data.resources.results.products = prods;
+        render(q, data);
+      })
       .catch(function (e) {
         if (e && e.name === 'AbortError') return;
         sRes.hidden = true;

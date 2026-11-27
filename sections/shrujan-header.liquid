@@ -136,7 +136,7 @@
             <span class="nav-panel__orn" aria-hidden="true"></span>
             <div class="nav-panel__inner">
               <a class="navlead" href="/pages/the-shrujan-story">
-                <img src="{% if section.settings.story_lead_img %}{{ section.settings.story_lead_img | image_url: width: 800 }}{% else %}{{ 'story-chanda.webp' | asset_url }}{% endif %}" alt="" loading="lazy" style="object-position: center 15%">
+                <span class="navlead__media"><img src="{% if section.settings.story_lead_img %}{{ section.settings.story_lead_img | image_url: width: 900 }}{% else %}{{ 'sj-story-craftswoman.webp' | asset_url }}{% endif %}" width="{% if section.settings.story_lead_img %}{{ section.settings.story_lead_img.width }}{% else %}1500{% endif %}" height="{% if section.settings.story_lead_img %}{{ section.settings.story_lead_img.height }}{% else %}1000{% endif %}" alt="" loading="lazy"></span>
                 <span class="navlead__scrim" aria-hidden="true"></span>
                 <span class="navlead__body">
                   <span class="navlead__eyebrow">{{ section.settings.story_lead_eyebrow }}</span>
@@ -157,14 +157,14 @@
                   </li>
                   <li>
                     <a href="/pages/the-shrujan-story#values">
-                      <span class="navthumbs__media"><img src="{{ 'story-dignity.webp' | asset_url }}" alt="" loading="lazy"></span>
+                      <span class="navthumbs__media"><img src="{{ 'story-dignity.webp' | asset_url }}" alt="" loading="lazy" style="object-position: 72% 40%"></span>
                       <span class="navthumbs__text"><span class="navthumbs__label">Philosophy &amp; Values</span><span class="navthumbs__sub">What we hold to</span></span>
                       <i class="sj-i sj-i--arrow-right ms navthumbs__go" style="font-size:15px" aria-hidden="true"></i>
                     </a>
                   </li>
                   <li>
                     <a href="/pages/the-shrujan-story#people">
-                      <span class="navthumbs__media"><img src="{{ 'story-ami.webp' | asset_url }}" alt="" loading="lazy"></span>
+                      <span class="navthumbs__media"><img src="{{ 'story-ami.webp' | asset_url }}" alt="" loading="lazy" style="object-position: 50% 22%"></span>
                       <span class="navthumbs__text"><span class="navthumbs__label">The People of Shrujan</span><span class="navthumbs__sub">Hands, and names</span></span>
                       <i class="sj-i sj-i--arrow-right ms navthumbs__go" style="font-size:15px" aria-hidden="true"></i>
                     </a>
@@ -184,7 +184,7 @@
               <div class="navcol navcol--featured">
                 <p class="navcol__group">Featured</p>
                 <a class="navfeat" href="/pages/the-shrujan-story#people">
-                  <span class="navfeat__media"><img src="{% if section.settings.story_feat_img %}{{ section.settings.story_feat_img | image_url: width: 600 }}{% else %}{{ 'story-continuity.webp' | asset_url }}{% endif %}" alt="A younger embroiderer learning at the frame" loading="lazy"></span>
+                  <span class="navfeat__media"><img src="{% if section.settings.story_feat_img %}{{ section.settings.story_feat_img | image_url: width: 600 }}{% else %}{{ 'story-continuity.webp' | asset_url }}{% endif %}" width="{% if section.settings.story_feat_img %}{{ section.settings.story_feat_img.width }}{% else %}1600{% endif %}" height="{% if section.settings.story_feat_img %}{{ section.settings.story_feat_img.height }}{% else %}900{% endif %}" alt="Women of three generations embroidering together" loading="lazy"></span>
                   <span class="navfeat__title">{{ section.settings.story_feat_title }}</span>
                   <span class="navfeat__sub">{{ section.settings.story_feat_sub }}</span>
                   <span class="navfeat__cta">{{ section.settings.story_feat_cta }}<i class="sj-i sj-i--arrow-right ms" style="font-size:14px" aria-hidden="true"></i></span>
@@ -202,7 +202,7 @@
             <span class="nav-panel__orn" aria-hidden="true"></span>
             <div class="nav-panel__inner">
               <a class="navlead" href="/pages/shop-shrujan">
-                <img src="{% if section.settings.shop_lead_img %}{{ section.settings.shop_lead_img | image_url: width: 800 }}{% else %}{{ 'shop-hero.webp' | asset_url }}{% endif %}" alt="" loading="lazy">
+                <span class="navlead__media"><img src="{% if section.settings.shop_lead_img %}{{ section.settings.shop_lead_img | image_url: width: 900 }}{% else %}{{ 'shop-hero.webp' | asset_url }}{% endif %}" width="{% if section.settings.shop_lead_img %}{{ section.settings.shop_lead_img.width }}{% else %}1600{% endif %}" height="{% if section.settings.shop_lead_img %}{{ section.settings.shop_lead_img.height }}{% else %}809{% endif %}" alt="" loading="lazy"></span>
                 <span class="navlead__scrim" aria-hidden="true"></span>
                 <span class="navlead__body">
                   <span class="navlead__eyebrow">{{ section.settings.shop_lead_eyebrow }}</span>
@@ -221,16 +221,34 @@
                       <i class="sj-i sj-i--arrow-right ms navthumbs__go" style="font-size:15px" aria-hidden="true"></i>
                     </a>
                   </li>
+                  {%- liquid
+                    comment
+                      The Nov 2026 kurtas live in the "kurta" collection. Its row appears
+                      by itself once that collection is on the Online Store channel;
+                      until then Liquid sees it as empty and the row stays out.
+                    endcomment
+                    assign kurta_col = collections['kurta']
+                    assign kurta_img = kurta_col.products.first.featured_image
+                  -%}
+                  {%- if kurta_col.products_count > 0 %}
+                  <li>
+                    <a href="/pages/shop-shrujan?c=kurta">
+                      <span class="navthumbs__media">{% if kurta_img %}<img src="{{ kurta_img | image_url: width: 200 }}" alt="" loading="lazy" style="object-position: 50% 22%">{% endif %}</span>
+                      <span class="navthumbs__text"><span class="navthumbs__label">Kurtas</span><span class="navthumbs__sub">Hand-embroidered, new in</span></span>
+                      <i class="sj-i sj-i--arrow-right ms navthumbs__go" style="font-size:15px" aria-hidden="true"></i>
+                    </a>
+                  </li>
+                  {%- endif %}
                   <li>
                     <a href="/pages/shop-shrujan?c=tops-1">
                       <span class="navthumbs__media"><img src="{{ 'sj-green-hand-woven-top-1.webp' | asset_url }}" alt="" loading="lazy"></span>
-                      <span class="navthumbs__text"><span class="navthumbs__label">Kurtas &amp; Tops</span><span class="navthumbs__sub">Everyday handloom</span></span>
+                      <span class="navthumbs__text"><span class="navthumbs__label">{% if kurta_col.products_count > 0 %}Tops{% else %}Kurtas &amp; Tops{% endif %}</span><span class="navthumbs__sub">Everyday handloom</span></span>
                       <i class="sj-i sj-i--arrow-right ms navthumbs__go" style="font-size:15px" aria-hidden="true"></i>
                     </a>
                   </li>
                   <li>
                     <a href="/pages/shop-shrujan?c=dresses">
-                      <span class="navthumbs__media"><img src="{{ 'sj-hand-block-printed-dress-1.webp' | asset_url }}" alt="" loading="lazy"></span>
+                      <span class="navthumbs__media"><img src="{{ 'sj-khadi-hand-woven-dress-1.webp' | asset_url }}" alt="" loading="lazy"></span>
                       <span class="navthumbs__text"><span class="navthumbs__label">Dresses</span><span class="navthumbs__sub">Long, easy cuts</span></span>
                       <i class="sj-i sj-i--arrow-right ms navthumbs__go" style="font-size:15px" aria-hidden="true"></i>
                     </a>
@@ -251,7 +269,7 @@
               <div class="navcol navcol--featured">
                 <p class="navcol__group">Featured</p>
                 <a class="navfeat" href="/pages/video">
-                  <span class="navfeat__media"><img src="{% if section.settings.shop_feat_img %}{{ section.settings.shop_feat_img | image_url: width: 600 }}{% else %}{{ 'craft-hero.webp' | asset_url }}{% endif %}" alt="Embroiderers of Kutch working together outside their village" loading="lazy"></span>
+                  <span class="navfeat__media"><img src="{% if section.settings.shop_feat_img %}{{ section.settings.shop_feat_img | image_url: width: 600 }}{% else %}{{ 'craft-hero.webp' | asset_url }}{% endif %}" width="{% if section.settings.shop_feat_img %}{{ section.settings.shop_feat_img.width }}{% else %}1600{% endif %}" height="{% if section.settings.shop_feat_img %}{{ section.settings.shop_feat_img.height }}{% else %}900{% endif %}" alt="Embroiderers of Kutch working together outside their village" loading="lazy"></span>
                   <span class="navfeat__title">{{ section.settings.shop_feat_title }}</span>
                   <span class="navfeat__sub">{{ section.settings.shop_feat_sub }}</span>
                   <span class="navfeat__cta">{{ section.settings.shop_feat_cta }}<i class="sj-i sj-i--arrow-right ms" style="font-size:14px" aria-hidden="true"></i></span>
@@ -269,7 +287,7 @@
             <span class="nav-panel__orn" aria-hidden="true"></span>
             <div class="nav-panel__inner">
               <a class="navlead" href="/pages/studio-collection">
-                <img src="{% if section.settings.studio_lead_img %}{{ section.settings.studio_lead_img | image_url: width: 800 }}{% else %}{{ 'story-origin-3.webp' | asset_url }}{% endif %}" alt="" loading="lazy">
+                <span class="navlead__media"><img src="{% if section.settings.studio_lead_img %}{{ section.settings.studio_lead_img | image_url: width: 900 }}{% else %}{{ 'journal-10.webp' | asset_url }}{% endif %}" width="{% if section.settings.studio_lead_img %}{{ section.settings.studio_lead_img.width }}{% else %}1200{% endif %}" height="{% if section.settings.studio_lead_img %}{{ section.settings.studio_lead_img.height }}{% else %}809{% endif %}" alt="" loading="lazy"></span>
                 <span class="navlead__scrim" aria-hidden="true"></span>
                 <span class="navlead__body">
                   <span class="navlead__eyebrow">{{ section.settings.studio_lead_eyebrow }}</span>
@@ -283,7 +301,7 @@
                 <ul class="navthumbs">
                   <li>
                     <a href="/pages/studio-heritage">
-                      <span class="navthumbs__media"><img src="{{ 'frame-r2t24.webp' | asset_url }}" alt="" loading="lazy"></span>
+                      <span class="navthumbs__media"><img src="{{ 'frame-r2t24.webp' | asset_url }}" alt="" loading="lazy" style="object-position: 50% 18%"></span>
                       <span class="navthumbs__text"><span class="navthumbs__label">Heritage</span><span class="navthumbs__sub">Living traditions</span></span>
                       <i class="sj-i sj-i--arrow-right ms navthumbs__go" style="font-size:15px" aria-hidden="true"></i>
                     </a>
@@ -317,7 +335,7 @@
               <div class="navcol navcol--featured">
                 <p class="navcol__group">Featured</p>
                 <a class="navfeat" href="/pages/the-shrujan-story#journal">
-                  <span class="navfeat__media"><img src="{% if section.settings.studio_feat_img %}{{ section.settings.studio_feat_img | image_url: width: 600 }}{% else %}{{ 'lldc-studio.webp' | asset_url }}{% endif %}" alt="The design studio at the Living &amp; Learning Design Centre" loading="lazy"></span>
+                  <span class="navfeat__media"><img src="{% if section.settings.studio_feat_img %}{{ section.settings.studio_feat_img | image_url: width: 600 }}{% else %}{{ 'journal-4.webp' | asset_url }}{% endif %}" width="{% if section.settings.studio_feat_img %}{{ section.settings.studio_feat_img.width }}{% else %}1200{% endif %}" height="{% if section.settings.studio_feat_img %}{{ section.settings.studio_feat_img.height }}{% else %}811{% endif %}" alt="Chanda Shroff looking over embroidered textiles with a visitor" loading="lazy"></span>
                   <span class="navfeat__title">{{ section.settings.studio_feat_title }}</span>
                   <span class="navfeat__sub">{{ section.settings.studio_feat_sub }}</span>
                   <span class="navfeat__cta">{{ section.settings.studio_feat_cta }}<i class="sj-i sj-i--arrow-right ms" style="font-size:14px" aria-hidden="true"></i></span>
@@ -343,7 +361,7 @@
             <span class="nav-panel__orn" aria-hidden="true"></span>
             <div class="nav-panel__inner">
               <a class="navlead" href="/pages/visit-experience">
-                <img src="{% if section.settings.visit_lead_img %}{{ section.settings.visit_lead_img | image_url: width: 800 }}{% else %}{{ 'visit-campus.webp' | asset_url }}{% endif %}" alt="" loading="lazy">
+                <span class="navlead__media"><img src="{% if section.settings.visit_lead_img %}{{ section.settings.visit_lead_img | image_url: width: 900 }}{% else %}{{ 'visit-lldc.webp' | asset_url }}{% endif %}" width="{% if section.settings.visit_lead_img %}{{ section.settings.visit_lead_img.width }}{% else %}1200{% endif %}" height="{% if section.settings.visit_lead_img %}{{ section.settings.visit_lead_img.height }}{% else %}800{% endif %}" alt="" loading="lazy"></span>
                 <span class="navlead__scrim" aria-hidden="true"></span>
                 <span class="navlead__body">
                   <span class="navlead__eyebrow">{{ section.settings.visit_lead_eyebrow }}</span>
@@ -371,7 +389,7 @@
                   </li>
                   <li>
                     <a href="/pages/video">
-                      <span class="navthumbs__media"><img src="{{ 'visit-ajrakhpur.webp' | asset_url }}" alt="" loading="lazy"></span>
+                      <span class="navthumbs__media"><img src="{{ 'visit-ajrakhpur.webp' | asset_url }}" alt="" loading="lazy" style="object-position: 72% 50%"></span>
                       <span class="navthumbs__text"><span class="navthumbs__label">The Craft Villages</span><span class="navthumbs__sub">Looms and print tables</span></span>
                       <i class="sj-i sj-i--arrow-right ms navthumbs__go" style="font-size:15px" aria-hidden="true"></i>
                     </a>
@@ -382,7 +400,7 @@
                 <p class="navcol__group">Plan your trip</p>
                 <ul class="navlinks">
                   <li><a href="/pages/visit-experience#places"><span>Where to go</span><i class="sj-i sj-i--arrow-right ms" style="font-size:15px" aria-hidden="true"></i></a></li>
-                  <li><a href="/pages/find-us">Find Us</a></li>
+                  <li><a href="/pages/find-us"><span>Find Us</span><i class="sj-i sj-i--arrow-right ms" style="font-size:15px" aria-hidden="true"></i></a></li>
                   <li><a href="/pages/visit-experience#plan"><span>How long to stay</span><i class="sj-i sj-i--arrow-right ms" style="font-size:15px" aria-hidden="true"></i></a></li>
                   <li><a href="/pages/lldc"><span>Living &amp; Learning Design Centre</span><i class="sj-i sj-i--arrow-right ms" style="font-size:15px" aria-hidden="true"></i></a></li>
                   <li><a href="/pages/video"><span>Craft Traditions</span><i class="sj-i sj-i--arrow-right ms" style="font-size:15px" aria-hidden="true"></i></a></li>
@@ -392,7 +410,7 @@
               <div class="navcol navcol--featured">
                 <p class="navcol__group">Featured</p>
                 <a class="navfeat" href="/pages/video#embroidery">
-                  <span class="navfeat__media"><img src="{% if section.settings.visit_feat_img %}{{ section.settings.visit_feat_img | image_url: width: 600 }}{% else %}{{ 'visit-banni.webp' | asset_url }}{% endif %}" alt="The Banni grasslands of northern Kutch" loading="lazy"></span>
+                  <span class="navfeat__media"><img src="{% if section.settings.visit_feat_img %}{{ section.settings.visit_feat_img | image_url: width: 600 }}{% else %}{{ 'kutch-rann.webp' | asset_url }}{% endif %}" width="{% if section.settings.visit_feat_img %}{{ section.settings.visit_feat_img.width }}{% else %}1600{% endif %}" height="{% if section.settings.visit_feat_img %}{{ section.settings.visit_feat_img.height }}{% else %}1068{% endif %}" alt="Camels grazing on the open grassland of northern Kutch" loading="lazy"></span>
                   <span class="navfeat__title">{{ section.settings.visit_feat_title }}</span>
                   <span class="navfeat__sub">{{ section.settings.visit_feat_sub }}</span>
                   <span class="navfeat__cta">{{ section.settings.visit_feat_cta }}<i class="sj-i sj-i--arrow-right ms" style="font-size:14px" aria-hidden="true"></i></span>
@@ -1010,7 +1028,7 @@
       "type": "text",
       "id": "visit_feat_sub",
       "label": "Subtitle",
-      "default": "Where Suf, Mutava and Jat come from"
+      "default": "Where Soof, Mutava and Jat come from"
     },
     {
       "type": "text",

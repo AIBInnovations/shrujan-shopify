@@ -11,7 +11,7 @@
 {%- liquid
   assign s = section.settings
   assign link = s.cta_link | default: '/pages/find-us'
-  assign list = 'Bhujodi|The campus~LLDC Museum|Ajrakhpur~Bhuj Airport|Kutch~Ahmedabad|Navrangpura~Mumbai|Jogeshwari~Delhi|Vasant Kunj'
+  assign list = 'Bhujodi|The campus~LLDC Museum|Ajrakhpur~Bhuj Airport|Kutch~The Villa|Sedata, Bhuj~Ahmedabad|Navrangpura~Mumbai|Jogeshwari~Delhi|Vasant Kunj'
   if section.blocks.size > 0
     assign list = ''
     for b in section.blocks
@@ -52,7 +52,7 @@
       "type": "text",
       "id": "title_1",
       "label": "Title, first line",
-      "default": "Six stores,"
+      "default": "Seven stores,"
     },
     {
       "type": "text",
@@ -80,7 +80,7 @@
     },
     {
       "type": "paragraph",
-      "content": "Add store blocks to set the stops along the thread yourself; with none, the six Shrujan stores show."
+      "content": "Add store blocks to set the stops along the thread yourself; with none, the seven Shrujan stores show."
     }
   ],
   "blocks": [

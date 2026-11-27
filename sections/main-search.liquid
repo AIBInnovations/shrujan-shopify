@@ -153,7 +153,7 @@
           {%- endif %}
         <div class="store-grid" data-reveal-child>
           {%- for item in search.results %}
-            {%- if item.object_type == 'product' %}
+            {%- if item.object_type == 'product' and item.available %}
           <a class="piece store-piece" href="{{ item.url }}" style="--tint: {% cycle 'tint': 'var(--ivory-2)', 'var(--gerua-100)', 'var(--mehendi-200)', 'var(--sand)' %}">
             <div class="piece__media">
               {%- if item.featured_image %}
@@ -326,7 +326,7 @@
       "type": "textarea",
       "id": "lede",
       "label": "Lede",
-      "default": "Search by craft, collection or the name of a piece — Suf, Paako, kanchli, potli. Partial words are enough."
+      "default": "Search by craft, collection or the name of a piece — Soof, Paako, kanchli, potli. Partial words are enough."
     },
     {
       "type": "header",

@@ -80,6 +80,9 @@
     for key in col_keys
       assign key_col = collections[key]
       for product in key_col.products
+        unless product.available
+          continue
+        endunless
         assign id_token = product.id | append: ','
         unless counted contains id_token
           assign counted = counted | append: id_token
@@ -315,7 +318,7 @@
         {%- endfor %}
       </ul>
 
-      <p class="shop-rail__note">Suf is counted from the reverse. Paako is worked from the front. Aabhla cages a mirror in thread. The stitch is the difference.</p>
+      <p class="shop-rail__note">Soof is counted from the reverse. Paako is worked from the front. Aabhla cages a mirror in thread. The stitch is the difference.</p>
     </aside>
 {%- endif %}
 
@@ -341,6 +344,7 @@
         {%- for key in col_keys %}
         {%- assign key_col = collections[key] -%}
         {%- for product in key_col.products %}
+        {%- unless product.available -%}{%- continue -%}{%- endunless -%}
         {%- assign card_token = product.id | append: ',' -%}
         {%- unless painted_ids contains card_token -%}
         {%- assign painted_ids = painted_ids | append: card_token -%}

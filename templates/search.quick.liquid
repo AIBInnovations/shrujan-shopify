@@ -1,0 +1,17 @@
+{%- layout none -%}
+{%- comment -%}
+  The header search overlay's product results, as JSON (assets/sj-ui.js asks
+  for /search?type=product&view=quick&q=…). It is the search page's engine, so
+  the overlay finds what the results page finds; Shopify's predictive index
+  skips some short words such as "qlo".
+{%- endcomment -%}
+{%- paginate search.results by 8 -%}
+{"products":[
+{%- for item in search.results -%}
+{%- if item.object_type == 'product' and item.available -%}
+{%- unless first_done -%}{%- assign first_done = true -%}{%- else -%},{%- endunless -%}
+{"title":{{ item.title | json }},"url":{{ item.url | json }},"image":{% if item.featured_image %}{{ item.featured_image | image_url: width: 600 | json }}{% else %}""{% endif %},"price":{{ item.price | divided_by: 100.0 | json }},"compare_at_price":{{ item.compare_at_price_max | divided_by: 100.0 | json }},"available":{{ item.available | json }}}
+{%- endif -%}
+{%- endfor -%}
+],"count":{{ search.results_count | json }}}
+{%- endpaginate -%}

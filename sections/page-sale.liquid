@@ -21,6 +21,9 @@
   assign best = 0
   assign shot_n = 0
   for p in sale.products limit: 50
+    unless p.available
+      continue
+    endunless
     if p.compare_at_price > p.price
       assign off = p.compare_at_price | minus: p.price | times: 100 | divided_by: p.compare_at_price
       if off > best
@@ -81,6 +84,7 @@
         {%- assign c_handle = parts[1] | strip -%}
         {%- assign c_n = 0 -%}
         {%- for p in sale.products limit: 250 -%}
+          {%- unless p.available -%}{%- continue -%}{%- endunless -%}
           {%- for pc in p.collections -%}{%- if pc.handle == c_handle -%}{%- assign c_n = c_n | plus: 1 -%}{%- break -%}{%- endif -%}{%- endfor -%}
         {%- endfor -%}
         {%- if c_n > 0 -%}
@@ -91,6 +95,7 @@
 
     <div class="store-grid" data-reveal-child>
       {%- for product in sale.products limit: 250 -%}
+        {%- unless product.available -%}{%- continue -%}{%- endunless -%}
         {%- capture kinds -%}{% for pc in product.collections %} {{ pc.handle }}{% endfor %} {%- endcapture -%}
         <a class="piece shop-piece" href="{{ product.url }}" data-kinds="{{ kinds | strip | escape }}" style="--tint: {% cycle 'tint': 'var(--ivory-2)', 'var(--gerua-100)', 'var(--mehendi-200)', 'var(--sand)' %}">
           <div class="piece__media">

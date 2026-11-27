@@ -241,6 +241,7 @@
     {%- if collection.products.size > 0 -%}
       <div class="store-grid{% if paginate.pages > 1 %} store-grid--tight{% endif %}" data-reveal-child>
         {%- for product in collection.products -%}
+          {%- unless product.available -%}{%- continue -%}{%- endunless -%}
           {%- liquid
             assign card_meta = ''
             if cfg.card_meta == 'type'

@@ -647,58 +647,49 @@ ul {
 
 /* ---- 1 · lead card ---- */
 
+/* A split card (2026-11-27): the photograph on top at its own shape, never
+   cropped, and the words underneath on the dark ground. It used to be a photo
+   filling the card with the words laid over it, which cropped the models
+   (every source is a different shape) and, on the Shop panel, pushed the copy
+   out past the card's top edge. The card still stretches to the row so the
+   four columns end on one line; the call to action sits at its foot. */
 .navlead {
-  /* Its own radius rather than --radius: the global 10px is set for cards a
-     third this size and all but vanishes at this width. The drop sits the card
-     a little below the column beside it so the two do not start on the same
-     line. Zeroed: dropping only the top edge made the air above the card
-     larger than the air below it, and the panel is meant to read symmetrically
-     top-to-bottom the same way it does left-to-right. */
-  --navlead-radius: var(--radius);
-  --navlead-drop: 0px;
-
-  position: relative;
-  display: block;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   border-radius: var(--radius);
-  margin-top: var(--navlead-drop);
   background: var(--ink-deep);
-  /* fills the row rather than setting its own height — see align-items above.
-     The floor is only there so the card cannot collapse if the columns beside
-     it ever get short. */
-  min-height: clamp(240px, 19vw, 330px);
+  color: var(--cream);
 }
 
-.navlead > img {
-  position: absolute;
-  inset: 0;
+.navlead__media {
+  display: block;
+  flex: 0 0 auto;
+  overflow: hidden;
+}
+
+.navlead__media img {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
   transition: transform 1.2s var(--ease);
 }
 
-.navlead:hover > img {
-  transform: scale(1.04);
+.navlead:hover .navlead__media img {
+  transform: scale(1.03);
 }
 
-/* left-weighted, because the copy sits down the left of the card */
-.navlead__scrim {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, rgba(24, 12, 10, 0.86) 0%, rgba(24, 12, 10, 0.34) 62%, rgba(24, 12, 10, 0.06) 100%),
-    linear-gradient(0deg, rgba(24, 12, 10, 0.4) 0%, rgba(24, 12, 10, 0) 55%);
+.navlead__scrim,
+.navlead__copy {
+  display: none;
 }
 
 .navlead__body {
-  position: absolute;
-  inset: auto auto 0 0;
-  display: grid;
-  gap: 6px;
-  max-width: 30ch;
-  padding: clamp(20px, 1.8vw, 30px);
-  color: var(--cream);
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 24px 24px;
 }
 
 .navlead__eyebrow {
@@ -712,26 +703,21 @@ ul {
 .navlead__title {
   font-family: var(--font-serif);
   font-weight: 500;
-  font-size: var(--fs-3xl);
-  line-height: 1.12;
+  font-size: var(--fs-xl);
+  line-height: 1.15;
 }
 
 .navlead__title em {
   font-style: italic;
 }
 
-.navlead__copy {
-  font-size: var(--fs-base);
-  line-height: 1.5;
-  color: var(--cream-dim);
-}
-
 .navlead__cta {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  margin-top: 6px;
-  padding-bottom: 3px;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
+  padding-bottom: 4px;
   width: fit-content;
   border-bottom: 1px solid rgba(242, 237, 224, 0.5);
   font-size: var(--fs-xs);
@@ -740,12 +726,12 @@ ul {
   text-transform: uppercase;
 }
 
-.navlead__cta svg {
+.navlead__cta i {
   transition: transform var(--dur-quick) var(--ease);
 }
 
-.navlead:hover .navlead__cta svg {
-  transform: translateX(5px);
+.navlead:hover .navlead__cta i {
+  transform: translateX(4px);
 }
 
 /* ---- columns ---- */
@@ -890,18 +876,18 @@ ul {
   background: var(--ivory-2);
 }
 
+/* the photo at its own shape (width/height on the img), never cropped */
 .navfeat__media {
   display: block;
   overflow: hidden;
   border-radius: var(--radius);
   background: var(--ivory-2);
-  aspect-ratio: 4 / 3;
 }
 
 .navfeat__media img {
+  display: block;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
   transition: transform 1.2s var(--ease);
 }
 
