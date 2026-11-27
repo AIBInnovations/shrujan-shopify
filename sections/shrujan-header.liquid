@@ -229,8 +229,13 @@
                     endcomment
                     assign kurta_col = collections['kurta']
                     assign kurta_img = kurta_col.products.first.featured_image
+                    comment
+                      A collection that is not on the Online Store comes back as text,
+                      not a number; plus: 0 turns that into 0.
+                    endcomment
+                    assign kurta_n = kurta_col.products_count | plus: 0
                   -%}
-                  {%- if kurta_col.products_count > 0 %}
+                  {%- if kurta_n > 0 %}
                   <li>
                     <a href="/pages/shop-shrujan?c=kurta">
                       <span class="navthumbs__media">{% if kurta_img %}<img src="{{ kurta_img | image_url: width: 200 }}" alt="" loading="lazy" style="object-position: 50% 22%">{% endif %}</span>
@@ -242,7 +247,7 @@
                   <li>
                     <a href="/pages/shop-shrujan?c=tops-1">
                       <span class="navthumbs__media"><img src="{{ 'sj-green-hand-woven-top-1.webp' | asset_url }}" alt="" loading="lazy"></span>
-                      <span class="navthumbs__text"><span class="navthumbs__label">{% if kurta_col.products_count > 0 %}Tops{% else %}Kurtas &amp; Tops{% endif %}</span><span class="navthumbs__sub">Everyday handloom</span></span>
+                      <span class="navthumbs__text"><span class="navthumbs__label">{% if kurta_n > 0 %}Tops{% else %}Kurtas &amp; Tops{% endif %}</span><span class="navthumbs__sub">Everyday handloom</span></span>
                       <i class="sj-i sj-i--arrow-right ms navthumbs__go" style="font-size:15px" aria-hidden="true"></i>
                     </a>
                   </li>
