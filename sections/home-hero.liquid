@@ -39,7 +39,15 @@
       endif
       assign t_lines = bs.title | strip | newline_to_br | replace: '<br />', '~'
       assign end_trim = bs.end_trim | default: 5.4
-      assign row = bs.film | append: '|' | append: p_url | append: '|' | append: bs.start | append: '|' | append: t_lines | append: '|' | append: bs.btn_label | append: '|' | append: bs.btn_link | append: '|' | append: end_trim
+      assign p2 = ''
+      if bs.poster_2_asset != blank
+        assign p2 = bs.poster_2_asset | asset_url
+      endif
+      assign p3 = ''
+      if bs.poster_3_asset != blank
+        assign p3 = bs.poster_3_asset | asset_url
+      endif
+      assign row = bs.film | append: '|' | append: p_url | append: '|' | append: bs.start | append: '|' | append: t_lines | append: '|' | append: bs.btn_label | append: '|' | append: bs.btn_link | append: '|' | append: end_trim | append: '|' | append: bs.film_2 | append: '|' | append: p2 | append: '|' | append: bs.film_3 | append: '|' | append: p3
       assign rows = rows | append: row | append: '^'
     endfor
   else
@@ -58,7 +66,8 @@
       {%- for r in rows -%}
         {%- assign f = r | split: '|' -%}
         {%- capture film -%}{% render 'sj-film-url', src: f[0] %}{%- endcapture -%}
-        <div class="dh__media{% if forloop.first %} is-active{% endif %}"><video class="dh__video" data-src="{{ film }}" preload="{% if forloop.first %}auto{% else %}none{% endif %}" poster="{{ f[1] }}" data-start="{{ f[2] | default: 0 }}" data-end-trim="{{ f[6] | default: 5.4 }}" muted playsinline aria-hidden="true"></video></div>
+        {%- comment -%} A story may carry three portrait films: side by side on desktop, the first alone on a phone (the client, 2026-11-27). {%- endcomment -%}
+        <div class="dh__media{% if forloop.first %} is-active{% endif %}{% if f[7] != blank %} dh__media--trio{% endif %}"><video class="dh__video" data-src="{{ film }}" preload="{% if forloop.first %}auto{% else %}none{% endif %}" poster="{{ f[1] }}" data-start="{{ f[2] | default: 0 }}" data-end-trim="{{ f[6] | default: 5.4 }}" muted playsinline aria-hidden="true"></video>{%- if f[7] != blank -%}{%- capture film2 -%}{% render 'sj-film-url', src: f[7] %}{%- endcapture -%}<video class="dh__video" data-src="{{ film2 }}" preload="none" poster="{{ f[8] }}" data-start="0" data-end-trim="0" muted playsinline aria-hidden="true"></video>{%- endif -%}{%- if f[9] != blank -%}{%- capture film3 -%}{% render 'sj-film-url', src: f[9] %}{%- endcapture -%}<video class="dh__video" data-src="{{ film3 }}" preload="none" poster="{{ f[10] }}" data-start="0" data-end-trim="0" muted playsinline aria-hidden="true"></video>{%- endif -%}</div>
       {%- endfor -%}
     </div>
     <div class="dh__content">
@@ -213,6 +222,10 @@
       "name": "Story",
       "limit": 3,
       "settings": [
+        { "type": "text", "id": "film_2", "label": "Second film (desktop, middle)", "info": "Portrait films side by side on desktop; a phone shows the first film only. A theme file name or a URL from Content → Files." },
+        { "type": "text", "id": "poster_2_asset", "label": "Second film: still (theme file)" },
+        { "type": "text", "id": "film_3", "label": "Third film (desktop, right)" },
+        { "type": "text", "id": "poster_3_asset", "label": "Third film: still (theme file)" },
         { "type": "text", "id": "film", "label": "Film", "info": "A full URL from Content → Files, or a theme file. The craft films (craft-*.mp4) play in 1080p.", "default": "craft-embroidery.mp4" },
         { "type": "number", "id": "start", "label": "Start the film at (seconds)", "default": 0 },
         { "type": "range", "id": "end_trim", "label": "Skip closing card", "min": 0, "max": 6, "step": 0.1, "unit": "s", "default": 5.4, "info": "Use 0 to play a montage in full." },

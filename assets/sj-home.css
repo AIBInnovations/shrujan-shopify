@@ -6250,3 +6250,27 @@ html body [id$="__home-reels"] > section {
 }
 
 
+
+/* Three portrait films side by side on desktop (the client, 2026-11-27: the
+   garment shoot, shot for phones); a phone shows the first film alone. The
+   craft films were scaled up 15% to trim their edges; these are not. */
+.dh__media--trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  height: 100%;
+}
+
+.dh__media--trio .dh__video {
+  transform: none;
+}
+
+@media (max-width: 720px) {
+  .dh__media--trio {
+    grid-template-columns: 1fr;
+  }
+
+  .dh__media--trio .dh__video:not(:first-child) {
+    display: none;
+  }
+}

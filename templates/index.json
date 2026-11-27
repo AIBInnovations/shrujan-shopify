@@ -12,44 +12,56 @@
     "home-hero": {
       "type": "home-hero",
       "settings": {
-        "duration": 9.5,
+        "duration": 8.5,
         "show_strip": false
       },
       "blocks": {
         "hero_soof": {
           "type": "story",
           "settings": {
-            "film": "sj-hero-embroidery-montage.mp4",
+            "film": "sj-hero-s1-a.mp4",
             "start": 0,
-            "poster_asset": "sj-hero-embroidery-montage.webp",
+            "poster_asset": "sj-hero-s1-a.webp",
             "title": "Consciously crafted\nsince 1969.",
             "btn_label": "Shop the collection",
             "btn_link": "/pages/shop-shrujan",
-            "end_trim": 0
+            "end_trim": 0,
+            "film_2": "sj-hero-s1-b.mp4",
+            "poster_2_asset": "sj-hero-s1-b.webp",
+            "film_3": "sj-hero-s1-c.mp4",
+            "poster_3_asset": "sj-hero-s1-c.webp"
           }
         },
         "hero_ajrakh": {
           "type": "story",
           "settings": {
-            "film": "sj-hero-ajrakh-montage.mp4",
+            "film": "sj-hero-s2-a.mp4",
             "start": 0,
-            "poster_asset": "sj-hero-ajrakh-montage.webp",
+            "poster_asset": "sj-hero-s2-a.webp",
             "title": "A sustainable story\nof the crafts of Kutch.",
             "btn_label": "Craft Traditions",
             "btn_link": "/pages/video",
-            "end_trim": 0
+            "end_trim": 0,
+            "film_2": "sj-hero-s2-b.mp4",
+            "poster_2_asset": "sj-hero-s2-b.webp",
+            "film_3": "sj-hero-s2-c.mp4",
+            "poster_3_asset": "sj-hero-s2-c.webp"
           }
         },
         "hero_weaving": {
           "type": "story",
           "settings": {
-            "film": "sj-hero-weaving-montage.mp4",
+            "film": "sj-hero-s3-a.mp4",
             "start": 0,
-            "poster_asset": "sj-hero-weaving-montage.webp",
+            "poster_asset": "sj-hero-s3-a.webp",
             "title": "Threads\nof life.",
             "btn_label": "The Shrujan Story",
             "btn_link": "/pages/the-shrujan-story",
-            "end_trim": 0
+            "end_trim": 0,
+            "film_2": "sj-hero-s3-b.mp4",
+            "poster_2_asset": "sj-hero-s3-b.webp",
+            "film_3": "sj-hero-s3-c.mp4",
+            "poster_3_asset": "sj-hero-s3-c.webp"
           }
         }
       },

@@ -255,8 +255,15 @@
     if (v.readyState >= 1) toStart();
     return v;
   }
-  function play(v) { if (!v) return; prep(v); var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-  function pause(v) { if (v && !v.paused) v.pause(); }
+  // a story may hold three films (desktop shows them side by side, a phone the
+  // first); playing or pausing a story's film moves all of its visible ones
+  function group(v) {
+    if (!v) return [];
+    var m = v.closest('.dh__media');
+    return m ? [].slice.call(m.querySelectorAll('video')).filter(function (x) { return x === v || getComputedStyle(x).display !== 'none'; }) : [v];
+  }
+  function play(v) { group(v).forEach(function (x) { prep(x); var p = x.play(); if (p && p.catch) p.catch(function () {}); }); }
+  function pause(v) { group(v).forEach(function (x) { if (!x.paused) x.pause(); }); }
   function film(i) { return media[i] ? media[i].querySelector('video') : null; }
   function ahead(i) { var nx = film(i % media.length); if (nx) { prep(nx); nx.preload = 'auto'; } }
 
