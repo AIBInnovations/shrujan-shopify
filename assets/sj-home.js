@@ -131,6 +131,12 @@
   var film = document.querySelector('.hero--delta .dh__media video');
   if (film) {
     if (film.readyState >= 2) ready.film = true;
+    // The still is the film's first frame, so once it is in (it is preloaded)
+    // the window shows the same picture; the film takes over when it can play.
+    // On a slow phone, waiting for the film's own data kept the page behind
+    // the loader for seconds.
+    var still = film.getAttribute('poster');
+    if (still) { var pi = new Image(); pi.onload = function () { ready.film = true; }; pi.src = still; }
     ['loadeddata', 'canplay', 'error'].forEach(function (ev) {
       film.addEventListener(ev, function () { ready.film = true; }, { once: true });
     });
@@ -215,6 +221,11 @@
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fold = root.querySelector('.dh__fold');
   var media = [].slice.call(root.querySelectorAll('.dh__media'));
+  // the first story's other films show at once on desktop (inside the loader
+  // window too); a phone shows the first film only and never fetches theirs
+  if (media[0]) [].forEach.call(media[0].querySelectorAll('video[data-poster]'), function (x) {
+    if (getComputedStyle(x).display !== 'none') x.setAttribute('poster', x.getAttribute('data-poster'));
+  });
   var slides = [].slice.call(root.querySelectorAll('.dh__slide'));
   var tabs = [].slice.call(root.querySelectorAll('.dh__tab'));
   var bars = tabs.map(function (t) { return t.querySelector('.dh__prog i'); });
