@@ -170,6 +170,12 @@
           "settings": {
             "collection": "kurta"
           }
+        },
+        "collection_qlo": {
+          "type": "collection",
+          "settings": {
+            "collection": "qlo-bags"
+          }
         }
       },
       "block_order": [
@@ -188,6 +194,7 @@
         "c2",
         "c12",
         "c3",
+        "collection_qlo",
         "c4",
         "c5",
         "c7",
