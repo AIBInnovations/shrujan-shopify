@@ -57,14 +57,3 @@
 .sj-compact-pages .page:not(.sj-collection-refresh) .ch{min-height:0!important;padding-bottom:24px}
 .sj-compact-pages .page:not(.sj-collection-refresh) .ch__media{min-height:0;height:clamp(340px,40vw,520px)}
 @media(max-width:720px){.sj-compact-pages .page:not(.sj-collection-refresh) .ch__media{height:330px}}
-/* Product photos are shown whole in every product card (user, 2026-11-27: "make
-   sure the product images do not cut in the card"). The older catalogue shots
-   are square and the Nov 2026 kurtas and Qlo bags are 2:3, so any single frame
-   shape crops one of them; the photo now sits whole inside the card's tinted
-   frame. Covers: shop/collection/search/sale grids (.piece), home bestsellers,
-   studio pieces, the bag drawer's suggestions and the search overlay. */
-html .piece__media img,
-html .best-card__media img,
-html .sp-card__media img,
-html .sjc-rec__media img,
-html .sjs__product img{object-fit:contain;object-position:center}

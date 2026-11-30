@@ -64,6 +64,27 @@
         instead. Never in the theme editor.
       endcomment
       assign moved_to = ''
+      comment
+        One shop (user, 2026-11-30: "we only need shop shrujan, that's the main
+        collection"): a collection page hands over to the Shop page with that
+        collection selected, e.g. /collections/qlo-bags → /pages/shop-shrujan?c=qlo-bags.
+        The sale and the studio collections have pages of their own. The script
+        below keeps the visitor's query (an ad's utm_ and fbclid) on the way.
+      endcomment
+      if request.page_type == 'collection' and request.design_mode == false
+        case collection.handle
+          when 'all', 'all-products', 'all-collection'
+            assign moved_to = '/pages/shop-shrujan'
+          when 'heritage'
+            assign moved_to = '/pages/studio-heritage'
+          when 'avinya'
+            assign moved_to = '/pages/studio-avinya'
+          when 'sale', 'sale-july-2026'
+            assign moved_to = '/pages/sale'
+          else
+            assign moved_to = '/pages/shop-shrujan?c=' | append: collection.handle
+        endcase
+      endif
       if request.page_type == 'page' and request.design_mode == false
         comment
           Under twelve words is a placeholder, not a page (one held "coming soon"
@@ -91,11 +112,11 @@
             when 'all-collection'
               assign moved_to = '/pages/shop-shrujan'
             when 'all-bag'
-              assign moved_to = '/collections/bags'
+              assign moved_to = '/pages/shop-shrujan?c=bags'
             when 'home-furnishing'
-              assign moved_to = '/collections/home-decor'
+              assign moved_to = '/pages/shop-shrujan?c=home-decor'
             when 'accessories'
-              assign moved_to = '/collections/accessories'
+              assign moved_to = '/pages/shop-shrujan?c=accessories'
             when 'return-exchange-policy'
               assign moved_to = '/policies/refund-policy'
             when 'privacy-policy'
@@ -135,8 +156,9 @@
     -%}
     {%- if moved_to != blank -%}
     <link rel="canonical" href="{{ shop.url }}{{ moved_to | split: '#' | first }}">
-    <meta http-equiv="refresh" content="0; url={{ moved_to }}">
-    <script>location.replace({{ moved_to | json }});</script>
+    {%- comment -%} the visitor's own query (utm_, fbclid) rides along; without script, a plain refresh {%- endcomment %}
+    <script>(function(){var u=new URL({{ moved_to | json }},location.origin);new URLSearchParams(location.search).forEach(function(v,k){if(!u.searchParams.has(k))u.searchParams.set(k,v);});location.replace(u.pathname+u.search+(u.hash||location.hash));})();</script>
+    <noscript><meta http-equiv="refresh" content="0; url={{ moved_to }}"></noscript>
     {%- else -%}
     <link rel="canonical" href="{{ canonical_url }}">
     {%- endif -%}

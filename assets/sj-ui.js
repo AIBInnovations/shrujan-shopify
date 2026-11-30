@@ -153,9 +153,9 @@
   /* ---------- 1. the search ---------- */
   var POPULAR = ['Kanchli', 'Ajrakh', 'Bandhani', 'Mirror work', 'Stoles', 'Tote bags', 'Wall hangings', 'Cushion covers'];
   var BROWSE = [
-    ['Clothing', '/collections/clothing', 't-shirt'], ['Kanchli', '/collections/kanchli', 'needle'],
-    ['Stoles & dupattas', '/collections/stoles', 'scissors'], ['Bags', '/collections/bags', 'handbag'],
-    ['Home decor', '/collections/home-decor', 'house-line'], ['Heritage', '/collections/heritage', 'seal-check'],
+    ['Clothing', '/pages/shop-shrujan?c=clothing', 't-shirt'], ['Kanchli', '/pages/shop-shrujan?c=kanchli', 'needle'],
+    ['Stoles & dupattas', '/pages/shop-shrujan?c=stoles', 'scissors'], ['Bags', '/pages/shop-shrujan?c=bags', 'handbag'],
+    ['Home decor', '/pages/shop-shrujan?c=home-decor', 'house-line'], ['Heritage', '/pages/studio-heritage', 'seal-check'],
     ['The Sale', '/pages/sale', 'tag'],
   ];
   var search = make(
