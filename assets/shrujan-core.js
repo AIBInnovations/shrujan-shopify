@@ -167,6 +167,20 @@
    *  Global scroll reveals (port of the App.jsx useGSAP block)
    * ------------------------------------------------------------------ */
 
+  /* A product frame shimmers (sj-spacing-nov5.css) until its photo has
+     loaded; this marks it loaded, for cards drawn later too. */
+  function initSkeletons() {
+    var mark = function (img) {
+      var m = img.closest && img.closest('.piece__media, .best-card__media, .sp-card__media, .sjs__product figure');
+      if (m) m.classList.add('is-loaded');
+    };
+    document.addEventListener('load', function (e) { if (e.target && e.target.tagName === 'IMG') mark(e.target); }, true);
+    document.addEventListener('error', function (e) { if (e.target && e.target.tagName === 'IMG') mark(e.target); }, true);
+    [].forEach.call(document.querySelectorAll('.piece__media img, .best-card__media img, .sp-card__media img'), function (img) {
+      if (img.complete) mark(img);
+    });
+  }
+
   function initReveals() {
     // Theme settings → Motion → Animate on scroll: show everything in place.
     if (!ANIMATE) {
@@ -194,17 +208,24 @@
         );
       });
 
-      // Grids reveal as a micro-cascade.
+      // Grids reveal as a micro-cascade — except product grids. Those show at
+      // once (2026-11-30): the cascade hid every card, the hidden ones of a
+      // filtered Shop page included, and staggered all 201 at 0.09 s, so the
+      // eight Qlo bags of ?c=qlo-bags showed, vanished, and came back 7 s later.
+      // Elsewhere only the visible children cascade, over at most 0.6 s.
       gsap.utils.toArray('[data-reveal-child]').forEach(function (group) {
+        if (group.querySelector(':scope > .piece, :scope > .sp-card, :scope > .best-card')) return;
+        var kids = [].filter.call(group.children, function (el) { return el.offsetParent !== null; });
+        if (!kids.length) return;
         gsap.fromTo(
-          group.children,
+          kids,
           { opacity: 0, y: 32 },
           {
             opacity: 1,
             y: 0,
             duration: dur(0.8),
             ease: 'power3.out',
-            stagger: 0.09,
+            stagger: Math.min(0.09, 0.6 / kids.length),
             scrollTrigger: { trigger: group, start: 'top 86%', once: true },
           }
         );
@@ -706,6 +727,7 @@
     initHeader();
     initFooter();
     initFooterColumns();
+    initSkeletons();
     initReveals();
     initHashLanding();
   }

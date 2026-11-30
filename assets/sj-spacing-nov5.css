@@ -57,3 +57,12 @@
 .sj-compact-pages .page:not(.sj-collection-refresh) .ch{min-height:0!important;padding-bottom:24px}
 .sj-compact-pages .page:not(.sj-collection-refresh) .ch__media{min-height:0;height:clamp(340px,40vw,520px)}
 @media(max-width:720px){.sj-compact-pages .page:not(.sj-collection-refresh) .ch__media{height:330px}}
+/* Skeleton (2026-11-30): a product frame shimmers softly until its photo has
+   loaded (shrujan-core.js initSkeletons marks it .is-loaded), so a slow photo
+   reads as "on its way", not as an empty card. The photo covers the frame once
+   it paints. */
+@keyframes sj-shimmer{from{background-position:130% 0}to{background-position:-30% 0}}
+.piece__media:not(.is-loaded),
+.best-card__media:not(.is-loaded),
+.sp-card__media:not(.is-loaded){background-image:linear-gradient(100deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.5) 50%,rgba(255,255,255,0) 65%);background-size:220% 100%;animation:sj-shimmer 1.4s linear infinite}
+@media (prefers-reduced-motion:reduce){.piece__media,.best-card__media,.sp-card__media{animation:none!important}}
