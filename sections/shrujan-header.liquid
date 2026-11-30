@@ -432,7 +432,7 @@
     </nav>
 
     <a class="brand" href="/" aria-label="Shrujan home">
-      <img class="brand__logo" src="{% if section.settings.logo %}{{ section.settings.logo | image_url: width: 400 }}{% else %}{{ 'logo-shrujan.png' | asset_url }}{% endif %}" alt="Shrujan">
+      <img class="brand__logo" src="{% if section.settings.logo %}{{ section.settings.logo | image_url: width: 400 }}{% else %}{{ 'logo-shrujan.png' | asset_url }}&width=400{% endif %}" alt="Shrujan">
     </a>
 
     <div class="header-utils">

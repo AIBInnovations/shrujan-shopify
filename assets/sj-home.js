@@ -125,7 +125,7 @@
     var mark = new Image();
     mark.fetchPriority = 'high';
     mark.onload = function () { brand.style.backgroundImage = 'url("' + mark.src + '")'; brand.classList.add('is-in'); };
-    mark.src = window.SHRUJAN_ASSET_BASE + 'logo-shrujan.png';
+    mark.src = window.SHRUJAN_ASSET_BASE + 'logo-shrujan.png?width=400';
   }
 
   var film = document.querySelector('.hero--delta .dh__media video');
