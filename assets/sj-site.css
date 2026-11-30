@@ -1740,7 +1740,10 @@ html.sj-hdr-away .site-header {
   font-style: normal;
   font-weight: 400;
   font-display: block;
-  src: url(https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-brands-400.woff2) format('woff2');
+  /* Font Awesome Free 6.5.2 brands (https://fontawesome.com, icons CC BY 4.0), cut down to the four
+     glyphs the site draws (facebook f39e, pinterest f231, whatsapp f232, instagram f16d): 1 KB from
+     the theme instead of 115 KB from cdnjs (2026-11-30). A new brand icon needs its glyph added. */
+  src: url('sj-fa-brands.woff2') format('woff2');
 }
 
 i.sj-i {
