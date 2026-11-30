@@ -281,8 +281,27 @@
   function ahead(i) { var nx = film(i % media.length); if (nx) { prep(nx); nx.preload = 'auto'; } }
 
   // the first film plays at once: the loader's window opens onto it
-  play(film(0));
-  ahead(1);
+  // The first still is the page's largest paint: it gets the connection to
+  // itself, then the first film starts, and the next story's film is fetched
+  // once this one plays (on a phone the films took the bandwidth and the
+  // still arrived ~10 s in).
+  var first = film(0), started = false;
+  function startFirst() {
+    if (started) return;
+    started = true;
+    play(first);
+    var next = function () { ahead(1); };
+    if (!first || first.readyState >= 3) next(); else first.addEventListener('playing', next, { once: true });
+  }
+  var still0 = first && first.getAttribute('poster');
+  if (still0) {
+    var im0 = new Image();
+    im0.onload = startFirst;
+    im0.onerror = startFirst;
+    im0.src = still0;
+    if (im0.complete) startFirst();
+    setTimeout(startFirst, 4000);
+  } else startFirst();
 
   function setTabs(n) {
     tabs.forEach(function (t, k) {

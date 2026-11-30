@@ -48,9 +48,9 @@
 <section class="hst" id="legacy" aria-labelledby="hst-title-{{ section.id }}">
   <div class="hst__stage">
     <div class="hst__scape">
-      <img class="hst__tree" data-depth="-0.7" src="{{ tree }}" alt="" aria-hidden="true" loading="lazy">
-      <img class="hst__tree hst__tree--m" data-depth="-0.5" src="{{ tree_m }}" alt="" aria-hidden="true" loading="lazy">
-      <picture class="hst__pic"><source media="(max-width: 720px)" srcset="{{ scene_m }}"><img class="hst__scene" src="{{ scene }}" alt="{{ s.scene_alt | escape }}" loading="lazy"></picture>
+      <img class="hst__tree" data-depth="-0.7" src="{{ tree }}" alt="" aria-hidden="true" loading="lazy" fetchpriority="low">
+      <img class="hst__tree hst__tree--m" data-depth="-0.5" src="{{ tree_m }}" alt="" aria-hidden="true" loading="lazy" fetchpriority="low">
+      <picture class="hst__pic"><source media="(max-width: 720px)" srcset="{{ scene_m }}"><img class="hst__scene" src="{{ scene }}" alt="{{ s.scene_alt | escape }}" loading="lazy" fetchpriority="low"></picture>
       <span class="hst__orn hst__orn--c" data-depth="0.4">{{ orn }}</span>
       {%- for k in (1..1) -%}
         {%- liquid
@@ -65,7 +65,7 @@
             assign c_src = s[asset_key] | default: card_defaults[i] | asset_url | append: '&width=640'
           endif
         -%}
-        <figure class="hst__card hst__card--{{ k }}" data-depth="{{ depths[i] }}"><img src="{{ c_src }}" alt="{{ s[alt_key] | escape }}" loading="lazy"></figure>
+        <figure class="hst__card hst__card--{{ k }}" data-depth="{{ depths[i] }}"><img src="{{ c_src }}" alt="{{ s[alt_key] | escape }}" loading="lazy" fetchpriority="low"></figure>
       {%- endfor -%}
       {%- liquid
         if s.award_image != blank
@@ -78,7 +78,7 @@
           assign award_h = 1275
         endif
       -%}
-      <figure class="hst__card hst__card--3" data-depth="0.7">{% if s.award_link != blank %}<a class="hst__award" href="{{ s.award_link | escape }}" target="_blank" rel="noopener">{% endif %}<img src="{{ award_src }}" alt="{{ s.award_alt | escape }}" width="{{ award_w }}" height="{{ award_h }}" loading="lazy">{% if s.award_link != blank %}</a>{% endif %}</figure>
+      <figure class="hst__card hst__card--3" data-depth="0.7">{% if s.award_link != blank %}<a class="hst__award" href="{{ s.award_link | escape }}" target="_blank" rel="noopener">{% endif %}<img src="{{ award_src }}" alt="{{ s.award_alt | escape }}" width="{{ award_w }}" height="{{ award_h }}" loading="lazy" fetchpriority="low">{% if s.award_link != blank %}</a>{% endif %}</figure>
     </div>
     {%- liquid
       assign has_facts = false
