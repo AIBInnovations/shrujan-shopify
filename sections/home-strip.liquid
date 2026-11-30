@@ -23,7 +23,7 @@
                 assign t_img = b.settings.image | image_url: width: 640
                 assign t_alt = b.settings.alt | default: b.settings.image.alt | default: b.settings.label
               else
-                assign t_img = b.settings.asset | default: 'visit-banni.webp' | asset_url
+                assign t_img = b.settings.asset | default: 'visit-banni.webp' | asset_url | append: '&width=640'
                 assign t_alt = b.settings.alt | default: b.settings.label
               endif
             -%}
@@ -32,7 +32,7 @@
         {%- else -%}
           {%- for d in tile_defaults -%}
             {%- assign t = d | split: '|' -%}
-            <li class="dh__tile"><a href="{{ t[2] }}" draggable="false"><span class="dh__tmedia"><img src="{{ t[3] | asset_url }}" alt="{{ t[4] | escape }}" loading="lazy"><span class="dh__tname"><span class="dh__kicker">{{ t[1] | escape }}</span><span class="dh__tlabel">{{ t[0] | escape }}</span></span></span></a></li>
+            <li class="dh__tile"><a href="{{ t[2] }}" draggable="false"><span class="dh__tmedia"><img src="{{ t[3] | asset_url }}&width=640" alt="{{ t[4] | escape }}" loading="lazy"><span class="dh__tname"><span class="dh__kicker">{{ t[1] | escape }}</span><span class="dh__tlabel">{{ t[0] | escape }}</span></span></span></a></li>
           {%- endfor -%}
         {%- endif -%}
       </ul>

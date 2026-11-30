@@ -169,6 +169,32 @@
 
   /* A product frame shimmers (sj-spacing-nov5.css) until its photo has
      loaded; this marks it loaded, for cards drawn later too. */
+  /* The menu's photos wait in data-src until someone heads for the menu
+     (pointer, touch, keyboard, the phone's menu button) or the page has
+     settled: a closed menu downloaded every photo on every page. */
+  function initNavImages() {
+    var done = false;
+    function load() {
+      if (done) return;
+      done = true;
+      [].forEach.call(document.querySelectorAll('.nav-panel img[data-src], .nav-panel img[data-srcset]'), function (img) {
+        if (img.getAttribute('data-srcset')) { img.setAttribute('srcset', img.getAttribute('data-srcset')); img.removeAttribute('data-srcset'); }
+        if (img.getAttribute('data-src')) { img.setAttribute('src', img.getAttribute('data-src')); img.removeAttribute('data-src'); }
+      });
+    }
+    var nav = document.querySelector('.site-nav');
+    var toggle = document.querySelector('.menu-toggle');
+    if (nav) {
+      nav.addEventListener('pointerenter', load, { once: true });
+      nav.addEventListener('focusin', load, { once: true });
+      nav.addEventListener('touchstart', load, { once: true, passive: true });
+    }
+    if (toggle) toggle.addEventListener('pointerdown', load, { once: true });
+    if (toggle) toggle.addEventListener('click', load, { once: true });
+    var later = function () { setTimeout(function () { (window.requestIdleCallback || function (f) { setTimeout(f, 300); })(load, { timeout: 4000 }); }, 2500); };
+    if (document.readyState === 'complete') later(); else window.addEventListener('load', later, { once: true });
+  }
+
   function initSkeletons() {
     var mark = function (img) {
       var m = img.closest && img.closest('.piece__media, .best-card__media, .sp-card__media, .sjs__product figure');
@@ -727,6 +753,7 @@
     initHeader();
     initFooter();
     initFooterColumns();
+    initNavImages();
     initSkeletons();
     initReveals();
     initHashLanding();

@@ -213,19 +213,25 @@
                 assign pick = section.settings.hero_image_4
             endcase
             if pick
-              assign slide_src = pick | image_url: width: 1800
+              assign slide_src = pick | image_url: width: 1400
+              assign s700 = pick | image_url: width: 700
+              assign s1100 = pick | image_url: width: 1100
+              assign s1600 = pick | image_url: width: 1600
+              assign slide_set = s700 | append: ' 700w, ' | append: s1100 | append: ' 1100w, ' | append: s1600 | append: ' 1600w'
               assign w = pick.width
               assign h = pick.height
               assign pos = '50% 40%'
             else
-              assign slide_src = file | asset_url
+              assign slide_src = file | asset_url | append: '&width=1400'
+              assign slide_set = file | asset_url
+              assign slide_set = slide_set | append: '&width=700 700w, ' | append: slide_set | append: '&width=1100 1100w, ' | append: slide_set | append: '&width=1600 1600w'
               assign w = slide_w[n]
               assign h = slide_h[n]
               assign pos = slide_pos[n]
             endif
           -%}
           {%- if forloop.first -%}
-        <img class="shop-banner__slide is-on" src="{{ slide_src }}" alt="A Shrujan craftswoman embroidering by hand in Kutch" fetchpriority="high" width="{{ w }}" height="{{ h }}" style="--pos:{{ pos }}">
+        <img class="shop-banner__slide is-on" src="{{ slide_src }}" srcset="{{ slide_set }}" sizes="(max-width: 900px) 100vw, 60vw" alt="A Shrujan craftswoman embroidering by hand in Kutch" fetchpriority="high" width="{{ w }}" height="{{ h }}" style="--pos:{{ pos }}">
           {%- elsif section.settings.hero_slides -%}
         <img class="shop-banner__slide" data-src="{{ slide_src }}" alt="" decoding="async" width="{{ w }}" height="{{ h }}" style="--pos:{{ pos }}">
           {%- endif -%}
@@ -356,7 +362,7 @@
           assign card_swatches = product.metafields.shrujan.swatches.value
         -%}
         <a class="piece shop-piece" href="{{ product.url }}" data-c="{% for pc in product.collections %}{{ pc.handle }} {% endfor %}" data-price="{{ product.price }}">
-          <div class="piece__media" style="--tint: {% cycle 'piece': 'var(--ivory-2)', 'var(--gerua-100)', 'var(--mehendi-200)', 'var(--sand)' %}">{% if card_img %}<img src="{% render 'sj-nov17-model-image', product: product, width: 900 %}" alt="{{ card_img.alt | default: product.title | escape }}" loading="lazy">{% else %}{{ 'product-1' | placeholder_svg_tag: 'piece__ph' }}{% endif %}{% render 'piece-badge', product: product, show: cfg.card_badge, sale: cfg.card_sale_badge %}{% if cfg.card_wish %}{% endif %}{% if cfg.card_quick %}<span class="piece__quick"{% render 'sj-quick-attrs', product: product %}>Add to bag</span>{% endif %}</div>
+          <div class="piece__media" style="--tint: {% cycle 'piece': 'var(--ivory-2)', 'var(--gerua-100)', 'var(--mehendi-200)', 'var(--sand)' %}">{% if card_img %}<img src="{% render 'sj-nov17-model-image', product: product, width: 900 %}" srcset="{{ product.featured_image | image_url: width: 360 }} 360w, {{ product.featured_image | image_url: width: 540 }} 540w, {{ product.featured_image | image_url: width: 720 }} 720w, {{ product.featured_image | image_url: width: 900 }} 900w" sizes="(max-width: 720px) 48vw, (max-width: 1200px) 31vw, 23vw" alt="{{ card_img.alt | default: product.title | escape }}" loading="lazy">{% else %}{{ 'product-1' | placeholder_svg_tag: 'piece__ph' }}{% endif %}{% render 'piece-badge', product: product, show: cfg.card_badge, sale: cfg.card_sale_badge %}{% if cfg.card_wish %}{% endif %}{% if cfg.card_quick %}<span class="piece__quick"{% render 'sj-quick-attrs', product: product %}>Add to bag</span>{% endif %}</div>
 
           <div class="piece__info">
             <p class="piece__name">{{ product.title | escape }}</p>
@@ -384,7 +390,7 @@
   <!-- ---- one collection, given a full spread ---- -->
   <section class="section container spotlight-col" aria-label="The shawl edit">
     <a class="spotlight-col__media" href="/pages/shop-shrujan?c=shawls#catalogue">
-      <img src="{{ 'sj-shop-shawl-detail.webp' | asset_url }}" alt="Close detail of the geometric Soof embroidery on Shrujan’s blue handwoven merino wool shawl" loading="lazy" width="1000" height="1250">
+      <img src="{{ 'sj-shop-shawl-detail.webp' | asset_url }}&width=1000" srcset="{{ 'sj-shop-shawl-detail.webp' | asset_url }}&width=600 600w, {{ 'sj-shop-shawl-detail.webp' | asset_url }}&width=1000 1000w" sizes="(max-width: 900px) 100vw, 45vw" alt="Close detail of the geometric Soof embroidery on Shrujan’s blue handwoven merino wool shawl" loading="lazy" width="1000" height="1250">
     </a>
     <div class="spotlight-col__body">
       <p class="eyebrow">The shawl edit</p>

@@ -60,6 +60,9 @@
   endif
   assign rows = rows | split: '^'
 -%}
+{%- assign first_row = rows | first | split: '|' -%}
+{%- comment -%} the first still is what a visitor sees first (the largest paint): fetched early and first {%- endcomment -%}
+<link rel="preload" as="image" href="{{ first_row[1] }}" fetchpriority="high">
 <section class="hero hero--delta" aria-roledescription="carousel" aria-label="{{ h.aria_label | escape }}" data-duration="{{ h.duration }}">
   <div class="dh__fold">
     <div class="dh__bg" aria-hidden="true">
@@ -67,7 +70,7 @@
         {%- assign f = r | split: '|' -%}
         {%- capture film -%}{% render 'sj-film-url', src: f[0] %}{%- endcapture -%}
         {%- comment -%} A story may carry three portrait films: side by side on desktop, the first alone on a phone (the client, 2026-11-27). {%- endcomment -%}
-        <div class="dh__media{% if forloop.first %} is-active{% endif %}{% if f[7] != blank %} dh__media--trio{% endif %}"><video class="dh__video" data-src="{{ film }}" preload="{% if forloop.first %}auto{% else %}none{% endif %}" poster="{{ f[1] }}" data-start="{{ f[2] | default: 0 }}" data-end-trim="{{ f[6] | default: 5.4 }}" muted playsinline aria-hidden="true"></video>{%- if f[7] != blank -%}{%- capture film2 -%}{% render 'sj-film-url', src: f[7] %}{%- endcapture -%}<video class="dh__video" data-src="{{ film2 }}" preload="none" poster="{{ f[8] }}" data-start="0" data-end-trim="0" muted playsinline aria-hidden="true"></video>{%- endif -%}{%- if f[9] != blank -%}{%- capture film3 -%}{% render 'sj-film-url', src: f[9] %}{%- endcapture -%}<video class="dh__video" data-src="{{ film3 }}" preload="none" poster="{{ f[10] }}" data-start="0" data-end-trim="0" muted playsinline aria-hidden="true"></video>{%- endif -%}</div>
+        <div class="dh__media{% if forloop.first %} is-active{% endif %}{% if f[7] != blank %} dh__media--trio{% endif %}"><video class="dh__video" data-src="{{ film }}" preload="{% if forloop.first %}auto{% else %}none{% endif %}" {% if forloop.first %}poster{% else %}data-poster{% endif %}="{{ f[1] }}" data-start="{{ f[2] | default: 0 }}" data-end-trim="{{ f[6] | default: 5.4 }}" muted playsinline aria-hidden="true"></video>{%- if f[7] != blank -%}{%- capture film2 -%}{% render 'sj-film-url', src: f[7] %}{%- endcapture -%}<video class="dh__video" data-src="{{ film2 }}" preload="none" data-poster="{{ f[8] }}" data-start="0" data-end-trim="0" muted playsinline aria-hidden="true"></video>{%- endif -%}{%- if f[9] != blank -%}{%- capture film3 -%}{% render 'sj-film-url', src: f[9] %}{%- endcapture -%}<video class="dh__video" data-src="{{ film3 }}" preload="none" data-poster="{{ f[10] }}" data-start="0" data-end-trim="0" muted playsinline aria-hidden="true"></video>{%- endif -%}</div>
       {%- endfor -%}
     </div>
     <div class="dh__content">
@@ -134,7 +137,7 @@
             {%- for r in rows -%}
               {%- assign f = r | split: '|' -%}
               {%- assign lines = f[3] | split: '~' -%}
-              <li><button class="dh__tab{% if forloop.first %} is-active{% endif %}" type="button" role="tab" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="dh-slide-{{ forloop.index }}"><span class="dh__prog"><i></i></span><span class="dh__tthumb"><img src="{{ f[1] }}" alt="" loading="lazy"></span><span class="dh__tcopy"><span>{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span><span>{% for l in lines %}{{ l | strip | escape }}{% unless forloop.last %} <br>{% endunless %}{% endfor %}</span></span></button></li>
+              <li><button class="dh__tab{% if forloop.first %} is-active{% endif %}" type="button" role="tab" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="dh-slide-{{ forloop.index }}"><span class="dh__prog"><i></i></span><span class="dh__tthumb"><img src="{{ f[1] }}&width=200" alt="" loading="lazy"></span><span class="dh__tcopy"><span>{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span><span>{% for l in lines %}{{ l | strip | escape }}{% unless forloop.last %} <br>{% endunless %}{% endfor %}</span></span></button></li>
             {%- endfor -%}
           </ul>
           <span class="dh__remain" aria-hidden="true"></span>

@@ -233,6 +233,8 @@
   // a film starts where the hands are working, never reaches its closing
   // card, and goes back to its start
   function prep(v) {
+    // later stories' stills wait in data-poster until their film is prepared
+    if (v && v.getAttribute('data-poster') && !v.getAttribute('poster')) v.setAttribute('poster', v.getAttribute('data-poster'));
     if (!v || v.__dh) return v;
     v.__dh = true;
     var start = parseFloat(v.getAttribute('data-start')) || 0;

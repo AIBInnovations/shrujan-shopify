@@ -25,22 +25,22 @@
   if s.tree != blank
     assign tree = s.tree | image_url: width: 1400
   else
-    assign tree = s.tree_asset | default: 'sj-heritage-tree.webp' | asset_url
+    assign tree = s.tree_asset | default: 'sj-heritage-tree.webp' | asset_url | append: '&width=1000'
   endif
   if s.scene != blank
     assign scene = s.scene | image_url: width: 1800
   else
-    assign scene = s.scene_asset | default: 'sj-heritage-campus-full.webp' | asset_url
+    assign scene = s.scene_asset | default: 'sj-heritage-campus-full.webp' | asset_url | append: '&width=1600'
   endif
   if s.tree_m != blank
     assign tree_m = s.tree_m | image_url: width: 900
   else
-    assign tree_m = s.tree_m_asset | default: 'sj-heritage-tree-m.webp' | asset_url
+    assign tree_m = s.tree_m_asset | default: 'sj-heritage-tree-m.webp' | asset_url | append: '&width=720'
   endif
   if s.scene_m != blank
     assign scene_m = s.scene_m | image_url: width: 1000
   else
-    assign scene_m = s.scene_m_asset | default: 'sj-heritage-campus-m.webp' | asset_url
+    assign scene_m = s.scene_m_asset | default: 'sj-heritage-campus-m.webp' | asset_url | append: '&width=820'
   endif
   assign depths = '0.8' | split: ','
   assign card_defaults = 'story-chanda.webp' | split: ','
@@ -62,7 +62,7 @@
           if pic != blank
             assign c_src = pic | image_url: width: 640
           else
-            assign c_src = s[asset_key] | default: card_defaults[i] | asset_url
+            assign c_src = s[asset_key] | default: card_defaults[i] | asset_url | append: '&width=640'
           endif
         -%}
         <figure class="hst__card hst__card--{{ k }}" data-depth="{{ depths[i] }}"><img src="{{ c_src }}" alt="{{ s[alt_key] | escape }}" loading="lazy"></figure>
@@ -73,7 +73,7 @@
           assign award_w = s.award_image.width
           assign award_h = s.award_image.height
         else
-          assign award_src = s.award_asset | default: 'sj-rolex-award-2006.webp' | asset_url
+          assign award_src = s.award_asset | default: 'sj-rolex-award-2006.webp' | asset_url | append: '&width=600'
           assign award_w = 900
           assign award_h = 1275
         endif
