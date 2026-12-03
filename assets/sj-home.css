@@ -6274,3 +6274,8 @@ html body [id$="__home-reels"] > section {
     display: none;
   }
 }
+
+/* tall model photographs (2026-12-03): keep the head in the frame */
+.craft3d__shot img {
+  object-position: 50% 8%;
+}
