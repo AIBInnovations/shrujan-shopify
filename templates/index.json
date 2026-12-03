@@ -671,7 +671,7 @@
           "settings": {
             "fallback": "story-chanda.webp",
             "alt": "Chanda Shroff, the founder of Shrujan",
-            "caption": "Chanda “Kaki” Shroff"
+            "caption": "Chanda Shroff"
           }
         },
         "tile-3": {
@@ -719,7 +719,7 @@
           "settings": {
             "fallback": "story-origin-4.webp",
             "alt": "Archive photograph of Shrujan artisans",
-            "caption": "Fifty-five years on"
+            "caption": "More than 55 years on"
           }
         }
       },
@@ -771,7 +771,7 @@
           "settings": {
             "icon": "clock-counter-clockwise",
             "title": "Since 1969",
-            "copy": "Over fifty-five years of craft"
+            "copy": "More than 55 years of craft"
           }
         }
       },
