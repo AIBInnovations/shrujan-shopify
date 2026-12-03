@@ -66,3 +66,6 @@
 .best-card__media:not(.is-loaded),
 .sp-card__media:not(.is-loaded){background-image:linear-gradient(100deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.5) 50%,rgba(255,255,255,0) 65%);background-size:220% 100%;animation:sj-shimmer 1.4s linear infinite}
 @media (prefers-reduced-motion:reduce){.piece__media,.best-card__media,.sp-card__media{animation:none!important}}
+
+/* the real heirloom photograph (2026-12-03): keep the face in the frame */
+.sp-hero__cloth{object-position:50% 8%}
