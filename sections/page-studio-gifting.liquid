@@ -7,7 +7,7 @@
   assign gifting_id = 'sj-gifting-' | append: section.id
   assign gifting_phone = cfg.phone | remove: ' ' | remove: '+' | remove: '-'
   assign gifting_text = 'Hello Shrujan, I would like help choosing gifts. My occasion, quantity and date are:' | url_encode
-  assign gifting_asset = cfg.hero_asset | default: 'shop-hero.webp'
+  assign gifting_asset = cfg.hero_asset | default: 'sj-gifting-hero.webp'
   assign gift_blocks = section.blocks | where: 'type', 'gift'
   assign offer_blocks = section.blocks | where: 'type', 'offer'
   assign step_blocks = section.blocks | where: 'type', 'step'
@@ -16,7 +16,7 @@
 <div class="sj-gifting sj-gifting--expanded" id="{{ gifting_id }}">
   <header class="sj-gifting__hero sj-gifting__wrap" aria-labelledby="{{ gifting_id }}-title">
     <figure class="sj-gifting__photo">
-      <img src="{% if cfg.hero_img != blank %}{{ cfg.hero_img | image_url: width: 1800 }}{% else %}{{ gifting_asset | asset_url }}{% endif %}" alt="{{ cfg.hero_alt | escape }}" width="1600" height="809" fetchpriority="high">
+      <img src="{% if cfg.hero_img != blank %}{{ cfg.hero_img | image_url: width: 1800 }}{% else %}{{ gifting_asset | asset_url }}{% endif %}" alt="{{ cfg.hero_alt | escape }}" width="2574" height="1300" fetchpriority="high">
     </figure>
     <div class="sj-gifting__hero-copy">
       <p class="sj-gifting__hero-eyebrow">Kutch, Gujarat <span aria-hidden="true">·</span> Since 1969</p>
@@ -227,7 +227,7 @@
       "type": "text",
       "id": "hero_asset",
       "label": "Hero theme asset",
-      "default": "shop-hero.webp",
+      "default": "sj-gifting-hero.webp",
       "info": "Used when no hero image is selected."
     },
     {
@@ -293,7 +293,7 @@
       "type": "text",
       "id": "hero_alt",
       "label": "Hero image alt text",
-      "default": "Shrujan embroidered tote, potli and cushion with Kutchi garments"
+      "default": "Shrujan gifts: embroidered potlis in a basket, three hand-embroidered pieces tied with ribbon, and the carved Shrujan gift box"
     },
     {
       "type": "text",
