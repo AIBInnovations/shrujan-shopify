@@ -6279,3 +6279,6 @@ html body [id$="__home-reels"] > section {
 .craft3d__shot img {
   object-position: 50% 8%;
 }
+.craft3d__shot img[src*="sj-craft-ajr"] {
+  object-position: 50% 68%;
+}
