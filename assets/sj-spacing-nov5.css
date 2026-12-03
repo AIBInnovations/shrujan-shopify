@@ -71,3 +71,5 @@
 .sp-hero__cloth[src*="sj-heirloom-cutout"]{top:3%;bottom:0;height:97%;width:auto;max-width:86%;object-fit:contain;object-position:50% 100%}
 /* the heirloom cut-out on the home Heritage card: sized by height so the whole figure shows */
 .ft__cloth[src*="sj-heirloom-cutout"]{top:4%;bottom:0;height:96%;width:auto;max-width:70%;right:4%;object-fit:contain;object-position:50% 100%}
+/* home Shop banner: the model's head stays in frame */
+.shopcta__media img{object-position:42% 0%}
