@@ -6282,3 +6282,8 @@ html body [id$="__home-reels"] > section {
 .craft3d__shot img[src*="sj-craft-ajr"] {
   object-position: 50% 68%;
 }
+
+/* with Raahi hidden, Shrujan Classic is the only shop tile: it takes the whole row */
+.col__tile--shop:not(.col__tile--shop ~ .col__tile--shop):not(:has(~ .col__tile--shop)) {
+  grid-column: 1 / -1;
+}
