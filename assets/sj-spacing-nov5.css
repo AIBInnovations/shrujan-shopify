@@ -68,4 +68,6 @@
 @media (prefers-reduced-motion:reduce){.piece__media,.best-card__media,.sp-card__media{animation:none!important}}
 
 /* the real heirloom photograph (2026-12-03): keep the face in the frame */
-.sp-hero__cloth[src*="sj-heritage-orange"]{top:0;height:100%;object-fit:cover;object-position:50% 34%;filter:none}
+.sp-hero__cloth[src*="sj-heirloom-cutout"]{top:3%;bottom:0;height:97%;width:auto;max-width:86%;object-fit:contain;object-position:50% 100%}
+/* the heirloom cut-out on the home Heritage card: sized by height so the whole figure shows */
+.ft__cloth[src*="sj-heirloom-cutout"]{top:4%;bottom:0;height:96%;width:auto;max-width:70%;right:4%;object-fit:contain;object-position:50% 100%}
