@@ -6289,7 +6289,9 @@ html body [id$="__home-reels"] > section {
 }
 
 /* flipped split (text left, photo right): the photo takes the wider column, less empty space */
-.ft--flip .ft__split {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
-  gap: clamp(28px, 4vw, 72px);
+@media (min-width: 721px) {
+  .ft--flip .ft__split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: clamp(28px, 4vw, 72px);
+  }
 }
