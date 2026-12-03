@@ -6287,3 +6287,9 @@ html body [id$="__home-reels"] > section {
 .col__tile--shop:not(.col__tile--shop ~ .col__tile--shop):not(:has(~ .col__tile--shop)) {
   grid-column: 1 / -1;
 }
+
+/* flipped split (text left, photo right): the photo takes the wider column, less empty space */
+.ft--flip .ft__split {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: clamp(28px, 4vw, 72px);
+}
