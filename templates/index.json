@@ -608,17 +608,6 @@
             "link": "/pages/shop-shrujan",
             "cta_label": "Explore Collection"
           }
-        },
-        "b14": {
-          "type": "tile",
-          "settings": {
-            "fallback": "",
-            "alt": "",
-            "name": "Raahi",
-            "note": "Easy, contemporary clothing shaped by craft and made for comfort, movement and daily life.",
-            "link": "/pages/shop-shrujan?c=clothing",
-            "cta_label": "Explore Collection"
-          }
         }
       },
       "block_order": [
@@ -630,7 +619,6 @@
         "b6",
         "b7",
         "b13",
-        "b14",
         "b8",
         "b9",
         "b10",
@@ -731,7 +719,7 @@
           "settings": {
             "fallback": "story-origin-4.webp",
             "alt": "Archive photograph of Shrujan artisans",
-            "caption": "Five decades on"
+            "caption": "Fifty-five years on"
           }
         }
       },
@@ -783,7 +771,7 @@
           "settings": {
             "icon": "clock-counter-clockwise",
             "title": "Since 1969",
-            "copy": "Over five decades of craft"
+            "copy": "Over fifty-five years of craft"
           }
         }
       },
