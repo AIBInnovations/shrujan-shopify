@@ -81,7 +81,7 @@ html .sp-hero .sp-hero__photo.is-seated::after{display:none}
 /* Craft Traditions intro (2026-12-03): photograph left, heading and words right, centred together */
 html .craft-open{display:grid;grid-template-columns:minmax(0,0.95fr) minmax(0,1.05fr);gap:clamp(32px,6vw,96px);align-items:center}
 html .craft-open__visual{display:block}
-html .craft-open__photo{margin:0;aspect-ratio:4/5;height:auto;overflow:hidden;border-radius:var(--radius,8px)}
-html .craft-open__photo img{width:100%;height:100%;object-fit:cover;object-position:40% 35%}
+html body .craft-open .craft-open__photo{margin:0;aspect-ratio:4/5;height:auto;overflow:hidden;border-radius:var(--radius,8px)}
+html body .craft-open .craft-open__photo img{width:100%;height:100%;object-fit:cover;object-position:40% 35%}
 html .craft-open__copy .craft-open__lead{margin:0 0 32px}
-@media(max-width:900px){html .craft-open{grid-template-columns:1fr;gap:32px}html .craft-open__photo{aspect-ratio:4/3}}
+@media(max-width:900px){html .craft-open{grid-template-columns:1fr;gap:32px}html body .craft-open .craft-open__photo{aspect-ratio:4/3}}
