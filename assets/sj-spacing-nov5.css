@@ -75,4 +75,4 @@
 /* home collection: a lone shop tile (Raahi hidden) takes the whole row */
 .col__grid > .col__tile:not(.col__tile--shop) + .col__tile--shop:last-child{grid-column:1 / -1}
 /* Heritage page: the whole photograph fills the right side of the hero (2026-12-03) */
-@media (min-width:901px){.sp-hero__photo{position:absolute;top:0;right:0;bottom:0;width:46%;margin:0;transform:none!important}.sp-hero__photo img{height:100%;aspect-ratio:auto;border-radius:0;box-shadow:none;object-position:50% 25%}.sp-hero__photo::after{display:none}}
+@media (min-width:901px){html .sp-hero .sp-hero__photo{position:absolute;top:0;right:0;bottom:0;width:46%;margin:0;transform:none!important}html .sp-hero .sp-hero__photo img{height:100%;aspect-ratio:auto;border-radius:0;box-shadow:none;object-position:50% 25%}html .sp-hero .sp-hero__photo::after{display:none}}
