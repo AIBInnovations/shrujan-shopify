@@ -1342,7 +1342,9 @@
         "heirloom_8"
       ],
       "settings": {
-        "only_handle": "studio-heritage"
+        "only_handle": "studio-heritage",
+        "art_photo": "sj-heritage-orange-3864.webp",
+        "art_photo_alt": "A red hand-embroidered heirloom sari, worn"
       }
     },
     "avinya": {
