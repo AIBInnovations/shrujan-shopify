@@ -6320,7 +6320,7 @@ html body [id$="__home-reels"] > section {
   transition: transform 1.2s var(--ease);
 }
 .ft__trio-pic:hover img { transform: scale(1.03); }
-.ft__trio-pic--low { transform: translateY(clamp(24px, 4vw, 56px)); }
+.ft__trio-pic--low { transform: none; }
 .ft__trio-mid {
   display: flex;
   flex-direction: column;
