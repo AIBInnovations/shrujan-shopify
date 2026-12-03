@@ -1233,10 +1233,12 @@
         "title_1": "Gifting &",
         "title_2": "Collaborations",
         "lede": "We work with organisations and individuals on refined handcrafted gifting projects rooted in craft and thoughtful design.",
-        "image_asset": "sj-gifting-pair.webp",
-        "image_alt": "Three hand-embroidered pieces tied with ribbon beside a carved Shrujan gift box",
+        "image_asset": "sj-gifting-potli.webp",
+        "image_alt": "Embroidered silk potlis on a woven basket, with three hand-embroidered pieces tied with ribbon",
         "btn_label": "Enquire About Gifting",
-        "btn_link": "/pages/studio-gifting"
+        "btn_link": "/pages/studio-gifting",
+        "image_2_asset": "sj-gifting-boxed.webp",
+        "image_2_alt": "Three hand-embroidered pieces tied with ribbon beside the carved Shrujan gift box"
       }
     },
     "feature-visit": {

@@ -96,7 +96,12 @@
         assign pic_alt = s.image_alt
       endif
     -%}
+    {%- if s.image_2_asset != blank -%}
+    {%- comment -%} Two photographs either side of the words (Gifting, 2026-12-03). {%- endcomment -%}
+    <div class="ft__trio"><figure class="ft__trio-pic"><img src="{{ pic }}&width=900" alt="{{ pic_alt | escape }}" loading="lazy" width="3" height="4"></figure><div class="ft__trio-mid"><span class="ft__trio-orn" aria-hidden="true"></span>{{ head }}{%- if s.btn_label != blank -%}<a class="ft__btn" href="{{ s.btn_link | escape }}">{{ s.btn_label | escape }} {{ arrow }}</a>{%- endif -%}</div><figure class="ft__trio-pic ft__trio-pic--low"><img src="{{ s.image_2_asset | asset_url }}&width=900" alt="{{ s.image_2_alt | escape }}" loading="lazy" width="3" height="4"></figure></div>
+    {%- else -%}
     <div class="ft__split"><div class="ft__media"><img src="{{ pic }}" alt="{{ pic_alt | escape }}" loading="lazy"></div><div class="ft__side">{{ head }}{%- if s.btn_label != blank -%}<a class="ft__btn" href="{{ s.btn_link | escape }}"{% if s.btn_link contains 'http' %} target="_blank" rel="noopener"{% endif %}>{{ s.btn_label | escape }} {{ arrow }}</a>{%- endif -%}</div></div>
+    {%- endif -%}
   {%- else -%}
     <div class="ft__head">{{ head }}</div><div class="ft__cards">
     {%- for b in section.blocks -%}
@@ -201,6 +206,8 @@
       "id": "image_alt",
       "label": "Picture description"
     },
+    { "type": "text", "id": "image_2_asset", "label": "Second photograph (theme file)", "info": "Split layout: with a second photograph, the words sit between the two." },
+    { "type": "text", "id": "image_2_alt", "label": "Second photograph: description" },
     {
       "type": "image_picker",
       "id": "image_m",
