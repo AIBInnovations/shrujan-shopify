@@ -1742,12 +1742,19 @@
         "done_title": "Thank you, we have your request.",
         "done_text": "We will confirm the day and time with you on WhatsApp or by email."
       }
+    },
+    "embroideries": {
+      "type": "craft-embroideries",
+      "settings": {
+        "only_handle": "video"
+      }
     }
   },
   "order": [
     "shop",
     "story",
     "craft",
+    "embroideries",
     "lldc",
     "visit",
     "visit_book",
