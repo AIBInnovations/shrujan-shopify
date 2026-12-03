@@ -257,6 +257,32 @@
   </section>
 {%- endif %}
 </div>
+<script>
+/* Seat the arched photograph inside the wall picture's inner arch (2026-12-03).
+   The wall is drawn "cover" at 70% 50%, so its arches move with the hero's
+   shape; this measures the hero, works out where the wall's inner arch lands
+   (gold lines at x 445-724 of 790, apex near y 15 of 528) and places the
+   photo just inside it. Desktop only; phones keep the stacked photo. */
+(function () {
+  var hero = document.querySelector('.sp--heritage .sp-hero');
+  var fig = hero && hero.querySelector('.sp-hero__photo');
+  if (!fig) return;
+  var IW = 790, IH = 528, L = 452, R = 717, T = 24, B = 528;
+  function seat() {
+    if (window.innerWidth <= 900) { fig.removeAttribute('style'); fig.classList.remove('is-seated'); return; }
+    var w = hero.clientWidth, h = hero.clientHeight;
+    var sc = Math.max(w / IW, h / IH), bw = IW * sc, bh = IH * sc;
+    var ox = (w - bw) * 0.7, oy = (h - bh) * 0.5;
+    var top = Math.max(0, oy + T * sc), left = ox + L * sc, width = (R - L) * sc;
+    var height = Math.min(h - top, (B - T) * sc);
+    fig.classList.add('is-seated');
+    fig.style.cssText = 'position:absolute;margin:0;transform:none;left:' + left + 'px;top:' + top + 'px;width:' + width + 'px;height:' + height + 'px';
+  }
+  seat();
+  window.addEventListener('resize', seat);
+  if (window.ResizeObserver) new ResizeObserver(seat).observe(hero);
+})();
+</script>
 <script src="{{ 'sj-studio.js' | asset_url }}" defer></script>
 <script>
 (function () {

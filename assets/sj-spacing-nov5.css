@@ -75,3 +75,6 @@
 /* home collection: a lone shop tile (Raahi hidden) takes the whole row */
 .col__grid > .col__tile:not(.col__tile--shop) + .col__tile--shop:last-child{grid-column:1 / -1}
 /* resync 1796298076 */
+/* the photograph seated in the wall arch (page-studio-heritage script) */
+html .sp-hero .sp-hero__photo.is-seated img{height:100%;aspect-ratio:auto;object-position:50% 0%}
+html .sp-hero .sp-hero__photo.is-seated::after{display:none}
