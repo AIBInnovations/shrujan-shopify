@@ -145,7 +145,7 @@
 
   .emb__body { display: none; }
 
-  .emb__pl { display: none; }
+  .emb .emb__pl { display: none; }
 
   .emb__sum { padding: 16px 0 16px 8px; position: relative; }
 
@@ -188,8 +188,9 @@
 }
 
 @media (min-width: 1280px) {
-  .emb__stage { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: end; }
+  .emb__stage { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 40px; }
   .emb__stage .emb__fig { aspect-ratio: 4 / 5; }
+  .emb__stage .emb__h { font-size: clamp(26px, 2.2vw, 32px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
