@@ -85,3 +85,5 @@ html body .craft-open .craft-open__photo{margin:0;aspect-ratio:4/5;height:auto;o
 html body .craft-open .craft-open__photo img{width:100%;height:100%;object-fit:cover;object-position:40% 35%}
 html .craft-open__copy .craft-open__lead{margin:0 0 32px}
 @media(max-width:900px){html .craft-open{grid-template-columns:1fr;gap:32px}html body .craft-open .craft-open__photo{aspect-ratio:4/3}}
+/* product page: link to the embroidery chapter */
+.pdp__emb{margin:12px 0 16px}.pdp__emb a{display:inline-flex;align-items:center;gap:8px;font-size:var(--fs-xs);letter-spacing:.18em;text-transform:uppercase;color:var(--gerua,#924241);border-bottom:1px solid currentColor;padding-bottom:3px}

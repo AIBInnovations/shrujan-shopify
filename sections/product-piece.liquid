@@ -404,6 +404,27 @@
           </ul>
         {%- endif -%}
 
+        {%- liquid
+          comment
+            The product's embroidery, found in its title, description or tags,
+            links to its chapter in The living embroideries of Kutch (2026-12-03).
+          endcomment
+          assign emb_tags = product.tags | join: ' '
+          assign emb_hay = product.title | append: ' ' | append: product.description | append: ' ' | append: emb_tags | strip_html | downcase
+          assign emb_map = 'khudi tebha|kuditebha|khudi-tebha|Khudi Tebha^kambhiro|kambiro|kambiro|Kambiro^garasiya|garaasiya|jat-garasiya|Jat-Garasiya^daaneta|dhaneta|jat-daaneta|Jat-Daaneta^soof|soof|soof|Soof^khaarek|kharek|khaarek|Khaarek^neran|neran|neran|Neran^rabari|rabaari|rabaari|Rabaari^chopad|chopad|chopad|Mutva-Chopad^mukko|mukko|mukko|Mutva-Mukko^katari|katari|katari|Mutva-Katari^node pakko|node-pakko|node-pakko|Node-Pakko^mutwa|mutva|mutva-pakko|Mutva-Pakko^ahir|ahir|ahir|Ahir^aari|aari|aari|Mochi-Aari^pakko|paako|pakko|Sodha-Jadeja Pakko' | split: '^'
+          assign emb_slug = ''
+          for row in emb_map
+            assign f = row | split: '|'
+            if emb_hay contains f[0] or emb_hay contains f[1]
+              assign emb_slug = f[2]
+              assign emb_name = f[3]
+              break
+            endif
+          endfor
+        -%}
+        {%- if emb_slug != blank -%}
+          <p class="pdp__emb"><a href="/pages/video#{{ emb_slug }}">Know the embroidery: {{ emb_name }} <i class="sj-i sj-i--arrow-right ms" aria-hidden="true"></i></a></p>
+        {%- endif -%}
         {%- if product.description != blank -%}
           <div class="pdp__description store-article"{% if care_in_description %} id="care" data-pdp-care-description{% endif %}>{{ product.description }}</div>
         {%- endif -%}
