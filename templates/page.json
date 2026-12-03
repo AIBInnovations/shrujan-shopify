@@ -782,22 +782,22 @@
         "b5": {
           "type": "figure",
           "settings": {
-            "asset": "lldc-gallery-1.webp",
-            "alt": "Mannequins in the embroidered dress of Kutchi communities, in a museum gallery"
+            "asset": "sj-lldc-real-1.webp",
+            "alt": "The Living and Learning Design Centre at Ajrakhpur, seen from above among its trees"
           }
         },
         "b6": {
           "type": "figure",
           "settings": {
-            "asset": "lldc-gallery-2.webp",
-            "alt": "Gallery wall of framed embroidery panels beside costumed figures"
+            "asset": "sj-lldc-real-2.webp",
+            "alt": "The ochre walls of the LLDC building at Ajrakhpur"
           }
         },
         "b7": {
           "type": "figure",
           "settings": {
-            "asset": "lldc-gallery-3.webp",
-            "alt": "A curved gallery of Kutchi costume under museum lighting"
+            "asset": "sj-lldc-real-3.webp",
+            "alt": "The LLDC entrance at night"
           }
         },
         "b8": {
@@ -1264,46 +1264,60 @@
             "copy": "Each piece is photographed, measured and documented at the LLDC in Bhuj, so the record of how it was made outlives the cloth itself."
           }
         },
-        "b11": {
+        "heirloom_1": {
           "type": "shot",
           "settings": {
-            "asset": "sj-red-hand-ahir-embroidered-kanchli-1.webp",
-            "alt": "The red hand-embroidered Ahir kanchli, worn with an ivory sari"
+            "asset": "sj-heirloom-1.webp",
+            "alt": ""
           }
         },
-        "b12": {
+        "heirloom_2": {
           "type": "shot",
           "settings": {
-            "asset": "sj-shawl-copy-2-1.webp",
-            "alt": "A hand-embroidered Soof shawl in maroon, worn"
+            "asset": "sj-heirloom-2.webp",
+            "alt": ""
           }
         },
-        "b13": {
+        "heirloom_3": {
           "type": "shot",
           "settings": {
-            "asset": "sj-dupatta-copy-1-1.webp",
-            "alt": "A red and black hand-embroidered dupatta, worn"
+            "asset": "sj-heirloom-3.webp",
+            "alt": ""
           }
         },
-        "b14": {
+        "heirloom_4": {
           "type": "shot",
           "settings": {
-            "asset": "sj-red-hand-ahir-embroidered-kanchli-2.webp",
-            "alt": "The red hand-embroidered Ahir kanchli, from the back"
+            "asset": "sj-heirloom-4.webp",
+            "alt": ""
           }
         },
-        "b15": {
+        "heirloom_5": {
           "type": "shot",
           "settings": {
-            "asset": "sj-shawl-copy-3-1.webp",
-            "alt": "A hand-embroidered Soof shawl in pink, worn"
+            "asset": "sj-heirloom-5.webp",
+            "alt": ""
           }
         },
-        "b16": {
+        "heirloom_6": {
           "type": "shot",
           "settings": {
-            "asset": "sj-dupatta-copy-3-1.webp",
-            "alt": "A red hand-embroidered dupatta, worn"
+            "asset": "sj-heirloom-6.webp",
+            "alt": ""
+          }
+        },
+        "heirloom_7": {
+          "type": "shot",
+          "settings": {
+            "asset": "sj-heirloom-7.webp",
+            "alt": ""
+          }
+        },
+        "heirloom_8": {
+          "type": "shot",
+          "settings": {
+            "asset": "sj-heirloom-8.webp",
+            "alt": ""
           }
         }
       },
@@ -1318,12 +1332,14 @@
         "b8",
         "b9",
         "b10",
-        "b11",
-        "b12",
-        "b13",
-        "b14",
-        "b15",
-        "b16"
+        "heirloom_1",
+        "heirloom_2",
+        "heirloom_3",
+        "heirloom_4",
+        "heirloom_5",
+        "heirloom_6",
+        "heirloom_7",
+        "heirloom_8"
       ],
       "settings": {
         "only_handle": "studio-heritage"
