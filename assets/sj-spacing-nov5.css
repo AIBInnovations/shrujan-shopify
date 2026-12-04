@@ -75,19 +75,27 @@
 /* home collection: a lone shop tile (Raahi hidden) takes the whole row */
 .col__grid > .col__tile:not(.col__tile--shop) + .col__tile--shop:last-child{grid-column:1 / -1}
 /* resync 1796298076 */
-/* the photograph seated in the wall arch (page-studio-heritage script) */
-html .sp-hero .sp-hero__photo.is-seated img{height:100%;aspect-ratio:auto;object-position:50% 0%}
-html .sp-hero .sp-hero__photo.is-seated::after{display:none}
-/* Heritage hero, desktop: the wall hangs from the top, so the whole arch is in view at every screen size and the seated photo's curve lies on it (2026-12-04, "arc match nhi kr rha") */
-@media (min-width:901px){html .sp--heritage .sp-hero{background-position:70% 0%}}
-/* Heritage hero (2026-12-04, "hero not at all looking good"): the photograph is a dark-ground studio shot, so the arch reads as a doorway in the wall; the faint name behind is dropped (it showed as a cut-off "Herit"); the figures sit under the words and their rule stops before the photograph */
+/* Heritage hero (2026-12-04, "remove the bg hero arch image, use the model image as a whole"): no wall, no arch; the photograph of the
+   model on her dark ground is the hero. Desktop: a wide version fills it, she stands on the right looking toward the words.
+   Phones: the portrait version, edge to edge under the words. The ground colour is the photograph's own (21,11,9). */
+html .sp--heritage .sp-hero{background:#150b09}
 html .sp--heritage .sp-hero__ghost{display:none}
+html .sp--heritage .sp-hero__photo::after{display:none}
+html .sp--heritage .sp-hero__photo picture{display:block;height:100%}
+html .sp--heritage .sp-hero__photo img{border-radius:0;box-shadow:none}
 @media (min-width:901px){
- html .sp--heritage .sp-hero{padding-bottom:160px}
+ html .sp--heritage .sp-hero{min-height:clamp(600px,calc(100svh - 104px),880px);padding-bottom:160px}
+ html .sp--heritage .sp-hero::before{background:linear-gradient(90deg,rgba(21,11,9,.6) 0%,rgba(21,11,9,0) 52%)}
+ html .sp--heritage .sp-hero__photo{position:absolute;inset:0;z-index:-2;width:auto;margin:0;transform:none!important;will-change:auto}
+ html .sp--heritage .sp-hero__photo img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:100% 0%}
  html .sp--heritage .sp-hero__stats{right:auto;width:min(560px,calc(50% - var(--sp-side) - 48px))}
  html .sp--heritage .sp-hero__stats li{flex-direction:column;align-items:flex-start;gap:8px;padding-right:24px}
  html .sp--heritage .sp-hero__stats li + li{padding-left:24px}
- html .sp--heritage .sp-hero__photo.is-seated img{object-position:50% 35%}
+}
+@media (max-width:900px){
+ html .sp--heritage .sp-hero::before{background:none}
+ html .sp--heritage .sp-hero__photo{justify-self:stretch;width:auto;margin:8px calc(-1 * var(--gutter,16px)) 24px}
+ html .sp--heritage .sp-hero__photo img{aspect-ratio:3/4;object-position:50% 0%}
 }
 /* Craft Traditions intro (2026-12-03): photograph left, heading and words right, centred together */
 html .craft-open{display:grid;grid-template-columns:minmax(0,0.95fr) minmax(0,1.05fr);gap:clamp(32px,6vw,96px);align-items:center}

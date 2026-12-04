@@ -1343,7 +1343,8 @@
       ],
       "settings": {
         "only_handle": "studio-heritage",
-        "art_photo": "sj-heritage-hero-4531.webp",
+        "art_photo": "sj-heritage-hero-portrait.webp",
+        "art_photo_wide": "sj-heritage-hero-wide.webp",
         "art_photo_alt": "A maroon Heritage piece, its yoke and sleeves densely hand-embroidered, worn"
       }
     },

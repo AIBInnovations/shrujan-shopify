@@ -81,6 +81,10 @@
   elsif s.art_photo != blank
     assign sp_photo = s.art_photo | asset_url
   endif
+  assign sp_photo_wide = ''
+  if s.art_photo_wide != blank
+    assign sp_photo_wide = s.art_photo_wide | asset_url
+  endif
   assign sp_wa = s.whatsapp | default: '919099974319' | remove: '+' | remove: ' ' | remove: '-'
   assign sp_wa_text = s.whatsapp_text | default: 'Hello Shrujan, I would like to know more about the Heritage Collection.'
 -%}
@@ -105,7 +109,10 @@
     </div>
     {%- if sp_photo != blank %}
     <figure class="sp-hero__photo" data-sp-depth="-0.05">
-      <img src="{{ sp_photo }}" alt="{{ s.art_photo_alt | escape }}" fetchpriority="high">
+      <picture>
+        {%- if sp_photo_wide != blank %}<source media="(min-width: 901px)" srcset="{{ sp_photo_wide }}&width=1600 1600w, {{ sp_photo_wide }}&width=2560 2560w" sizes="100vw">{% endif %}
+        <img src="{{ sp_photo }}" alt="{{ s.art_photo_alt | escape }}" fetchpriority="high">
+      </picture>
       {%- if s.art_photo_caption != blank %}<figcaption>{{ s.art_photo_caption | escape }}</figcaption>{% endif %}
     </figure>
     {%- else %}
@@ -257,38 +264,6 @@
   </section>
 {%- endif %}
 </div>
-<script>
-/* Seat the arched photograph inside the wall picture's inner arch (2026-12-03).
-   The wall is drawn "cover" (desktop: 70% 0%, set in sj-spacing-nov5.css),
-   so its arches move with the hero's shape; this reads the wall's position,
-   measures the hero, works out where the wall's inner arch lands
-   (gold lines at x 445-724 of 790, apex near y 15 of 528) and places the
-   photo just inside it. Desktop only; phones keep the stacked photo. */
-(function () {
-  var hero = document.querySelector('.sp--heritage .sp-hero');
-  var fig = hero && hero.querySelector('.sp-hero__photo');
-  if (!fig) return;
-  var IW = 790, IH = 528, L = 452, R = 717, T = 24, B = 528;
-  function seat() {
-    if (window.innerWidth <= 900) { fig.removeAttribute('style'); fig.classList.remove('is-seated'); return; }
-    var w = hero.clientWidth, h = hero.clientHeight;
-    var sc = Math.max(w / IW, h / IH), bw = IW * sc, bh = IH * sc;
-    /* read where the wall really sits (desktop: 70% 0%, so the arch's top
-       is always on screen and the photo's curve meets it) */
-    var bp = getComputedStyle(hero).backgroundPosition.split(' ');
-    var px = /%$/.test(bp[0]) ? parseFloat(bp[0]) / 100 : 0.7;
-    var py = /%$/.test(bp[1] || '') ? parseFloat(bp[1]) / 100 : 0;
-    var ox = (w - bw) * px, oy = (h - bh) * py;
-    var top = Math.max(0, oy + T * sc), left = ox + L * sc, width = (R - L) * sc;
-    var height = Math.min(h - top, (B - T) * sc);
-    fig.classList.add('is-seated');
-    fig.style.cssText = 'position:absolute;margin:0;transform:none;left:' + left + 'px;top:' + top + 'px;width:' + width + 'px;height:' + height + 'px';
-  }
-  seat();
-  window.addEventListener('resize', seat);
-  if (window.ResizeObserver) new ResizeObserver(seat).observe(hero);
-})();
-</script>
 <script src="{{ 'sj-studio.js' | asset_url }}" defer></script>
 <script>
 (function () {
@@ -812,6 +787,12 @@
       "id": "art_photo",
       "label": "Or theme image file",
       "info": "Leave empty for the scene (the cloth on sandstone, the pots)."
+    },
+    {
+      "type": "text",
+      "id": "art_photo_wide",
+      "label": "Hero photograph, wide version for desktop (theme image file)",
+      "info": "Fills the whole hero on screens wider than 900px, the person on the right. Phones use the photograph above."
     },
     {
       "type": "text",
