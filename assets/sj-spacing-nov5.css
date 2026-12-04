@@ -86,7 +86,7 @@ html .sp--heritage .sp-hero__photo img{border-radius:0;box-shadow:none}
 @media (min-width:901px){
  html .sp--heritage .sp-hero{min-height:clamp(600px,calc(100svh - 104px),880px);padding-bottom:160px}
  html .sp--heritage .sp-hero::before{background:linear-gradient(90deg,rgba(21,11,9,.6) 0%,rgba(21,11,9,0) 52%)}
- html .sp--heritage .sp-hero__photo{position:absolute;inset:0;z-index:-2;width:auto;margin:0;transform:none!important;will-change:auto}
+ html .sp--heritage .sp-hero__photo{position:absolute;inset:0;z-index:-2;align-self:stretch;justify-self:stretch;width:auto;height:auto;margin:0;transform:none!important;will-change:auto}
  html .sp--heritage .sp-hero__photo img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:100% 0%}
  html .sp--heritage .sp-hero__stats{right:auto;width:min(560px,calc(50% - var(--sp-side) - 48px))}
  html .sp--heritage .sp-hero__stats li{flex-direction:column;align-items:flex-start;gap:8px;padding-right:24px}
@@ -95,7 +95,7 @@ html .sp--heritage .sp-hero__photo img{border-radius:0;box-shadow:none}
 @media (max-width:900px){
  html .sp--heritage .sp-hero::before{background:none}
  html .sp--heritage .sp-hero__photo{justify-self:stretch;width:auto;margin:8px calc(-1 * var(--gutter,16px)) 24px}
- html .sp--heritage .sp-hero__photo img{aspect-ratio:3/4;object-position:50% 0%}
+ html .sp--heritage .sp-hero__photo img{aspect-ratio:3/4;object-position:50% 0%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%);mask-image:linear-gradient(180deg,transparent 0,#000 18%)}
 }
 /* Craft Traditions intro (2026-12-03): photograph left, heading and words right, centred together */
 html .craft-open{display:grid;grid-template-columns:minmax(0,0.95fr) minmax(0,1.05fr);gap:clamp(32px,6vw,96px);align-items:center}
