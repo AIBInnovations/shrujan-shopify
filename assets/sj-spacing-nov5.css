@@ -117,6 +117,10 @@ html .sp-hero__work figcaption b{display:block;margin-bottom:4px;font:400 17px/1
  html .sp-hero__work{justify-self:center;margin:8px auto 24px;text-align:center}
  html .sp-hero__work img{height:auto;width:min(72vw,340px);margin:0 auto}
 }
+/* Home studio cards, the small close-up panel (2026-12-04, "the image is moving out" of the Avinya card's words panel): the row
+   is held to the panel's height, so a tall close-up crops inside it instead of growing the row past the card */
+html .ft__detail{grid-template-rows:minmax(0,1fr)}
+html .ft__detail > img{min-height:0;height:100%}
 /* Craft Traditions intro (2026-12-03): photograph left, heading and words right, centred together */
 html .craft-open{display:grid;grid-template-columns:minmax(0,0.95fr) minmax(0,1.05fr);gap:clamp(32px,6vw,96px);align-items:center}
 html .craft-open__visual{display:block}
