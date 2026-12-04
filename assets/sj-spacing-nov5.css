@@ -80,6 +80,14 @@ html .sp-hero .sp-hero__photo.is-seated img{height:100%;aspect-ratio:auto;object
 html .sp-hero .sp-hero__photo.is-seated::after{display:none}
 /* Heritage hero, desktop: the wall hangs from the top, so the whole arch is in view at every screen size and the seated photo's curve lies on it (2026-12-04, "arc match nhi kr rha") */
 @media (min-width:901px){html .sp--heritage .sp-hero{background-position:70% 0%}}
+/* Heritage hero (2026-12-04, "hero not at all looking good"): the photograph is a dark-ground studio shot, so the arch reads as a doorway in the wall; the faint name behind is dropped (it showed as a cut-off "Herit"); the figures sit under the words and their rule stops before the photograph */
+html .sp--heritage .sp-hero__ghost{display:none}
+@media (min-width:901px){
+ html .sp--heritage .sp-hero{padding-bottom:160px}
+ html .sp--heritage .sp-hero__stats{right:auto;width:min(560px,calc(50% - var(--sp-side) - 48px))}
+ html .sp--heritage .sp-hero__stats li{flex-direction:column;align-items:flex-start;gap:8px;padding-right:24px}
+ html .sp--heritage .sp-hero__stats li + li{padding-left:24px}
+}
 /* Craft Traditions intro (2026-12-03): photograph left, heading and words right, centred together */
 html .craft-open{display:grid;grid-template-columns:minmax(0,0.95fr) minmax(0,1.05fr);gap:clamp(32px,6vw,96px);align-items:center}
 html .craft-open__visual{display:block}
