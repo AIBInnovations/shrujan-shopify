@@ -677,8 +677,8 @@
         "tile-3": {
           "type": "tile",
           "settings": {
-            "fallback": "craft-hero.webp",
-            "alt": "Embroiderers of Kutch working together outside their village",
+            "fallback": "sj-embroiderers.webp",
+            "alt": "Craftswomen of Kutch embroidering together",
             "caption": "The embroiderers of Kutch"
           }
         },
@@ -1188,14 +1188,14 @@
             "name": "Avinya",
             "text": "Textile works that explore new expressions of craft. Created through experimentation and collaboration, Avinya pieces bring traditional knowledge into contemporary spaces.",
             "note": "",
-            "image_asset": "sj-studio-cloth-avinya.webp",
-            "image_alt": "An indigo and saffron textile draped over sandstone blocks",
+            "image_asset": "sj-avinya-cutout.webp",
+            "image_alt": "An Avinya textile work: a footprint of white felt, embroidered in red with lines of script",
             "btn_label": "Discover Avinya",
             "btn_link": "/pages/studio-avinya",
             "look": "light",
             "wall_asset": "sj-studio-wall-indigo.webp",
-            "back_asset": "sj-studio-stone.webp",
-            "front_asset": "sj-studio-pots.webp",
+            "back_asset": "",
+            "front_asset": "",
             "front_crop": "right",
             "detail_asset": "sj-studio-detail-avinya.webp",
             "detail_alt": "Skeins of indigo and saffron yarn",

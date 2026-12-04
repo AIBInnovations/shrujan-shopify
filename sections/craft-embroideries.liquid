@@ -1,155 +1,228 @@
 {%- render 'section-design', section: section -%}
 {%- comment -%}
   The sixteen living embroideries of Kutch, from Shrujan's "16 Emb Panel
-  Details" (2026-12-03), on the Craft Traditions page. Desktop: a numbered
-  index on the left, the chosen style's photograph and words in a sticky stage
-  on the right. Phones: the same items as a native accordion (details). Each
-  style has an anchor (/pages/video#soof). Styles in assets/sj-emb.css.
+  Details" (2026-12-03), on the Craft Traditions page. A swatch book: the
+  sixteen photographs in a 4 x 4 grid (2 across on phones), each opening its
+  story in a dialog with previous / next. The words stay in the page for search
+  engines. Each style keeps its anchor (/pages/video#soof opens Soof). Styles
+  in assets/sj-emb.css.
 {%- endcomment -%}
 {%- if section.settings.only_handle == blank or page.handle == section.settings.only_handle -%}
 {{ 'sj-emb.css' | asset_url | stylesheet_tag }}
-<section class="emb" id="embroideries" aria-labelledby="emb-title-{{ section.id }}">
-  <div class="emb__pin" data-emb>
-    <div class="emb__track">
-      <div class="emb__intro">
+<section class="emb" id="embroideries" aria-labelledby="emb-title-{{ section.id }}" data-emb>
+  <div class="emb__wrap">
+    <header class="emb__head">
+      <div class="emb__head-l">
         <p class="emb__kicker">{{ section.settings.kicker | escape }}</p>
         <h2 class="emb__title" id="emb-title-{{ section.id }}">{{ section.settings.title }}</h2>
-        <p class="emb__lede">{{ section.settings.lede | escape }}</p>
-        <p class="emb__cue" aria-hidden="true"><span></span>Scroll to travel through all sixteen</p>
       </div>
-      <article class="emb__card" id="ahir" aria-label="01. Ahir and Meghwaad Gurjar">
-        <span class="emb__big" aria-hidden="true">01</span>
-        <figure class="emb__fig"><img src="{{ 'sj-emb-01.webp' | asset_url }}&width=720" srcset="{{ 'sj-emb-01.webp' | asset_url }}&width=420 420w, {{ 'sj-emb-01.webp' | asset_url }}&width=720 720w" sizes="(max-width: 900px) 78vw, 30vw" width="720" height="720" alt="Ahir and Meghwaad Gurjar embroidery, close up" loading="lazy"></figure>
-        <div class="emb__copy"><p class="emb__eye">01 / 16 · Ahir and Meghwaad Gurjar communities</p><h3 class="emb__h">Ahir and Meghwaad Gurjar</h3><p>This embroidery is bright, bold and has lots of mirrors. The motifs are large and depict flowers, animals and birds. There are also two figurative motifs: the Kaanudo, a representation of Lord Krishna, and the mahiyaari, the milkmaid.</p><p>The motifs are outlined with the saankdi stitch, filled in with the vaano stitch and highlighted with the daano or the bakhiyo stitch.</p></div>
-      </article>
-      <article class="emb__card" id="pakko" aria-label="02. Sodha-Jadeja Pakko">
-        <span class="emb__big" aria-hidden="true">02</span>
-        <figure class="emb__fig"><img src="{{ 'sj-emb-02.webp' | asset_url }}&width=720" srcset="{{ 'sj-emb-02.webp' | asset_url }}&width=420 420w, {{ 'sj-emb-02.webp' | asset_url }}&width=720 720w" sizes="(max-width: 900px) 78vw, 30vw" width="720" height="720" alt="Sodha-Jadeja Pakko embroidery, close up" loading="lazy"></figure>
-        <div class="emb__copy"><p class="emb__eye">02 / 16 · Sodha and Jadeja communities</p><h3 class="emb__h">Sodha-Jadeja Pakko</h3><p>Pakko, meaning solid and strong, is the main feature of this style. The main stitch is the open, elongated cheereli saankdi, used with a few others to create floral, animal and bird motifs.</p><p>The solid nature of the embroidery is lightened with mirrors and the daano, a single unit of the saankdi stitch.</p></div>
-      </article>
-      <article class="emb__card" id="neran" aria-label="03. Sodha-Jadeja Neran">
-        <span class="emb__big" aria-hidden="true">03</span>
-        <figure class="emb__fig"><img src="{{ 'sj-emb-03.webp' | asset_url }}&width=720" srcset="{{ 'sj-emb-03.webp' | asset_url }}&width=420 420w, {{ 'sj-emb-03.webp' | asset_url }}&width=720 720w" sizes="(max-width: 900px) 78vw, 30vw" width="720" height="720" alt="Sodha-Jadeja Neran embroidery, close up" loading="lazy"></figure>
-        <div class="emb__copy"><p class="emb__eye">03 / 16 · Sodha and Jadeja communities</p><h3 class="emb__h">Sodha-Jadeja Neran</h3><p>A tiny, eye-shaped unit is the building block of this embroidery. Each unit is outlined in a dark colour, filled in with a bright colour and highlighted in white. Small mirrors enhance its appeal.</p></div>
-      </article>
-      <article class="emb__card" id="rabaari" aria-label="04. Rabaari">
-        <span class="emb__big" aria-hidden="true">04</span>
-        <figure class="emb__fig"><img src="{{ 'sj-emb-04.webp' | asset_url }}&width=720" srcset="{{ 'sj-emb-04.webp' | asset_url }}&width=420 420w, {{ 'sj-emb-04.webp' | asset_url }}&width=720 720w" sizes="(max-width: 900px) 78vw, 30vw" width="720" height="720" alt="Rabaari embroidery, close up" loading="lazy"></figure>
-        <div class="emb__copy"><p class="emb__eye">04 / 16 · Rabaari community</p><h3 class="emb__h">Rabaari</h3><p>The elongated saankdi stitch is the main stitch, creating large, stylised motifs of animals and birds: camels, peacocks, scorpions and sometimes even elephants.</p><p>Yellow and white are the main colours. Thorn-like highlights around the motifs and many mirrors of different shapes are its other marks.</p></div>
-      </article>
-      <article class="emb__card" id="soof" aria-label="05. Meghwaad-Maaru Soof">
-        <span class="emb__big" aria-hidden="true">05</span>
-        <figure class="emb__fig"><img src="{{ 'sj-emb-05.webp' | asset_url }}&width=720" srcset="{{ 'sj-emb-05.webp' | asset_url }}&width=420 420w, {{ 'sj-emb-05.webp' | asset_url }}&width=720 720w" sizes="(max-width: 900px) 78vw, 30vw" width="720" height="720" alt="Meghwaad-Maaru Soof embroidery, close up" loading="lazy"></figure>
-        <div class="emb__copy"><p class="emb__eye">05 / 16 · Meghwaad Maaru community</p><h3 class="emb__h">Meghwaad-Maaru Soof</h3><p>A counted thread style, and very difficult to render. Nothing is drawn on the fabric: the craftswomen compose complex geometric designs in their minds and render them by counting the threads of the fabric.</p><p>Soof is worked on the back of the fabric. Turned over, the front shows embroidery so fine that many mistake it for machine work.</p></div>
-      </article>
-      <article class="emb__card" id="khaarek" aria-label="06. Meghwaad-Maaru Khaarek">
-        <span class="emb__big" aria-hidden="true">06</span>
-        <figure class="emb__fig"><img src="{{ 'sj-emb-06.webp' | asset_url }}&width=720" srcset="{{ 'sj-emb-06.webp' | asset_url }}&width=420 420w, {{ 'sj-emb-06.webp' | asset_url }}&width=720 720w" sizes="(max-width: 900px) 78vw, 30vw" width="720" height="720" alt="Meghwaad-Maaru Khaarek embroidery, close up" loading="lazy"></figure>
-        <div class="emb__copy"><p class="emb__eye">06 / 16 · Meghwaad Maaru community</p><h3 class="emb__h">Meghwaad-Maaru Khaarek</h3><p>This counted thread style takes its name from the Kutchi word for the date fruit, khaarek. It features simple as well as complex geometric forms.</p><p>The squares and rectangles are first outlined in a dark colour, then filled with satin stitch in different colours. Mirrors give the final flourish.</p></div>
-      </article>
-      <article class="emb__card" id="jat-garasiya" aria-label="07. Jat-Garasiya">
-        <span class="emb__big" aria-hidden="true">07</span>
-        <figure class="emb__fig"><img src="{{ 'sj-emb-07.webp' | asset_url }}&width=720" srcset="{{ 'sj-emb-07.webp' | asset_url }}&width=420 420w, {{ 'sj-emb-07.webp' | asset_url }}&width=720 720w" sizes="(max-width: 900px) 78vw, 30vw" width="720" height="720" alt="Jat-Garasiya embroidery, close up" loading="lazy"></figure>
-        <div class="emb__copy"><p class="emb__eye">07 / 16 · Jat-Garasiya community</p><h3 class="emb__h">Jat-Garasiya</h3><p>A counted thread embroidery that uses mainly the cross stitch to create geometric motifs resembling mosaics. The squares and rectangles are outlined first, then filled in with bold colours and mirrors.</p></div>
-      </article>
-      <article class="emb__card" id="jat-daaneta" aria-label="08. Jat-Daaneta">
-        <span class="emb__big" aria-hidden="true">08</span>
-        <figure class="emb__fig"><img src="{{ 'sj-emb-08.webp' | asset_url }}&width=720" srcset="{{ 'sj-emb-08.webp' | asset_url }}&width=420 420w, {{ 'sj-emb-08.webp' | asset_url }}&width=720 720w" sizes="(max-width: 900px) 78vw, 30vw" width="720" height="720" alt="Jat-Daaneta embroidery, close up" loading="lazy"></figure>
-        <div class="emb__copy"><p class="emb__eye">08 / 16 · Jat-Daaneta community</p><h3 class="emb__h">Jat-Daaneta</h3><p>A sturdy, dense style that uses only two stitches for its geometric and abstract motifs: the open saankdi stitch builds the rectangles and squares, and the satin stitch, in radiating patterns, fills them in. Mirrors lighten its density.</p></div>
-      </article>
-      <article class="emb__card" id="mutva-pakko" aria-label="09. Mutva-Pakko">
-        <span class="emb__big" aria-hidden="true">09</span>
-        <figure class="emb__fig"><img src="{{ 'sj-emb-09.webp' | asset_url }}&width=720" srcset="{{ 'sj-emb-09.webp' | asset_url }}&width=420 420w, {{ 'sj-emb-09.webp' | asset_url }}&width=720 720w" sizes="(max-width: 900px) 78vw, 30vw" width="720" height="720" alt="Mutva-Pakko embroidery, close up" loading="lazy"></figure>
-        <div class="emb__copy"><p class="emb__eye">09 / 16 · Mutva community</p><h3 class="emb__h">Mutva-Pakko</h3><p>As colourful as it is popular. It is recognised by curvilinear motifs and borders outlined in red, orange or black with the saankdi stitch, which the Mutvas call the aak. The motifs are filled with a variety of stitches and highlighted with the bakhiyo stitch in white.</p><p>A floral motif called the chakan nu phool is often used with this style.</p></div>
-      </article>
-      <article class="emb__card" id="chopad" aria-label="10. Mutva-Chopad">
-        <span class="emb__big" aria-hidden="true">10</span>
-        <figure class="emb__fig"><img src="{{ 'sj-emb-10.webp' | asset_url }}&width=720" srcset="{{ 'sj-emb-10.webp' | asset_url }}&width=420 420w, {{ 'sj-emb-10.webp' | asset_url }}&width=720 720w" sizes="(max-width: 900px) 78vw, 30vw" width="720" height="720" alt="Mutva-Chopad embroidery, close up" loading="lazy"></figure>
-        <div class="emb__copy"><p class="emb__eye">10 / 16 · Mutva community</p><h3 class="emb__h">Mutva-Chopad</h3><p>A geometric style named after the Sindhi word choras, meaning square. Its basic unit is a small square with five very tiny white squares at each corner, joined by rectangular bars.</p><p>Chopad is also known for very tiny mirrors, which the Mutvas call takk.</p></div>
-      </article>
-      <article class="emb__card" id="mukko" aria-label="11. Mutva-Mukko">
-        <span class="emb__big" aria-hidden="true">11</span>
-        <figure class="emb__fig"><img src="{{ 'sj-emb-11.webp' | asset_url }}&width=720" srcset="{{ 'sj-emb-11.webp' | asset_url }}&width=420 420w, {{ 'sj-emb-11.webp' | asset_url }}&width=720 720w" sizes="(max-width: 900px) 78vw, 30vw" width="720" height="720" alt="Mutva-Mukko embroidery, close up" loading="lazy"></figure>
-        <div class="emb__copy"><p class="emb__eye">11 / 16 · Mutva community</p><h3 class="emb__h">Mutva-Mukko</h3><p>Recognised by its generous use of gold and silver metallic threads for motifs and borders.</p><p>Mutva craftswomen acknowledge that they learnt this style from the Haalepotra community, and are quick to add that they have given it a distinctly Mutva signature.</p></div>
-      </article>
-      <article class="emb__card" id="node-pakko" aria-label="12. Node-Pakko">
-        <span class="emb__big" aria-hidden="true">12</span>
-        <figure class="emb__fig"><img src="{{ 'sj-emb-12.webp' | asset_url }}&width=720" srcset="{{ 'sj-emb-12.webp' | asset_url }}&width=420 420w, {{ 'sj-emb-12.webp' | asset_url }}&width=720 720w" sizes="(max-width: 900px) 78vw, 30vw" width="720" height="720" alt="Node-Pakko embroidery, close up" loading="lazy"></figure>
-        <div class="emb__copy"><p class="emb__eye">12 / 16 · Node community</p><h3 class="emb__h">Node-Pakko</h3><p>A big, bold universe of circular floral motifs, highlighted with large mirrors. Every element is densely embroidered, creating an embossed effect that is easy to identify as Node.</p></div>
-      </article>
-      <article class="emb__card" id="katari" aria-label="13. Mutva-Katari">
-        <span class="emb__big" aria-hidden="true">13</span>
-        <figure class="emb__fig"><img src="{{ 'sj-emb-13.webp' | asset_url }}&width=720" srcset="{{ 'sj-emb-13.webp' | asset_url }}&width=420 420w, {{ 'sj-emb-13.webp' | asset_url }}&width=720 720w" sizes="(max-width: 900px) 78vw, 30vw" width="720" height="720" alt="Mutva-Katari embroidery, close up" loading="lazy"></figure>
-        <div class="emb__copy"><p class="emb__eye">13 / 16 · Mutva community</p><h3 class="emb__h">Mutva-Katari</h3><p>A geometric style whose basic motif is a square with tiny white squares along its borders, filled with rectangular bars stacked like a pyramid.</p></div>
-      </article>
-      <article class="emb__card" id="kambiro" aria-label="14. Haalepotra-Kambiro">
-        <span class="emb__big" aria-hidden="true">14</span>
-        <figure class="emb__fig"><img src="{{ 'sj-emb-14.webp' | asset_url }}&width=720" srcset="{{ 'sj-emb-14.webp' | asset_url }}&width=420 420w, {{ 'sj-emb-14.webp' | asset_url }}&width=720 720w" sizes="(max-width: 900px) 78vw, 30vw" width="720" height="720" alt="Haalepotra-Kambiro embroidery, close up" loading="lazy"></figure>
-        <div class="emb__copy"><p class="emb__eye">14 / 16 · Haalepotra community</p><h3 class="emb__h">Haalepotra-Kambiro</h3><p>The kambiro, a simple running stitch, creates geometric forms that rise and fall like steps. A detail worked in satin stitch is an integral part of the style.</p></div>
-      </article>
-      <article class="emb__card" id="khudi-tebha" aria-label="15. Haalepotra-Khudi Tebha">
-        <span class="emb__big" aria-hidden="true">15</span>
-        <figure class="emb__fig"><img src="{{ 'sj-emb-15.webp' | asset_url }}&width=720" srcset="{{ 'sj-emb-15.webp' | asset_url }}&width=420 420w, {{ 'sj-emb-15.webp' | asset_url }}&width=720 720w" sizes="(max-width: 900px) 78vw, 30vw" width="720" height="720" alt="Haalepotra-Khudi Tebha embroidery, close up" loading="lazy"></figure>
-        <div class="emb__copy"><p class="emb__eye">15 / 16 · Haalepotra community</p><h3 class="emb__h">Haalepotra-Khudi Tebha</h3><p>Here the simple running stitch becomes decoration. Continuous lines of it, called tebha, are worked, and at intervals the stitch is turned into diamond-shaped details called khudi. A detail in satin stitch is an integral part of the style.</p></div>
-      </article>
-      <article class="emb__card" id="aari" aria-label="16. Mochi-Aari">
-        <span class="emb__big" aria-hidden="true">16</span>
-        <figure class="emb__fig"><img src="{{ 'sj-emb-16.webp' | asset_url }}&width=720" srcset="{{ 'sj-emb-16.webp' | asset_url }}&width=420 420w, {{ 'sj-emb-16.webp' | asset_url }}&width=720 720w" sizes="(max-width: 900px) 78vw, 30vw" width="720" height="720" alt="Mochi-Aari embroidery, close up" loading="lazy"></figure>
-        <div class="emb__copy"><p class="emb__eye">16 / 16 · Mochi community</p><h3 class="emb__h">Mochi-Aari</h3><p>Famous for its soft, painting-like effect. It uses one stitch only, a very fine saankdi that moves gently from darker to lighter shades of a colour. The motifs are mostly floral; gold and silver threads sometimes add a royal touch.</p><p>Aari is worked with a hooked needle, the awl, on light fabric stretched over a wooden frame. It is practised in many parts of India; for Shrujan, it is done by the women of the Mochi community.</p></div>
-      </article>
-    </div>
-    <div class="emb__bar" aria-hidden="true"><i></i><span class="emb__count">01 / 16</span></div>
+      <div class="emb__head-r">
+        <p class="emb__lede">{{ section.settings.lede | escape }}</p>
+        <p class="emb__hint"><span aria-hidden="true"></span>Open a style to read its story</p>
+      </div>
+    </header>
+    <ol class="emb__grid">
+      <li class="emb__item" id="ahir">
+        <button type="button" class="emb__tile" data-emb-open aria-haspopup="dialog" aria-controls="emb-dlg-{{ section.id }}">
+          <span class="emb__ph"><img src="{{ 'sj-emb-01.webp' | asset_url }}&width=480" srcset="{{ 'sj-emb-01.webp' | asset_url }}&width=360 360w, {{ 'sj-emb-01.webp' | asset_url }}&width=480 480w, {{ 'sj-emb-01.webp' | asset_url }}&width=720 720w" sizes="(max-width: 759px) 46vw, (max-width: 1279px) 23vw, 300px" width="720" height="720" alt="Ahir and Meghwaad Gurjar embroidery, close up" loading="lazy"></span>
+          <span class="emb__meta"><span class="emb__no">01</span><span class="emb__name">Ahir and Meghwaad Gurjar</span><span class="emb__com">Ahir and Meghwaad Gurjar communities</span></span>
+        </button>
+        <div class="emb__story" hidden><p>This embroidery is bright, bold and has lots of mirrors. The motifs are large and depict flowers, animals and birds. There are also two figurative motifs: the Kaanudo, a representation of Lord Krishna, and the mahiyaari, the milkmaid.</p><p>The motifs are outlined with the saankdi stitch, filled in with the vaano stitch and highlighted with the daano or the bakhiyo stitch.</p></div>
+      </li>
+      <li class="emb__item" id="pakko">
+        <button type="button" class="emb__tile" data-emb-open aria-haspopup="dialog" aria-controls="emb-dlg-{{ section.id }}">
+          <span class="emb__ph"><img src="{{ 'sj-emb-02.webp' | asset_url }}&width=480" srcset="{{ 'sj-emb-02.webp' | asset_url }}&width=360 360w, {{ 'sj-emb-02.webp' | asset_url }}&width=480 480w, {{ 'sj-emb-02.webp' | asset_url }}&width=720 720w" sizes="(max-width: 759px) 46vw, (max-width: 1279px) 23vw, 300px" width="720" height="720" alt="Sodha-Jadeja Pakko embroidery, close up" loading="lazy"></span>
+          <span class="emb__meta"><span class="emb__no">02</span><span class="emb__name">Sodha-Jadeja Pakko</span><span class="emb__com">Sodha and Jadeja communities</span></span>
+        </button>
+        <div class="emb__story" hidden><p>Pakko, meaning solid and strong, is the main feature of this style. The main stitch is the open, elongated cheereli saankdi, used with a few others to create floral, animal and bird motifs.</p><p>The solid nature of the embroidery is lightened with mirrors and the daano, a single unit of the saankdi stitch.</p></div>
+      </li>
+      <li class="emb__item" id="neran">
+        <button type="button" class="emb__tile" data-emb-open aria-haspopup="dialog" aria-controls="emb-dlg-{{ section.id }}">
+          <span class="emb__ph"><img src="{{ 'sj-emb-03.webp' | asset_url }}&width=480" srcset="{{ 'sj-emb-03.webp' | asset_url }}&width=360 360w, {{ 'sj-emb-03.webp' | asset_url }}&width=480 480w, {{ 'sj-emb-03.webp' | asset_url }}&width=720 720w" sizes="(max-width: 759px) 46vw, (max-width: 1279px) 23vw, 300px" width="720" height="720" alt="Sodha-Jadeja Neran embroidery, close up" loading="lazy"></span>
+          <span class="emb__meta"><span class="emb__no">03</span><span class="emb__name">Sodha-Jadeja Neran</span><span class="emb__com">Sodha and Jadeja communities</span></span>
+        </button>
+        <div class="emb__story" hidden><p>A tiny, eye-shaped unit is the building block of this embroidery. Each unit is outlined in a dark colour, filled in with a bright colour and highlighted in white. Small mirrors enhance its appeal.</p></div>
+      </li>
+      <li class="emb__item" id="rabaari">
+        <button type="button" class="emb__tile" data-emb-open aria-haspopup="dialog" aria-controls="emb-dlg-{{ section.id }}">
+          <span class="emb__ph"><img src="{{ 'sj-emb-04.webp' | asset_url }}&width=480" srcset="{{ 'sj-emb-04.webp' | asset_url }}&width=360 360w, {{ 'sj-emb-04.webp' | asset_url }}&width=480 480w, {{ 'sj-emb-04.webp' | asset_url }}&width=720 720w" sizes="(max-width: 759px) 46vw, (max-width: 1279px) 23vw, 300px" width="720" height="720" alt="Rabaari embroidery, close up" loading="lazy"></span>
+          <span class="emb__meta"><span class="emb__no">04</span><span class="emb__name">Rabaari</span><span class="emb__com">Rabaari community</span></span>
+        </button>
+        <div class="emb__story" hidden><p>The elongated saankdi stitch is the main stitch, creating large, stylised motifs of animals and birds: camels, peacocks, scorpions and sometimes even elephants.</p><p>Yellow and white are the main colours. Thorn-like highlights around the motifs and many mirrors of different shapes are its other marks.</p></div>
+      </li>
+      <li class="emb__item" id="soof">
+        <button type="button" class="emb__tile" data-emb-open aria-haspopup="dialog" aria-controls="emb-dlg-{{ section.id }}">
+          <span class="emb__ph"><img src="{{ 'sj-emb-05.webp' | asset_url }}&width=480" srcset="{{ 'sj-emb-05.webp' | asset_url }}&width=360 360w, {{ 'sj-emb-05.webp' | asset_url }}&width=480 480w, {{ 'sj-emb-05.webp' | asset_url }}&width=720 720w" sizes="(max-width: 759px) 46vw, (max-width: 1279px) 23vw, 300px" width="720" height="720" alt="Meghwaad-Maaru Soof embroidery, close up" loading="lazy"></span>
+          <span class="emb__meta"><span class="emb__no">05</span><span class="emb__name">Meghwaad-Maaru Soof</span><span class="emb__com">Meghwaad Maaru community</span></span>
+        </button>
+        <div class="emb__story" hidden><p>A counted thread style, and very difficult to render. Nothing is drawn on the fabric: the craftswomen compose complex geometric designs in their minds and render them by counting the threads of the fabric.</p><p>Soof is worked on the back of the fabric. Turned over, the front shows embroidery so fine that many mistake it for machine work.</p></div>
+      </li>
+      <li class="emb__item" id="khaarek">
+        <button type="button" class="emb__tile" data-emb-open aria-haspopup="dialog" aria-controls="emb-dlg-{{ section.id }}">
+          <span class="emb__ph"><img src="{{ 'sj-emb-06.webp' | asset_url }}&width=480" srcset="{{ 'sj-emb-06.webp' | asset_url }}&width=360 360w, {{ 'sj-emb-06.webp' | asset_url }}&width=480 480w, {{ 'sj-emb-06.webp' | asset_url }}&width=720 720w" sizes="(max-width: 759px) 46vw, (max-width: 1279px) 23vw, 300px" width="720" height="720" alt="Meghwaad-Maaru Khaarek embroidery, close up" loading="lazy"></span>
+          <span class="emb__meta"><span class="emb__no">06</span><span class="emb__name">Meghwaad-Maaru Khaarek</span><span class="emb__com">Meghwaad Maaru community</span></span>
+        </button>
+        <div class="emb__story" hidden><p>This counted thread style takes its name from the Kutchi word for the date fruit, khaarek. It features simple as well as complex geometric forms.</p><p>The squares and rectangles are first outlined in a dark colour, then filled with satin stitch in different colours. Mirrors give the final flourish.</p></div>
+      </li>
+      <li class="emb__item" id="jat-garasiya">
+        <button type="button" class="emb__tile" data-emb-open aria-haspopup="dialog" aria-controls="emb-dlg-{{ section.id }}">
+          <span class="emb__ph"><img src="{{ 'sj-emb-07.webp' | asset_url }}&width=480" srcset="{{ 'sj-emb-07.webp' | asset_url }}&width=360 360w, {{ 'sj-emb-07.webp' | asset_url }}&width=480 480w, {{ 'sj-emb-07.webp' | asset_url }}&width=720 720w" sizes="(max-width: 759px) 46vw, (max-width: 1279px) 23vw, 300px" width="720" height="720" alt="Jat-Garasiya embroidery, close up" loading="lazy"></span>
+          <span class="emb__meta"><span class="emb__no">07</span><span class="emb__name">Jat-Garasiya</span><span class="emb__com">Jat-Garasiya community</span></span>
+        </button>
+        <div class="emb__story" hidden><p>A counted thread embroidery that uses mainly the cross stitch to create geometric motifs resembling mosaics. The squares and rectangles are outlined first, then filled in with bold colours and mirrors.</p></div>
+      </li>
+      <li class="emb__item" id="jat-daaneta">
+        <button type="button" class="emb__tile" data-emb-open aria-haspopup="dialog" aria-controls="emb-dlg-{{ section.id }}">
+          <span class="emb__ph"><img src="{{ 'sj-emb-08.webp' | asset_url }}&width=480" srcset="{{ 'sj-emb-08.webp' | asset_url }}&width=360 360w, {{ 'sj-emb-08.webp' | asset_url }}&width=480 480w, {{ 'sj-emb-08.webp' | asset_url }}&width=720 720w" sizes="(max-width: 759px) 46vw, (max-width: 1279px) 23vw, 300px" width="720" height="720" alt="Jat-Daaneta embroidery, close up" loading="lazy"></span>
+          <span class="emb__meta"><span class="emb__no">08</span><span class="emb__name">Jat-Daaneta</span><span class="emb__com">Jat-Daaneta community</span></span>
+        </button>
+        <div class="emb__story" hidden><p>A sturdy, dense style that uses only two stitches for its geometric and abstract motifs: the open saankdi stitch builds the rectangles and squares, and the satin stitch, in radiating patterns, fills them in. Mirrors lighten its density.</p></div>
+      </li>
+      <li class="emb__item" id="mutva-pakko">
+        <button type="button" class="emb__tile" data-emb-open aria-haspopup="dialog" aria-controls="emb-dlg-{{ section.id }}">
+          <span class="emb__ph"><img src="{{ 'sj-emb-09.webp' | asset_url }}&width=480" srcset="{{ 'sj-emb-09.webp' | asset_url }}&width=360 360w, {{ 'sj-emb-09.webp' | asset_url }}&width=480 480w, {{ 'sj-emb-09.webp' | asset_url }}&width=720 720w" sizes="(max-width: 759px) 46vw, (max-width: 1279px) 23vw, 300px" width="720" height="720" alt="Mutva-Pakko embroidery, close up" loading="lazy"></span>
+          <span class="emb__meta"><span class="emb__no">09</span><span class="emb__name">Mutva-Pakko</span><span class="emb__com">Mutva community</span></span>
+        </button>
+        <div class="emb__story" hidden><p>As colourful as it is popular. It is recognised by curvilinear motifs and borders outlined in red, orange or black with the saankdi stitch, which the Mutvas call the aak. The motifs are filled with a variety of stitches and highlighted with the bakhiyo stitch in white.</p><p>A floral motif called the chakan nu phool is often used with this style.</p></div>
+      </li>
+      <li class="emb__item" id="chopad">
+        <button type="button" class="emb__tile" data-emb-open aria-haspopup="dialog" aria-controls="emb-dlg-{{ section.id }}">
+          <span class="emb__ph"><img src="{{ 'sj-emb-10.webp' | asset_url }}&width=480" srcset="{{ 'sj-emb-10.webp' | asset_url }}&width=360 360w, {{ 'sj-emb-10.webp' | asset_url }}&width=480 480w, {{ 'sj-emb-10.webp' | asset_url }}&width=720 720w" sizes="(max-width: 759px) 46vw, (max-width: 1279px) 23vw, 300px" width="720" height="720" alt="Mutva-Chopad embroidery, close up" loading="lazy"></span>
+          <span class="emb__meta"><span class="emb__no">10</span><span class="emb__name">Mutva-Chopad</span><span class="emb__com">Mutva community</span></span>
+        </button>
+        <div class="emb__story" hidden><p>A geometric style named after the Sindhi word choras, meaning square. Its basic unit is a small square with five very tiny white squares at each corner, joined by rectangular bars.</p><p>Chopad is also known for very tiny mirrors, which the Mutvas call takk.</p></div>
+      </li>
+      <li class="emb__item" id="mukko">
+        <button type="button" class="emb__tile" data-emb-open aria-haspopup="dialog" aria-controls="emb-dlg-{{ section.id }}">
+          <span class="emb__ph"><img src="{{ 'sj-emb-11.webp' | asset_url }}&width=480" srcset="{{ 'sj-emb-11.webp' | asset_url }}&width=360 360w, {{ 'sj-emb-11.webp' | asset_url }}&width=480 480w, {{ 'sj-emb-11.webp' | asset_url }}&width=720 720w" sizes="(max-width: 759px) 46vw, (max-width: 1279px) 23vw, 300px" width="720" height="720" alt="Mutva-Mukko embroidery, close up" loading="lazy"></span>
+          <span class="emb__meta"><span class="emb__no">11</span><span class="emb__name">Mutva-Mukko</span><span class="emb__com">Mutva community</span></span>
+        </button>
+        <div class="emb__story" hidden><p>Recognised by its generous use of gold and silver metallic threads for motifs and borders.</p><p>Mutva craftswomen acknowledge that they learnt this style from the Haalepotra community, and are quick to add that they have given it a distinctly Mutva signature.</p></div>
+      </li>
+      <li class="emb__item" id="node-pakko">
+        <button type="button" class="emb__tile" data-emb-open aria-haspopup="dialog" aria-controls="emb-dlg-{{ section.id }}">
+          <span class="emb__ph"><img src="{{ 'sj-emb-12.webp' | asset_url }}&width=480" srcset="{{ 'sj-emb-12.webp' | asset_url }}&width=360 360w, {{ 'sj-emb-12.webp' | asset_url }}&width=480 480w, {{ 'sj-emb-12.webp' | asset_url }}&width=720 720w" sizes="(max-width: 759px) 46vw, (max-width: 1279px) 23vw, 300px" width="720" height="720" alt="Node-Pakko embroidery, close up" loading="lazy"></span>
+          <span class="emb__meta"><span class="emb__no">12</span><span class="emb__name">Node-Pakko</span><span class="emb__com">Node community</span></span>
+        </button>
+        <div class="emb__story" hidden><p>A big, bold universe of circular floral motifs, highlighted with large mirrors. Every element is densely embroidered, creating an embossed effect that is easy to identify as Node.</p></div>
+      </li>
+      <li class="emb__item" id="katari">
+        <button type="button" class="emb__tile" data-emb-open aria-haspopup="dialog" aria-controls="emb-dlg-{{ section.id }}">
+          <span class="emb__ph"><img src="{{ 'sj-emb-13.webp' | asset_url }}&width=480" srcset="{{ 'sj-emb-13.webp' | asset_url }}&width=360 360w, {{ 'sj-emb-13.webp' | asset_url }}&width=480 480w, {{ 'sj-emb-13.webp' | asset_url }}&width=720 720w" sizes="(max-width: 759px) 46vw, (max-width: 1279px) 23vw, 300px" width="720" height="720" alt="Mutva-Katari embroidery, close up" loading="lazy"></span>
+          <span class="emb__meta"><span class="emb__no">13</span><span class="emb__name">Mutva-Katari</span><span class="emb__com">Mutva community</span></span>
+        </button>
+        <div class="emb__story" hidden><p>A geometric style whose basic motif is a square with tiny white squares along its borders, filled with rectangular bars stacked like a pyramid.</p></div>
+      </li>
+      <li class="emb__item" id="kambiro">
+        <button type="button" class="emb__tile" data-emb-open aria-haspopup="dialog" aria-controls="emb-dlg-{{ section.id }}">
+          <span class="emb__ph"><img src="{{ 'sj-emb-14.webp' | asset_url }}&width=480" srcset="{{ 'sj-emb-14.webp' | asset_url }}&width=360 360w, {{ 'sj-emb-14.webp' | asset_url }}&width=480 480w, {{ 'sj-emb-14.webp' | asset_url }}&width=720 720w" sizes="(max-width: 759px) 46vw, (max-width: 1279px) 23vw, 300px" width="720" height="720" alt="Haalepotra-Kambiro embroidery, close up" loading="lazy"></span>
+          <span class="emb__meta"><span class="emb__no">14</span><span class="emb__name">Haalepotra-Kambiro</span><span class="emb__com">Haalepotra community</span></span>
+        </button>
+        <div class="emb__story" hidden><p>The kambiro, a simple running stitch, creates geometric forms that rise and fall like steps. A detail worked in satin stitch is an integral part of the style.</p></div>
+      </li>
+      <li class="emb__item" id="khudi-tebha">
+        <button type="button" class="emb__tile" data-emb-open aria-haspopup="dialog" aria-controls="emb-dlg-{{ section.id }}">
+          <span class="emb__ph"><img src="{{ 'sj-emb-15.webp' | asset_url }}&width=480" srcset="{{ 'sj-emb-15.webp' | asset_url }}&width=360 360w, {{ 'sj-emb-15.webp' | asset_url }}&width=480 480w, {{ 'sj-emb-15.webp' | asset_url }}&width=720 720w" sizes="(max-width: 759px) 46vw, (max-width: 1279px) 23vw, 300px" width="720" height="720" alt="Haalepotra-Khudi Tebha embroidery, close up" loading="lazy"></span>
+          <span class="emb__meta"><span class="emb__no">15</span><span class="emb__name">Haalepotra-Khudi Tebha</span><span class="emb__com">Haalepotra community</span></span>
+        </button>
+        <div class="emb__story" hidden><p>Here the simple running stitch becomes decoration. Continuous lines of it, called tebha, are worked, and at intervals the stitch is turned into diamond-shaped details called khudi. A detail in satin stitch is an integral part of the style.</p></div>
+      </li>
+      <li class="emb__item" id="aari">
+        <button type="button" class="emb__tile" data-emb-open aria-haspopup="dialog" aria-controls="emb-dlg-{{ section.id }}">
+          <span class="emb__ph"><img src="{{ 'sj-emb-16.webp' | asset_url }}&width=480" srcset="{{ 'sj-emb-16.webp' | asset_url }}&width=360 360w, {{ 'sj-emb-16.webp' | asset_url }}&width=480 480w, {{ 'sj-emb-16.webp' | asset_url }}&width=720 720w" sizes="(max-width: 759px) 46vw, (max-width: 1279px) 23vw, 300px" width="720" height="720" alt="Mochi-Aari embroidery, close up" loading="lazy"></span>
+          <span class="emb__meta"><span class="emb__no">16</span><span class="emb__name">Mochi-Aari</span><span class="emb__com">Mochi community</span></span>
+        </button>
+        <div class="emb__story" hidden><p>Famous for its soft, painting-like effect. It uses one stitch only, a very fine saankdi that moves gently from darker to lighter shades of a colour. The motifs are mostly floral; gold and silver threads sometimes add a royal touch.</p><p>Aari is worked with a hooked needle, the awl, on light fabric stretched over a wooden frame. It is practised in many parts of India; for Shrujan, it is done by the women of the Mochi community.</p></div>
+      </li>
+    </ol>
   </div>
+  <dialog class="emb__dlg" id="emb-dlg-{{ section.id }}" aria-labelledby="emb-dlg-h-{{ section.id }}" data-lenis-prevent>
+    <div class="emb__dlg-in">
+      <figure class="emb__dlg-fig"><img src="" alt="" width="720" height="720"></figure>
+      <div class="emb__dlg-copy" tabindex="-1" autofocus>
+        <p class="emb__eye"><span data-emb-n>01</span> / 16 · <span data-emb-c></span></p>
+        <h3 class="emb__dlg-h" id="emb-dlg-h-{{ section.id }}" data-emb-h></h3>
+        <div class="emb__dlg-text" data-emb-t></div>
+        <div class="emb__dlg-nav">
+          <button type="button" class="emb__navbtn" data-emb-step="-1"><i class="sj-i sj-i--arrow-left ms" aria-hidden="true"></i><span>Previous</span></button>
+          <button type="button" class="emb__navbtn" data-emb-step="1"><span>Next</span><i class="sj-i sj-i--arrow-right ms" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="emb__x" data-emb-close aria-label="Close"><span aria-hidden="true"></span></button>
+  </dialog>
 </section>
 <script>
-/* Desktop: the track pins and travels sideways as the page scrolls (GSAP
-   ScrollTrigger, already on every page; Lenis drives it). Phones: a native
-   swipe with snap points. A #style link lands on that chapter. */
+/* Each tile opens its story in the dialog; previous / next (and the arrow
+   keys) walk the sixteen. Opening a style puts its anchor in the address bar,
+   and a link to /pages/video#soof scrolls to the grid and opens Soof. */
 (function () {
-  var pin = document.querySelector('[data-emb]');
-  if (!pin) return;
-  var track = pin.querySelector('.emb__track');
-  var cards = [].slice.call(track.querySelectorAll('.emb__card'));
-  var fill = pin.querySelector('.emb__bar i');
-  var count = pin.querySelector('.emb__count');
-  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
-  function mark(p) {
-    if (fill) fill.style.transform = 'scaleX(' + p.toFixed(3) + ')';
-    var i = Math.min(cards.length, Math.max(1, Math.round(p * (cards.length - 1)) + 1));
-    if (count) count.textContent = pad(i) + ' / 16';
+  var root = document.querySelector('[data-emb]');
+  if (!root) return;
+  var dlg = root.querySelector('.emb__dlg');
+  var items = [].slice.call(root.querySelectorAll('.emb__item'));
+  var img = dlg.querySelector('.emb__dlg-fig img');
+  var nEl = dlg.querySelector('[data-emb-n]'), cEl = dlg.querySelector('[data-emb-c]');
+  var hEl = dlg.querySelector('[data-emb-h]'), tEl = dlg.querySelector('[data-emb-t]');
+  var cur = 0, opener = null;
+  var canModal = typeof dlg.showModal === 'function';
+  function fill(i) {
+    cur = (i + items.length) % items.length;
+    var it = items[cur], pic = it.querySelector('.emb__ph img');
+    img.src = pic.currentSrc ? pic.currentSrc.replace(/width=\d+/, 'width=720') : pic.src.replace(/width=\d+/, 'width=720');
+    img.alt = pic.alt;
+    nEl.textContent = it.querySelector('.emb__no').textContent;
+    cEl.textContent = it.querySelector('.emb__com').textContent;
+    hEl.textContent = it.querySelector('.emb__name').textContent;
+    tEl.innerHTML = it.querySelector('.emb__story').innerHTML;
+    tEl.scrollTop = 0; dlg.querySelector('.emb__dlg-in').scrollTop = 0;
+    if (history.replaceState) history.replaceState(null, '', '#' + it.id);
   }
-  var gsap = window.gsap, ST = window.ScrollTrigger;
-  var wide = window.matchMedia('(min-width: 901px)').matches;
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (wide && gsap && ST && !reduced) {
-    gsap.registerPlugin(ST);
-    var dist = function () { return Math.max(0, track.scrollWidth - window.innerWidth); };
-    var tween = gsap.to(track, {
-      x: function () { return -dist(); },
-      ease: 'none',
-      scrollTrigger: {
-        trigger: pin, start: 'top top', end: function () { return '+=' + dist(); },
-        pin: true, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1,
-        onUpdate: function (self) { mark(self.progress); }
+  function open(i, btn) {
+    if (!canModal) return;
+    opener = btn || null;
+    fill(i);
+    if (!dlg.open) {
+      dlg.showModal();
+      if (window.Shrujan && window.Shrujan.stopScroll) window.Shrujan.stopScroll();
+    }
+  }
+  dlg.addEventListener('close', function () {
+    if (window.Shrujan && window.Shrujan.startScroll) window.Shrujan.startScroll();
+    if (history.replaceState) history.replaceState(null, '', location.pathname + location.search + '#embroideries');
+    var t = opener || items[cur].querySelector('.emb__tile');
+    if (t) t.focus({ preventScroll: true });
+  });
+  items.forEach(function (it, i) {
+    it.querySelector('[data-emb-open]').addEventListener('click', function () { open(i, this); });
+  });
+  [].slice.call(dlg.querySelectorAll('[data-emb-step]')).forEach(function (b) {
+    b.addEventListener('click', function () { fill(cur + Number(b.getAttribute('data-emb-step'))); });
+  });
+  dlg.querySelector('[data-emb-close]').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); fill(cur + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); fill(cur - 1); }
+  });
+  dlg.addEventListener('click', function (e) {
+    if (e.target !== dlg) return;
+    var r = dlg.querySelector('.emb__dlg-in').getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
+  });
+  function fromHash() {
+    var id = location.hash.slice(1);
+    if (!id) return;
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].id === id) {
+        var y = items[i].getBoundingClientRect().top + window.scrollY - 140;
+        if (window.Shrujan && window.Shrujan.scrollToY) window.Shrujan.scrollToY(y, { immediate: true }); else window.scrollTo(0, y);
+        open(i, items[i].querySelector('.emb__tile'));
+        return;
       }
-    });
-    var go = function () {
-      var el = location.hash && document.getElementById(location.hash.slice(1));
-      if (!el || cards.indexOf(el) < 0) return;
-      var st = tween.scrollTrigger, x = Math.min(dist(), el.offsetLeft - 64);
-      var y = st.start + x;
-      if (window.Shrujan && window.Shrujan.scrollToY) window.Shrujan.scrollToY(y, { immediate: true }); else window.scrollTo(0, y);
-    };
-    window.addEventListener('load', function () { ST.refresh(); go(); });
-  } else {
-    pin.classList.add('is-swipe');
-    track.addEventListener('scroll', function () {
-      var max = track.scrollWidth - track.clientWidth;
-      mark(max > 0 ? track.scrollLeft / max : 0);
-    }, { passive: true });
-    var el = location.hash && document.getElementById(location.hash.slice(1));
-    if (el && cards.indexOf(el) > -1) track.scrollLeft = el.offsetLeft - 16;
+    }
   }
+  if (document.readyState === 'complete') fromHash(); else window.addEventListener('load', fromHash);
+  window.addEventListener('hashchange', function () { if (!dlg.open) fromHash(); });
 })();
 </script>
 {%- endif -%}

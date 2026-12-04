@@ -94,7 +94,7 @@
           if h.c2a_image != blank
             assign c2a = h.c2a_image | image_url: width: 600
           else
-            assign c2a = h.c2a_asset | default: 'craft-hero.webp' | asset_url
+            assign c2a = h.c2a_asset | default: 'sj-embroiderers.webp' | asset_url
           endif
           if h.c2b_image != blank
             assign c2b = h.c2b_image | image_url: width: 600
@@ -187,8 +187,8 @@
     { "type": "text", "id": "c1_link", "label": "Link", "default": "/pages/shop-shrujan" },
     { "type": "header", "content": "Card 2 — the tall photograph (turns over)" },
     { "type": "image_picker", "id": "c2a_image", "label": "Front: photograph" },
-    { "type": "text", "id": "c2a_asset", "label": "Front: or theme image file", "default": "craft-hero.webp" },
-    { "type": "text", "id": "c2a_alt", "label": "Front: image description", "default": "Embroiderers of Kutch working together outside their village" },
+    { "type": "text", "id": "c2a_asset", "label": "Front: or theme image file", "default": "sj-embroiderers.webp" },
+    { "type": "text", "id": "c2a_alt", "label": "Front: image description", "default": "Craftswomen of Kutch embroidering together" },
     { "type": "text", "id": "c2a_label", "label": "Front: label", "default": "Craft Traditions of Kutch" },
     { "type": "text", "id": "c2a_link", "label": "Front: link", "default": "/pages/video" },
     { "type": "image_picker", "id": "c2b_image", "label": "Back: photograph" },

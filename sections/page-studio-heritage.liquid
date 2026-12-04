@@ -259,8 +259,9 @@
 </div>
 <script>
 /* Seat the arched photograph inside the wall picture's inner arch (2026-12-03).
-   The wall is drawn "cover" at 70% 50%, so its arches move with the hero's
-   shape; this measures the hero, works out where the wall's inner arch lands
+   The wall is drawn "cover" (desktop: 70% 0%, set in sj-spacing-nov5.css),
+   so its arches move with the hero's shape; this reads the wall's position,
+   measures the hero, works out where the wall's inner arch lands
    (gold lines at x 445-724 of 790, apex near y 15 of 528) and places the
    photo just inside it. Desktop only; phones keep the stacked photo. */
 (function () {
@@ -272,7 +273,12 @@
     if (window.innerWidth <= 900) { fig.removeAttribute('style'); fig.classList.remove('is-seated'); return; }
     var w = hero.clientWidth, h = hero.clientHeight;
     var sc = Math.max(w / IW, h / IH), bw = IW * sc, bh = IH * sc;
-    var ox = (w - bw) * 0.7, oy = (h - bh) * 0.5;
+    /* read where the wall really sits (desktop: 70% 0%, so the arch's top
+       is always on screen and the photo's curve meets it) */
+    var bp = getComputedStyle(hero).backgroundPosition.split(' ');
+    var px = /%$/.test(bp[0]) ? parseFloat(bp[0]) / 100 : 0.7;
+    var py = /%$/.test(bp[1] || '') ? parseFloat(bp[1]) / 100 : 0;
+    var ox = (w - bw) * px, oy = (h - bh) * py;
     var top = Math.max(0, oy + T * sc), left = ox + L * sc, width = (R - L) * sc;
     var height = Math.min(h - top, (B - T) * sc);
     fig.classList.add('is-seated');

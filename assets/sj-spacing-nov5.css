@@ -78,6 +78,8 @@
 /* the photograph seated in the wall arch (page-studio-heritage script) */
 html .sp-hero .sp-hero__photo.is-seated img{height:100%;aspect-ratio:auto;object-position:50% 0%}
 html .sp-hero .sp-hero__photo.is-seated::after{display:none}
+/* Heritage hero, desktop: the wall hangs from the top, so the whole arch is in view at every screen size and the seated photo's curve lies on it (2026-12-04, "arc match nhi kr rha") */
+@media (min-width:901px){html .sp--heritage .sp-hero{background-position:70% 0%}}
 /* Craft Traditions intro (2026-12-03): photograph left, heading and words right, centred together */
 html .craft-open{display:grid;grid-template-columns:minmax(0,0.95fr) minmax(0,1.05fr);gap:clamp(32px,6vw,96px);align-items:center}
 html .craft-open__visual{display:block}
@@ -87,3 +89,9 @@ html .craft-open__copy .craft-open__lead{margin:0 0 32px}
 @media(max-width:900px){html .craft-open{grid-template-columns:1fr;gap:32px}html body .craft-open .craft-open__photo{aspect-ratio:4/3}}
 /* product page: link to the embroidery chapter */
 .pdp__emb{margin:12px 0 16px}.pdp__emb a{display:inline-flex;align-items:center;gap:8px;font-size:var(--fs-xs);letter-spacing:.18em;text-transform:uppercase;color:var(--gerua,#924241);border-bottom:1px solid currentColor;padding-bottom:3px}
+/* footer: the LLDC building, baked as a dark tone that fades upward, needs more than the etching's 0.16 */
+html .footer__village[src*="sj-footer-lldc"]{opacity:.5}
+/* home Studio card, Avinya: the old site's Avinya piece (avinya-hp.jpg), cut out, hangs on the indigo wall like the Heritage sari stands in its arch (2026-12-04) */
+html .ft__scene--light .ft__cloth[src*="sj-avinya-cutout"]{top:9%;bottom:auto;right:auto;left:74%;width:auto;height:58%;max-width:none;translate:-50% 0;filter:drop-shadow(0 22px 26px rgba(6,10,30,.5))}
+@media (max-width:1199px){html .ft__scene--light .ft__cloth[src*="sj-avinya-cutout"]{left:68%;height:66%;width:auto}}
+@media (max-width:560px){html .ft__scene--light .ft__cloth[src*="sj-avinya-cutout"]{top:7%;height:70%;width:auto}}
