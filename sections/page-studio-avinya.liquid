@@ -59,9 +59,8 @@
 {%- liquid
   assign s = section.settings
   assign sp_wall = s.art_wall | default: 'sj-studio-wall-indigo.webp' | asset_url
-  assign sp_cloth = s.art_cloth | default: 'sj-studio-cloth-avinya.webp' | asset_url
-  assign sp_front = s.art_front | default: 'sj-studio-pots.webp' | asset_url
-  assign sp_detail = s.art_detail | default: 'sj-studio-detail-avinya.webp' | asset_url
+  assign sp_work = s.art_work | default: 'sj-avinya-hero-rug.webp' | asset_url
+  assign sp_detail = s.art_detail | default: 'sj-avinya-detail-script.webp' | asset_url
   assign sp_wa = s.whatsapp | default: '919099974319' | remove: '+' | remove: ' ' | remove: '-'
   assign sp_wa_text = s.whatsapp_text | default: 'Hello Shrujan, I would like to know more about the Avinya Collection.'
 -%}
@@ -84,10 +83,10 @@
         <a class="sp-btn sp-btn--line" href="https://api.whatsapp.com/send?phone={{ sp_wa }}&text={{ sp_wa_text | url_encode }}" data-sp-wa="{{ sp_wa }}" data-sp-wa-text="{{ sp_wa_text | escape }}" target="_blank" rel="noopener"><i class="sj-i sj-i--whatsapp-logo fab" aria-hidden="true"></i> {{ s.whatsapp_label | default: 'Chat on WhatsApp' | escape }}</a>
       </div>
     </div>
-    <div class="sp-hero__art" aria-hidden="true">
-      <img class="sp-hero__cloth" src="{{ sp_cloth }}" alt="" data-sp-depth="-0.06" fetchpriority="high">
-      <img class="sp-hero__front" src="{{ sp_front }}" alt="" data-sp-depth="0.07" loading="lazy">
-    </div>
+    <figure class="sp-hero__work">
+      <img src="{{ sp_work }}" alt="{{ s.art_work_alt | escape }}" width="612" height="684" fetchpriority="high">
+      {%- if s.art_work_caption != blank %}<figcaption>{{ s.art_work_caption }}</figcaption>{% endif %}
+    </figure>
     {%- if s.show_meta and meta_blocks.size > 0 %}
     <ul class="sp-hero__stats" style="--n: {{ meta_blocks.size }}">
       {%- for block in meta_blocks %}
@@ -119,7 +118,7 @@
       {%- endif %}
     </div>
     <figure class="sp-intro__figure" data-reveal>
-      <img src="{{ sp_detail }}" alt="{{ s.art_detail_alt | default: 'Skeins of indigo and saffron yarn' | escape }}" loading="lazy">
+      <img src="{{ sp_detail }}" alt="{{ s.art_detail_alt | default: 'Detail of an Avinya work: black lines looping across white cloth' | escape }}" loading="lazy">
     </figure>
   </section>
 {%- endif %}
@@ -788,27 +787,34 @@
     },
     {
       "type": "text",
-      "id": "art_cloth",
-      "label": "Hero cloth on stone (theme image file)",
-      "default": "sj-studio-cloth-avinya.webp"
+      "id": "art_work",
+      "label": "Hero work (theme image file)",
+      "info": "A real Avinya piece, photographed flat and cropped to its edges.",
+      "default": "sj-avinya-hero-rug.webp"
     },
     {
       "type": "text",
-      "id": "art_front",
-      "label": "Hero pots (theme image file)",
-      "default": "sj-studio-pots.webp"
+      "id": "art_work_alt",
+      "label": "Hero work description",
+      "default": "Ahvaz-3, an Avinya panel in red, orange and ivory cross stitch around a stepped medallion"
+    },
+    {
+      "type": "text",
+      "id": "art_work_caption",
+      "label": "Hero work caption",
+      "default": "<b>Ahvaz-3, 2025</b> Jat Garaasiya cross stitch by Aminbai Suleman Jat"
     },
     {
       "type": "text",
       "id": "art_detail",
       "label": "Close-up picture (theme image file)",
-      "default": "sj-studio-detail-avinya.webp"
+      "default": "sj-avinya-detail-script.webp"
     },
     {
       "type": "text",
       "id": "art_detail_alt",
       "label": "Close-up picture description",
-      "default": "Skeins of indigo and saffron yarn"
+      "default": "Detail of an Avinya work: black lines looping across white cloth"
     },
     {
       "type": "checkbox",

@@ -97,6 +97,26 @@ html .sp--heritage .sp-hero__photo img{border-radius:0;box-shadow:none}
  html .sp--heritage .sp-hero__photo{justify-self:stretch;width:auto;margin:8px calc(-1 * var(--gutter,16px)) 24px}
  html .sp--heritage .sp-hero__photo img{aspect-ratio:3/4;object-position:50% 0%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%);mask-image:linear-gradient(180deg,transparent 0,#000 18%)}
 }
+/* Avinya (2026-12-04, "remove ai image from avinya, use original from old website"): no generated wall, cloth or pots. One real
+   Avinya panel (from the old site's catalogue) hangs straight on the deep indigo, with its title and maker under it; the
+   figures sit under the words as on Heritage. The band's faint wall texture goes too. */
+html .sp--avinya .sp-hero{background:var(--sp-deep)}
+html .sp--avinya .sp-hero__ghost{display:none}
+html .sp--avinya .sp-band::before{display:none}
+html .sp-hero__work{position:relative;margin:0;justify-self:end;align-self:center;margin-right:clamp(0px,5vw,96px)}
+html .sp-hero__work img{display:block;width:auto;max-width:100%;height:min(52svh,480px);box-shadow:0 48px 80px -36px rgba(0,0,0,.75),0 0 0 1px rgba(243,236,224,.06)}
+html .sp-hero__work figcaption{margin-top:16px;font:400 var(--fs-xs)/1.5 var(--font-sans);letter-spacing:.04em;color:var(--sp-cream-soft)}
+html .sp-hero__work figcaption b{display:block;margin-bottom:4px;font:400 17px/1.3 var(--font-display);letter-spacing:0;color:var(--sp-gold)}
+@media (min-width:901px){
+ html .sp--avinya .sp-hero{padding-bottom:160px}
+ html .sp--avinya .sp-hero__stats{right:auto;width:min(560px,calc(50% - var(--sp-side) - 48px))}
+ html .sp--avinya .sp-hero__stats li{flex-direction:column;align-items:flex-start;gap:8px;padding-right:24px}
+ html .sp--avinya .sp-hero__stats li + li{padding-left:24px}
+}
+@media (max-width:1024px){
+ html .sp-hero__work{justify-self:center;margin:8px auto 24px;text-align:center}
+ html .sp-hero__work img{height:auto;width:min(72vw,340px);margin:0 auto}
+}
 /* Craft Traditions intro (2026-12-03): photograph left, heading and words right, centred together */
 html .craft-open{display:grid;grid-template-columns:minmax(0,0.95fr) minmax(0,1.05fr);gap:clamp(32px,6vw,96px);align-items:center}
 html .craft-open__visual{display:block}
