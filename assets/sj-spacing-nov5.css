@@ -92,6 +92,7 @@ html .craft-open__copy .craft-open__lead{margin:0 0 32px}
 /* footer: the LLDC building, baked as a dark tone that fades upward, needs more than the etching's 0.16 */
 html .footer__village[src*="sj-footer-lldc"]{opacity:.5}
 /* home Studio card, Avinya: the old site's Avinya piece (avinya-hp.jpg), cut out, hangs on the indigo wall like the Heritage sari stands in its arch (2026-12-04) */
-html .ft__scene--light .ft__cloth[src*="sj-avinya-cutout"]{top:9%;bottom:auto;right:auto;left:74%;width:auto;height:58%;max-width:none;translate:-50% 0;filter:drop-shadow(0 22px 26px rgba(6,10,30,.5))}
-@media (max-width:1199px){html .ft__scene--light .ft__cloth[src*="sj-avinya-cutout"]{left:68%;height:66%;width:auto}}
+/* centred on the indigo panel by left + right + auto margins (GSAP clears a CSS translate) */
+html .ft__scene--light .ft__cloth[src*="sj-avinya-cutout"]{top:9%;bottom:auto;left:48%;right:0;margin:0 auto;width:auto;height:58%;max-width:none;filter:drop-shadow(0 22px 26px rgba(6,10,30,.5))}
+@media (max-width:1199px){html .ft__scene--light .ft__cloth[src*="sj-avinya-cutout"]{left:36%;right:0;height:66%;width:auto}}
 @media (max-width:560px){html .ft__scene--light .ft__cloth[src*="sj-avinya-cutout"]{top:7%;height:70%;width:auto}}

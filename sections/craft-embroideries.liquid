@@ -155,7 +155,8 @@
 <script>
 /* Each tile opens its story in the dialog; previous / next (and the arrow
    keys) walk the sixteen. Opening a style puts its anchor in the address bar,
-   and a link to /pages/video#soof scrolls to the grid and opens Soof. */
+   and a link to /pages/video#soof opens Soof at once; closing it leaves the
+   page at that style in the grid. */
 (function () {
   var root = document.querySelector('[data-emb]');
   if (!root) return;
@@ -187,8 +188,14 @@
       if (window.Shrujan && window.Shrujan.stopScroll) window.Shrujan.stopScroll();
     }
   }
+  var fromLink = false;
+  function toItem(i) {
+    var y = items[i].getBoundingClientRect().top + window.scrollY - 140;
+    if (window.Shrujan && window.Shrujan.scrollToY) window.Shrujan.scrollToY(y, { immediate: true, force: true }); else window.scrollTo(0, y);
+  }
   dlg.addEventListener('close', function () {
     if (window.Shrujan && window.Shrujan.startScroll) window.Shrujan.startScroll();
+    if (fromLink) { fromLink = false; toItem(cur); }
     if (history.replaceState) history.replaceState(null, '', location.pathname + location.search + '#embroideries');
     var t = opener || items[cur].querySelector('.emb__tile');
     if (t) t.focus({ preventScroll: true });
@@ -214,14 +221,15 @@
     if (!id) return;
     for (var i = 0; i < items.length; i++) {
       if (items[i].id === id) {
-        var y = items[i].getBoundingClientRect().top + window.scrollY - 140;
-        if (window.Shrujan && window.Shrujan.scrollToY) window.Shrujan.scrollToY(y, { immediate: true }); else window.scrollTo(0, y);
+        toItem(i);
+        fromLink = true;
         open(i, items[i].querySelector('.emb__tile'));
         return;
       }
     }
   }
-  if (document.readyState === 'complete') fromHash(); else window.addEventListener('load', fromHash);
+  /* open at once: this page's films hold back the load event for seconds */
+  fromHash();
   window.addEventListener('hashchange', function () { if (!dlg.open) fromHash(); });
 })();
 </script>
