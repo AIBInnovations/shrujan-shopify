@@ -869,7 +869,7 @@
       eyebrow: 'Studio Collection · Avinya', title: 'Commission an Avinya work',
       copy: 'Avinya pieces are made in small numbers. Leave your details and we will call when the next works come off the frame.',
       interest: 'What draws you to Avinya', hint: 'A wall piece, a commission…', submit: 'Request a callback',
-      form: 'Avinya enquiry', type: 'Avinya', img: 'sj-studio-detail-avinya.webp',
+      form: 'Avinya enquiry', type: 'Avinya', img: 'sj-avinya-detail-script.webp',
       wa: 'Hello Shrujan, I would like to know more about the Avinya Collection.',
     },
     visit: {
