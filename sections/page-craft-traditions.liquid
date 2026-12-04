@@ -76,7 +76,13 @@
 <div class="page">
   <header class="page-hero page-hero--cover page-hero--frame" data-reveal>
     <div class="page-hero__bg" aria-hidden="true">
-      <img src="{% if section.settings.hero_img %}{{ section.settings.hero_img | image_url: width: 2000 }}{% else %}{{ 'sj-embroiderers.webp' | asset_url }}{% endif %}" alt="" fetchpriority="high">
+      {%- if section.settings.hero_img -%}
+      <img src="{{ section.settings.hero_img | image_url: width: 2000 }}" alt="" fetchpriority="high">
+      {%- else -%}
+      {%- comment -%} The LLDC craft screen (Drive, LLDC Building Photos, DSC06605): embroidery and print motifs in metal between turned lacquer rods; held near its top so the calm wall sits behind the title. {%- endcomment -%}
+      {%- assign hero_u = 'sj-craft-hero-lldc.webp' | asset_url -%}
+      <img src="{{ hero_u }}&width=1800" srcset="{{ hero_u }}&width=800 800w, {{ hero_u }}&width=1200 1200w, {{ hero_u }}&width=1800 1800w, {{ hero_u }}&width=2400 2400w" sizes="100vw" width="2400" height="1603" alt="" fetchpriority="high" style="object-position:50% 8%">
+      {%- endif -%}
       <span class="page-hero__scrim"></span>
     </div>
 
