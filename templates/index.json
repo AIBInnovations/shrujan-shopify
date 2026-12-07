@@ -493,6 +493,18 @@
     "home-house": {
       "type": "home-house",
       "blocks": {
+        "b14": {
+          "type": "tile",
+          "settings": {
+            "fallback": "sj-col-raahi.webp",
+            "alt": "A model in a Raahi khadi handwoven dress with puffed sleeves, a flower in her raised hand",
+            "name": "Raahi",
+            "note": "Easy, contemporary clothing shaped by craft, made for comfort, movement and daily life.",
+            "link": "/pages/shop-shrujan?c=raahi",
+            "badge": "New arrival",
+            "only_if": "raahi"
+          }
+        },
         "b1": {
           "type": "tile",
           "settings": {
@@ -611,6 +623,7 @@
         }
       },
       "block_order": [
+        "b14",
         "b1",
         "b2",
         "b3",

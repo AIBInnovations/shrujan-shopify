@@ -176,9 +176,16 @@
           "settings": {
             "collection": "qlo-bags"
           }
+        },
+        "collection_raahi": {
+          "type": "collection",
+          "settings": {
+            "collection": "raahi"
+          }
         }
       },
       "block_order": [
+        "collection_raahi",
         "nov5_shawls",
         "nov5_stoles",
         "c6",
