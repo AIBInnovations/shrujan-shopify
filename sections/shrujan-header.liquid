@@ -214,7 +214,22 @@
               </a>
               <div class="navcol navcol--main">
                 <p class="navcol__group">What to wear</p>
+                {%- comment -%}
+                  Raahi, the new-arrival line (client 2026-12-07: "please sort the rahi
+                  collection on website, cannot find it on the menu"). The row appears by
+                  itself once the "raahi" collection has products on the Online Store.
+                {%- endcomment -%}
+                {%- assign raahi_n = collections['raahi'].all_products_count | plus: 0 -%}
                 <ul class="navthumbs">
+                  {%- if raahi_n > 0 %}
+                  <li>
+                    <a href="/pages/shop-shrujan?c=raahi">
+                      <span class="navthumbs__media"><img data-src="{{ 'sj-col-raahi.webp' | asset_url }}&width=160" alt="" loading="lazy" style="object-position: 50% 20%"></span>
+                      <span class="navthumbs__text"><span class="navthumbs__label">Raahi</span><span class="navthumbs__sub">New arrival, easy everyday wear</span></span>
+                      <i class="sj-i sj-i--arrow-right ms navthumbs__go" style="font-size:15px" aria-hidden="true"></i>
+                    </a>
+                  </li>
+                  {%- endif %}
                   <li>
                     <a href="/pages/shop-shrujan?c=kanchli">
                       <span class="navthumbs__media"><img data-src="{{ 'sj-black-pakko-hand-embroidered-kanchli-1.webp' | asset_url }}&width=160" alt="" loading="lazy"></span>
@@ -489,6 +504,7 @@
         <button class="mobile-nav__toggle" type="button" aria-expanded="false" aria-label="Expand Shop Shrujan"><i class="sj-i sj-i--caret-down ms mobile-nav__chev" style="font-size:14px" aria-hidden="true"></i></button>
       </div>
       <ul class="mobile-nav__sub">
+        {%- if raahi_n > 0 %}<li><a href="/pages/shop-shrujan?c=raahi">Raahi <small class="mobile-nav__new">New</small></a></li>{% endif %}
         <li><a href="/pages/shop-shrujan?c=kanchli">Kanchli</a></li>
         <li><a href="/pages/shop-shrujan?c=tops-1">Kurtas &amp; Tops</a></li>
         <li><a href="/pages/shop-shrujan?c=dresses">Dresses</a></li>
