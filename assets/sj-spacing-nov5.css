@@ -164,3 +164,12 @@ html .footer__village[src*="sj-footer-lldc"]{opacity:.5}
 html .ft__scene--light .ft__cloth[src*="sj-avinya-cutout"]{top:9%;bottom:auto;left:48%;right:0;margin:0 auto;width:auto;height:58%;max-width:none;filter:drop-shadow(0 22px 26px rgba(6,10,30,.5))}
 @media (max-width:1199px){html .ft__scene--light .ft__cloth[src*="sj-avinya-cutout"]{left:36%;right:0;height:66%;width:auto}}
 @media (max-width:560px){html .ft__scene--light .ft__cloth[src*="sj-avinya-cutout"]{top:7%;height:70%;width:auto}}
+
+/* Product cards: a name takes only the lines it needs (it used to hold two, leaving an empty line
+   above every one-line name). The price sits at the foot of the card instead, so a row's prices
+   still line up when one name runs to two lines. (2026-12-08) */
+html .piece{display:flex;flex-direction:column}
+html .piece > .piece__info{flex:1 1 auto;display:flex;flex-direction:column}
+html .piece__name{min-height:0}
+html :has(> .piece .piece__craft) > .piece:not(:has(.piece__craft)) .piece__name{margin-bottom:0}
+html .piece__price{margin-top:auto;padding-top:8px}
