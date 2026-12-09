@@ -36,7 +36,7 @@
   .sj-pop__x:focus-visible{outline:2px solid var(--gold,#b99155);outline-offset:2px}
   @media (prefers-reduced-motion:reduce){.sj-pop[open],.sj-pop[open]::backdrop{animation:none}}
 </style>
-<dialog class="sj-pop" tabindex="-1" autofocus aria-label="{{ s.title | escape }}" data-key="{{ s.key | default: 'event' | handleize }}" data-end="{{ end_s }}">
+<dialog class="sj-pop" tabindex="-1" aria-label="{{ s.title | escape }}" data-key="{{ s.key | default: 'event' | handleize }}" data-end="{{ end_s }}">
   <img data-src="{{ evt_img }}" alt="{{ s.image_alt | escape }}" width="1080" height="1080">
   <form method="dialog"><button class="sj-pop__x" aria-label="Close"><i class="sj-i sj-i--x ms" aria-hidden="true"></i></button></form>
 </dialog>
@@ -64,6 +64,7 @@
       ready.then(function () {
         if (!img.naturalWidth || document.querySelector('dialog[open]')) return;
         dlg.showModal();
+        dlg.focus(); /* not the close button: keeps its ring for keyboard users only */
         try { localStorage.setItem(key, '1'); } catch (e) {}
       });
     }, 1200);
