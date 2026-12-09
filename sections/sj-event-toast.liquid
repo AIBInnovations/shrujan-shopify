@@ -54,7 +54,7 @@
   .sj-evt-dlg{position:fixed;inset:0;margin:auto;width:min(92vw,640px);height:fit-content;max-height:92svh;padding:0;border:0;background:transparent;overflow:visible}
   .sj-evt-dlg::backdrop{background:rgba(20,14,10,.72)}
   .sj-evt-dlg img{display:block;width:100%;height:auto;max-height:92svh;object-fit:contain;border-radius:var(--radius,7px)}
-  .sj-evt-dlg__x{position:absolute;top:8px;right:8px;width:40px;height:40px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:var(--ivory,#f9f5ea);color:var(--ink,#2b1d19);cursor:pointer;font-size:16px;box-shadow:0 8px 16px -8px rgba(20,14,10,.5)}
+  .sj-evt-dlg__x{position:absolute;top:-56px;right:0;width:40px;height:40px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:var(--ivory,#f9f5ea);color:var(--ink,#2b1d19);cursor:pointer;font-size:16px;box-shadow:0 8px 16px -8px rgba(20,14,10,.5)}
 </style>
 <aside class="sj-evt" aria-label="{{ s.title | strip_html | escape }}" data-key="{{ s.key | default: 'event' | handleize }}" data-end="{{ end_s }}" hidden>
   <button type="button" class="sj-evt__shot" data-evt-open aria-label="See the invite">
