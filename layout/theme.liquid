@@ -375,6 +375,7 @@
       {% sections 'footer-group' %}
     </div>
     {% render 'sj-cart-drawer' %}
+    {% section 'sj-event-toast' %}
     {%- comment -%} enquiries also go to Slide (Theme settings → Slide) {%- endcomment -%}
     <script>window.SJ_UI = Object.assign(window.SJ_UI || {}, { slideWebhook: {{ settings.slide_webhook | default: '' | json }} });</script>
     <script src="{{ 'sj-ui.js' | asset_url }}" defer></script>

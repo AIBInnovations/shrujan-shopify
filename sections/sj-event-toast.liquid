@@ -1,0 +1,128 @@
+{%- comment -%}
+  Event toast: a small card in the bottom-left corner (on phones, across the foot of the
+  screen above the chat button) announcing an exhibition, with the invitation poster.
+  It comes in a moment after the page has settled (on the home page, after the loader),
+  stays closed for good once someone closes it (per event key), and stops showing at the
+  "Hide after" time. "See the invite" opens the whole poster.
+  Rendered once from layout/theme.liquid.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign show = s.enabled
+  assign end_s = 0
+  if s.ends != blank
+    assign end_s = s.ends | date: '%s' | plus: 0
+  endif
+  assign now_s = 'now' | date: '%s' | plus: 0
+  if end_s > 0 and now_s > end_s
+    assign show = false
+  endif
+  if s.image
+    assign evt_thumb = s.image | image_url: width: 320
+    assign evt_full = s.image | image_url: width: 1400
+  else
+    assign evt_thumb = 'sj-event-kutch-mumbai-thumb.webp' | asset_url
+    assign evt_full = 'sj-event-kutch-mumbai.webp' | asset_url
+  endif
+-%}
+{%- if show -%}
+<style>
+  .sj-evt{position:fixed;left:24px;bottom:24px;z-index:9970;width:400px;max-width:calc(100vw - 48px);display:grid;grid-template-columns:128px minmax(0,1fr);gap:16px;padding:16px;border-radius:var(--radius,7px);background:var(--ink,#2b1d19);color:var(--ivory,#f9f5ea);box-shadow:0 24px 48px -16px rgba(20,14,10,.55);opacity:0;transform:translateY(16px);transition:opacity .45s var(--ease-out,ease),transform .6s var(--ease-out,ease);pointer-events:none}
+  .sj-evt[hidden]{display:none}
+  .sj-evt.is-in{opacity:1;transform:none;pointer-events:auto}
+  .sj-evt__shot{display:block;width:128px;height:128px;padding:0;border:0;background:var(--ivory,#f9f5ea);cursor:zoom-in;overflow:hidden;border-radius:2px}
+  .sj-evt__shot img{display:block;width:100%;height:100%;object-fit:cover}
+  .sj-evt__text{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding-right:24px}
+  .sj-evt__eyebrow{margin:0;font:500 11px/1.2 var(--font-sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold,#b99155)}
+  .sj-evt__title{margin:8px 0 0;font:400 24px/1.1 var(--font-display,var(--font-serif));color:var(--ivory,#f9f5ea)}
+  .sj-evt__venue,.sj-evt__hours{margin:8px 0 0;font:400 14px/1.45 var(--font-sans);color:var(--ivory,#f9f5ea)}
+  .sj-evt__hours{margin-top:0;color:rgba(249,245,234,.72)}
+  .sj-evt__cta{margin-top:auto;padding:12px 0 0;border:0;background:none;color:var(--ivory,#f9f5ea);font:500 11px/1 var(--font-sans);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:underline;text-underline-offset:6px;text-decoration-color:rgba(249,245,234,.4)}
+  .sj-evt__cta:hover{text-decoration-color:currentColor}
+  .sj-evt__x{position:absolute;top:8px;right:8px;width:32px;height:32px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:none;color:rgba(249,245,234,.72);cursor:pointer;font-size:16px}
+  .sj-evt__x:hover{color:var(--ivory,#f9f5ea);background:rgba(249,245,234,.08)}
+  .sj-evt :focus-visible{outline:2px solid var(--gold,#b99155);outline-offset:2px}
+  @media (max-width:720px){
+    .sj-evt{left:var(--gutter,16px);right:var(--gutter,16px);bottom:calc(84px + env(safe-area-inset-bottom));width:auto;max-width:none;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:16px}
+    html.pdp-pin-on .sj-evt{bottom:calc(148px + env(safe-area-inset-bottom))}
+    .sj-evt__shot{width:96px;height:96px}
+    .sj-evt__title{font-size:22px}
+    .sj-evt__venue,.sj-evt__hours{font-size:13px}
+    .sj-evt__x{top:4px;right:4px;width:40px;height:40px}
+  }
+  @media (prefers-reduced-motion:reduce){.sj-evt{transition:opacity .2s linear;transform:none}}
+  .sj-evt-dlg{position:fixed;inset:0;margin:auto;width:min(92vw,640px);height:fit-content;max-height:92svh;padding:0;border:0;background:transparent;overflow:visible}
+  .sj-evt-dlg::backdrop{background:rgba(20,14,10,.72)}
+  .sj-evt-dlg img{display:block;width:100%;height:auto;max-height:92svh;object-fit:contain;border-radius:var(--radius,7px)}
+  .sj-evt-dlg__x{position:absolute;top:8px;right:8px;width:40px;height:40px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:var(--ivory,#f9f5ea);color:var(--ink,#2b1d19);cursor:pointer;font-size:16px;box-shadow:0 8px 16px -8px rgba(20,14,10,.5)}
+</style>
+<aside class="sj-evt" aria-label="{{ s.title | strip_html | escape }}" data-key="{{ s.key | default: 'event' | handleize }}" data-end="{{ end_s }}" hidden>
+  <button type="button" class="sj-evt__shot" data-evt-open aria-label="See the invite">
+    <img src="{{ evt_thumb }}" alt="" width="128" height="128" loading="lazy">
+  </button>
+  <div class="sj-evt__text">
+    {%- if s.eyebrow != blank %}<p class="sj-evt__eyebrow">{{ s.eyebrow }}</p>{% endif %}
+    <p class="sj-evt__title">{{ s.title }}</p>
+    {%- if s.venue != blank %}<p class="sj-evt__venue">{{ s.venue }}</p>{% endif %}
+    {%- if s.hours != blank %}<p class="sj-evt__hours">{{ s.hours | newline_to_br }}</p>{% endif %}
+    {%- if s.cta != blank %}<button type="button" class="sj-evt__cta" data-evt-open>{{ s.cta }} <i class="sj-i sj-i--arrow-right ms" aria-hidden="true"></i></button>{% endif %}
+  </div>
+  <button type="button" class="sj-evt__x" data-evt-close aria-label="Close"><i class="sj-i sj-i--x ms" aria-hidden="true"></i></button>
+</aside>
+<dialog class="sj-evt-dlg" aria-label="{{ s.title | strip_html | escape }}">
+  <img src="{{ evt_full }}" alt="{{ s.image_alt | escape }}" width="1080" height="1080" loading="lazy">
+  <form method="dialog"><button class="sj-evt-dlg__x" aria-label="Close"><i class="sj-i sj-i--x ms" aria-hidden="true"></i></button></form>
+</dialog>
+<script>
+(function () {
+  var box = document.querySelector('.sj-evt');
+  if (!box) return;
+  var dlg = document.querySelector('.sj-evt-dlg');
+  var key = 'sj-evt-closed:' + box.getAttribute('data-key');
+  var end = Number(box.getAttribute('data-end')) * 1000;
+  try { if (localStorage.getItem(key)) return; } catch (e) {}
+  if (end && Date.now() > end) return;
+
+  function show() {
+    box.hidden = false;
+    requestAnimationFrame(function () { requestAnimationFrame(function () { box.classList.add('is-in'); }); });
+  }
+  function close() {
+    try { localStorage.setItem(key, '1'); } catch (e) {}
+    box.classList.remove('is-in');
+    setTimeout(function () { box.hidden = true; }, 600);
+  }
+  box.querySelector('[data-evt-close]').addEventListener('click', close);
+  box.querySelectorAll('[data-evt-open]').forEach(function (b) {
+    b.addEventListener('click', function () { if (dlg && dlg.showModal) dlg.showModal(); });
+  });
+  if (dlg) dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+
+  /* wait for the home page's loader to leave, then a moment more */
+  var waited = 0;
+  (function wait() {
+    var loader = document.querySelector('.sj-loader');
+    if (loader && loader.isConnected && waited < 15000) { waited += 400; return setTimeout(wait, 400); }
+    setTimeout(show, 1600);
+  })();
+})();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Event notice",
+  "settings": [
+    { "type": "checkbox", "id": "enabled", "label": "Show the event notice", "default": true },
+    { "type": "text", "id": "key", "label": "Event name (short)", "info": "Change this for a new event, so people who closed the last notice see the new one.", "default": "kutch-to-mumbai-2026" },
+    { "type": "text", "id": "ends", "label": "Hide after", "info": "Date and time, e.g. 2026-12-19T17:00:00+05:30", "default": "2026-12-19T17:00:00+05:30" },
+    { "type": "image_picker", "id": "image", "label": "Invitation (square)", "info": "Leave empty to use the Kutch, to Mumbai invitation." },
+    { "type": "text", "id": "image_alt", "label": "Invitation description", "default": "Shrujan invitation: Kutch, to Mumbai. 17 to 19 December at Kamalnayan Bajaj Hall, Mumbai. 17 and 18 December, 11 AM to 7 PM; 19 December, 11 AM to 5 PM." },
+    { "type": "text", "id": "eyebrow", "label": "Small line", "default": "17–19 December" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Kutch, to Mumbai." },
+    { "type": "text", "id": "venue", "label": "Venue", "default": "Kamalnayan Bajaj Hall" },
+    { "type": "textarea", "id": "hours", "label": "Hours", "default": "17 & 18 Dec · 11 AM – 7 PM\n19 Dec · 11 AM – 5 PM" },
+    { "type": "text", "id": "cta", "label": "Button", "default": "See the invite" }
+  ]
+}
+{% endschema %}
