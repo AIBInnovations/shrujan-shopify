@@ -1,9 +1,10 @@
 {%- comment -%}
-  Event popup: the invitation poster in a popup, shown once to each visitor on whichever
-  page they land on (on the home page, after the loader). Closed with the cross, a tap
-  outside the poster or Esc. Not shown again in that browser (per event key), and not
-  shown at all after the "Hide after" time. The poster only downloads for visitors who
-  are going to see it. Rendered once from layout/theme.liquid.
+  Event popup: the invitation poster in a popup. It comes up on the page a visitor lands
+  on, and again whenever a page is reloaded, but not while they click from page to page
+  (sessionStorage, per event key). On the home page it waits for the loader to finish
+  (the theme's sj:revealed event). Closed with the cross, a tap outside the poster or Esc.
+  Not shown after the "Hide after" time. The poster only downloads when it is going to be
+  shown. Rendered once from layout/theme.liquid.
 {%- endcomment -%}
 {%- liquid
   assign s = section.settings
@@ -48,7 +49,10 @@
   if (!dlg || !dlg.showModal) return;
   var key = 'sj-evt-popup:' + dlg.getAttribute('data-key');
   var end = Number(dlg.getAttribute('data-end')) * 1000;
-  try { if (localStorage.getItem(key)) return; } catch (e) { return; }
+  var nav = (window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+  var seen = false;
+  try { seen = !!sessionStorage.getItem(key); } catch (e) {}
+  if (seen && nav.type !== 'reload') return; /* clicked through from another page of the visit */
   if (end && Date.now() > end) return;
 
   dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
@@ -57,20 +61,25 @@
   var ready = new Promise(function (done) { img.onload = done; img.onerror = done; });
   img.src = img.getAttribute('data-src');
 
-  /* wait for the home page's loader to leave, then a moment more */
-  var waited = 0;
-  (function wait() {
-    var loader = document.querySelector('.sj-loader');
-    if (loader && loader.isConnected && waited < 15000) { waited += 400; return setTimeout(wait, 400); }
+  var started = false;
+  function begin() {
+    if (started) return;
+    started = true;
     setTimeout(function () {
       ready.then(function () {
         if (!img.naturalWidth || document.querySelector('dialog[open]')) return;
         dlg.showModal();
         dlg.focus(); /* not the close button: keeps its ring for keyboard users only */
-        try { localStorage.setItem(key, '1'); } catch (e) {}
+        try { sessionStorage.setItem(key, '1'); } catch (e) {}
       });
-    }, 1200);
-  })();
+    }, 900);
+  }
+  /* the home page: after its loader (or, on a reload, once the hero is in) */
+  if (window.__sjRevealed || !document.querySelector('.sj-loader')) begin();
+  else {
+    document.addEventListener('sj:revealed', begin, { once: true });
+    setTimeout(begin, 15000);
+  }
 })();
 </script>
 {%- endif -%}
@@ -80,7 +89,7 @@
   "name": "Event popup",
   "settings": [
     { "type": "checkbox", "id": "enabled", "label": "Show the event popup", "default": true },
-    { "type": "text", "id": "key", "label": "Event name (short)", "info": "Each visitor sees the popup once. Change this for a new event so everyone sees the new one.", "default": "kutch-to-mumbai-2026" },
+    { "type": "text", "id": "key", "label": "Event name (short)", "info": "Change this for a new event.", "default": "kutch-to-mumbai-2026" },
     { "type": "text", "id": "ends", "label": "Hide after", "info": "Date and time, e.g. 2026-12-19T17:00:00+05:30", "default": "2026-12-19T17:00:00+05:30" },
     { "type": "image_picker", "id": "image", "label": "Invitation", "info": "Leave empty to use the Kutch, to Mumbai invitation." },
     { "type": "color", "id": "bg", "label": "Card colour", "info": "Match the invitation's background; the close button sits on a strip of this colour above it.", "default": "#f6f1e5" },
