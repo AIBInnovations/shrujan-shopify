@@ -1,0 +1,87 @@
+{%- comment -%}
+  Event popup: the invitation poster in a popup, shown once to each visitor on whichever
+  page they land on (on the home page, after the loader). Closed with the cross, a tap
+  outside the poster or Esc. Not shown again in that browser (per event key), and not
+  shown at all after the "Hide after" time. The poster only downloads for visitors who
+  are going to see it. Rendered once from layout/theme.liquid.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign show = s.enabled
+  assign end_s = 0
+  if s.ends != blank
+    assign end_s = s.ends | date: '%s' | plus: 0
+  endif
+  assign now_s = 'now' | date: '%s' | plus: 0
+  if end_s > 0 and now_s > end_s
+    assign show = false
+  endif
+  if s.image
+    assign evt_img = s.image | image_url: width: 1400
+  else
+    assign evt_img = 'sj-event-kutch-mumbai.webp' | asset_url
+  endif
+-%}
+{%- if show -%}
+<style>
+  html:has(.sj-pop[open]){overflow:hidden}
+  .sj-pop{position:fixed;inset:0;margin:auto;width:min(88vw,560px,calc(100svh - 128px));height:fit-content;max-height:none;padding:0;border:0;background:transparent;overflow:visible;outline:none}
+  .sj-pop::backdrop{background:rgba(20,14,10,.72)}
+  .sj-pop[open]{animation:sj-pop-in .5s var(--ease-out,ease) both}
+  .sj-pop[open]::backdrop{animation:sj-pop-fade .4s linear both}
+  @keyframes sj-pop-in{from{opacity:0;transform:translateY(16px) scale(.98)}}
+  @keyframes sj-pop-fade{from{opacity:0}}
+  .sj-pop img{display:block;width:100%;height:auto;border-radius:var(--radius,7px);box-shadow:0 32px 64px -24px rgba(20,14,10,.6)}
+  .sj-pop__x{position:absolute;top:-56px;right:0;width:40px;height:40px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:var(--ivory,#f9f5ea);color:var(--ink,#2b1d19);cursor:pointer;font-size:16px;box-shadow:0 8px 16px -8px rgba(20,14,10,.5)}
+  .sj-pop__x:focus-visible{outline:2px solid var(--gold,#b99155);outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){.sj-pop[open],.sj-pop[open]::backdrop{animation:none}}
+</style>
+<dialog class="sj-pop" tabindex="-1" autofocus aria-label="{{ s.title | escape }}" data-key="{{ s.key | default: 'event' | handleize }}" data-end="{{ end_s }}">
+  <img data-src="{{ evt_img }}" alt="{{ s.image_alt | escape }}" width="1080" height="1080">
+  <form method="dialog"><button class="sj-pop__x" aria-label="Close"><i class="sj-i sj-i--x ms" aria-hidden="true"></i></button></form>
+</dialog>
+<script>
+(function () {
+  var dlg = document.querySelector('.sj-pop');
+  if (!dlg || !dlg.showModal) return;
+  var key = 'sj-evt-popup:' + dlg.getAttribute('data-key');
+  var end = Number(dlg.getAttribute('data-end')) * 1000;
+  try { if (localStorage.getItem(key)) return; } catch (e) { return; }
+  if (end && Date.now() > end) return;
+
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+
+  var img = dlg.querySelector('img');
+  var ready = new Promise(function (done) { img.onload = done; img.onerror = done; });
+  img.src = img.getAttribute('data-src');
+
+  /* wait for the home page's loader to leave, then a moment more */
+  var waited = 0;
+  (function wait() {
+    var loader = document.querySelector('.sj-loader');
+    if (loader && loader.isConnected && waited < 15000) { waited += 400; return setTimeout(wait, 400); }
+    setTimeout(function () {
+      ready.then(function () {
+        if (!img.naturalWidth || document.querySelector('dialog[open]')) return;
+        dlg.showModal();
+        try { localStorage.setItem(key, '1'); } catch (e) {}
+      });
+    }, 1200);
+  })();
+})();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Event popup",
+  "settings": [
+    { "type": "checkbox", "id": "enabled", "label": "Show the event popup", "default": true },
+    { "type": "text", "id": "key", "label": "Event name (short)", "info": "Each visitor sees the popup once. Change this for a new event so everyone sees the new one.", "default": "kutch-to-mumbai-2026" },
+    { "type": "text", "id": "ends", "label": "Hide after", "info": "Date and time, e.g. 2026-12-19T17:00:00+05:30", "default": "2026-12-19T17:00:00+05:30" },
+    { "type": "image_picker", "id": "image", "label": "Invitation", "info": "Leave empty to use the Kutch, to Mumbai invitation." },
+    { "type": "text", "id": "title", "label": "Popup name (for screen readers)", "default": "Kutch, to Mumbai: Shrujan in Mumbai, 17 to 19 December" },
+    { "type": "text", "id": "image_alt", "label": "Invitation description", "default": "Shrujan invitation: Kutch, to Mumbai. 17 to 19 December at Kamalnayan Bajaj Hall, Mumbai. 17 and 18 December, 11 AM to 7 PM; 19 December, 11 AM to 5 PM." }
+  ]
+}
+{% endschema %}
