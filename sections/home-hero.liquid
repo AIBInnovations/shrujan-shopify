@@ -9,6 +9,11 @@
   villages, crafts and land, in a strip of captioned photographs that drifts
   and can be dragged.
 
+  A banner (a block) takes the first turn when there is one: the loader
+  still plays the first film, opens onto the banner, and the films follow.
+  Its picture carries its own words, so it is shown clean, with the numbered
+  stories in a strip beneath it. It goes by itself after its "Hide after" time.
+
   Stories and heritage tiles are blocks; with none added, the defaults
   below are shown. Styles and behaviour are the home page layer's
   (assets/sj-home.css and sj-home.js, from awwwards-preview/src/hero.css and
@@ -59,27 +64,63 @@
     endfor
   endif
   assign rows = rows | split: '^'
+
+  assign ban = section.blocks | where: 'type', 'banner' | first
+  assign ban_n = 0
+  if ban
+    assign ban_n = 1
+    if ban.settings.ends != blank
+      assign ban_end = ban.settings.ends | date: '%s' | plus: 0
+      assign now_s = 'now' | date: '%s' | plus: 0
+      if now_s > ban_end
+        assign ban_n = 0
+      endif
+    endif
+  endif
+  if ban_n == 1
+    assign bn = ban.settings
+    assign ban_wide = bn.asset | default: 'sj-banner-mumbai-wide.webp' | asset_url
+    assign ban_tall = bn.asset_m | default: 'sj-banner-mumbai-tall.webp' | asset_url
+    assign ban_thumb = bn.asset_thumb | default: 'sj-banner-mumbai-thumb.webp' | asset_url
+    if bn.image != blank
+      assign ban_wide = bn.image | image_url: width: 3840
+      assign ban_tall = ban_wide
+      assign ban_thumb = bn.image | image_url: width: 300
+    endif
+    if bn.image_m != blank
+      assign ban_tall = bn.image_m | image_url: width: 1600
+    endif
+    assign ban_lines = bn.tab_title | strip | newline_to_br | split: '<br />'
+  endif
+  assign turns = rows.size | plus: ban_n
 -%}
 {%- assign first_row = rows | first | split: '|' -%}
 {%- comment -%} the first still is what a visitor sees first (the largest paint): fetched early and first {%- endcomment -%}
 <link rel="preload" as="image" href="{{ first_row[1] }}" fetchpriority="high">
-<section class="hero hero--delta" aria-roledescription="carousel" aria-label="{{ h.aria_label | escape }}" data-duration="{{ h.duration }}">
+<section class="hero hero--delta{% if ban_n == 1 %} has-banner is-banner{% endif %}" aria-roledescription="carousel" aria-label="{{ h.aria_label | escape }}" data-duration="{{ h.duration }}">
   <div class="dh__fold">
     <div class="dh__bg" aria-hidden="true">
+      {%- if ban_n == 1 %}
+        <div class="dh__media dh__media--banner is-active" {{ ban.shopify_attributes }}><picture><source media="(max-width: 720px), (max-aspect-ratio: 9/10)" srcset="{{ ban_tall }}"><img src="{{ ban_wide }}" alt="{{ bn.alt | escape }}" fetchpriority="high" decoding="async"></picture></div>
+      {%- endif -%}
       {%- for r in rows -%}
         {%- assign f = r | split: '|' -%}
         {%- capture film -%}{% render 'sj-film-url', src: f[0] %}{%- endcapture -%}
         {%- comment -%} A story may carry three portrait films: side by side on desktop, the first alone on a phone (the client, 2026-11-27). {%- endcomment -%}
-        <div class="dh__media{% if forloop.first %} is-active{% endif %}{% if f[7] != blank %} dh__media--trio{% endif %}"><video class="dh__video" data-src="{{ film }}" preload="{% if forloop.first %}auto{% else %}none{% endif %}" {% if forloop.first %}poster{% else %}data-poster{% endif %}="{{ f[1] }}" data-start="{{ f[2] | default: 0 }}" data-end-trim="{{ f[6] | default: 5.4 }}" muted playsinline aria-hidden="true"></video>{%- if f[7] != blank -%}{%- capture film2 -%}{% render 'sj-film-url', src: f[7] %}{%- endcapture -%}<video class="dh__video" data-src="{{ film2 }}" preload="none" data-poster="{{ f[8] }}" data-start="0" data-end-trim="0" muted playsinline aria-hidden="true"></video>{%- endif -%}{%- if f[9] != blank -%}{%- capture film3 -%}{% render 'sj-film-url', src: f[9] %}{%- endcapture -%}<video class="dh__video" data-src="{{ film3 }}" preload="none" data-poster="{{ f[10] }}" data-start="0" data-end-trim="0" muted playsinline aria-hidden="true"></video>{%- endif -%}</div>
+        <div class="dh__media{% if forloop.first and ban_n == 0 %} is-active{% endif %}{% if f[7] != blank %} dh__media--trio{% endif %}"><video class="dh__video" data-src="{{ film }}" preload="{% if forloop.first %}auto{% else %}none{% endif %}" {% if forloop.first %}poster{% else %}data-poster{% endif %}="{{ f[1] }}" data-start="{{ f[2] | default: 0 }}" data-end-trim="{{ f[6] | default: 5.4 }}" muted playsinline aria-hidden="true"></video>{%- if f[7] != blank -%}{%- capture film2 -%}{% render 'sj-film-url', src: f[7] %}{%- endcapture -%}<video class="dh__video" data-src="{{ film2 }}" preload="none" data-poster="{{ f[8] }}" data-start="0" data-end-trim="0" muted playsinline aria-hidden="true"></video>{%- endif -%}{%- if f[9] != blank -%}{%- capture film3 -%}{% render 'sj-film-url', src: f[9] %}{%- endcapture -%}<video class="dh__video" data-src="{{ film3 }}" preload="none" data-poster="{{ f[10] }}" data-start="0" data-end-trim="0" muted playsinline aria-hidden="true"></video>{%- endif -%}</div>
       {%- endfor -%}
     </div>
     <div class="dh__content">
       <div class="dh__top">
         <div class="dh__titles">
+          {%- if ban_n == 1 %}
+            <div class="dh__slide is-active" id="dh-slide-1" role="group" aria-roledescription="slide" aria-label="1 of {{ turns }}"><p class="sr-only">{{ bn.alt | escape }}</p></div>
+          {%- endif -%}
           {%- for r in rows -%}
+            {%- assign n = forloop.index | plus: ban_n -%}
             {%- assign f = r | split: '|' -%}
             {%- assign lines = f[3] | split: '~' -%}
-            <div class="dh__slide{% if forloop.first %} is-active{% endif %}" id="dh-slide-{{ forloop.index }}" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ rows.size }}">
+            <div class="dh__slide{% if n == 1 %} is-active{% endif %}" id="dh-slide-{{ n }}" role="group" aria-roledescription="slide" aria-label="{{ n }} of {{ turns }}">
               {%- if forloop.first %}<h1 class="dh__title">{% else %}<h2 class="dh__title">{% endif -%}
               {%- for l in lines %}<span class="dh__line"><span>{{ l | strip | escape }}</span></span>{% endfor -%}
               {%- if forloop.first %}</h1>{% else %}</h2>{% endif -%}
@@ -134,10 +175,14 @@
       <div class="dh__bottom">
         <div class="dh__thumbs">
           <ul class="dh__tabs" role="tablist" aria-label="Choose a story">
+            {%- if ban_n == 1 %}
+              <li><button class="dh__tab is-active" type="button" role="tab" aria-selected="true" aria-controls="dh-slide-1"><span class="dh__prog"><i></i></span><span class="dh__tthumb"><img src="{{ ban_thumb }}" alt="" loading="lazy"></span><span class="dh__tcopy"><span>01</span><span>{% for l in ban_lines %}{{ l | strip | escape }}{% unless forloop.last %} <br>{% endunless %}{% endfor %}</span></span></button></li>
+            {%- endif -%}
             {%- for r in rows -%}
+              {%- assign n = forloop.index | plus: ban_n -%}
               {%- assign f = r | split: '|' -%}
               {%- assign lines = f[3] | split: '~' -%}
-              <li><button class="dh__tab{% if forloop.first %} is-active{% endif %}" type="button" role="tab" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="dh-slide-{{ forloop.index }}"><span class="dh__prog"><i></i></span><span class="dh__tthumb"><img src="{{ f[1] }}&width=200" alt="" loading="lazy"></span><span class="dh__tcopy"><span>{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span><span>{% for l in lines %}{{ l | strip | escape }}{% unless forloop.last %} <br>{% endunless %}{% endfor %}</span></span></button></li>
+              <li><button class="dh__tab{% if n == 1 %} is-active{% endif %}" type="button" role="tab" aria-selected="{% if n == 1 %}true{% else %}false{% endif %}" aria-controls="dh-slide-{{ n }}"><span class="dh__prog"><i></i></span><span class="dh__tthumb"><img src="{{ f[1] }}&width=200" alt="" loading="lazy"></span><span class="dh__tcopy"><span>{% if n < 10 %}0{% endif %}{{ n }}</span><span>{% for l in lines %}{{ l | strip | escape }}{% unless forloop.last %} <br>{% endunless %}{% endfor %}</span></span></button></li>
             {%- endfor -%}
           </ul>
           <span class="dh__remain" aria-hidden="true"></span>
@@ -220,6 +265,22 @@
     { "type": "text", "id": "strip_label", "label": "Name read out to screen readers", "default": "The heritage of Kutch" }
   ],
   "blocks": [
+    {
+      "type": "banner",
+      "name": "Banner",
+      "limit": 1,
+      "settings": [
+        { "type": "paragraph", "content": "Shown first, as soon as the page loader ends; the films follow. The picture carries its own words." },
+        { "type": "image_picker", "id": "image", "label": "Desktop banner", "info": "Wide, 2560 × 1440 px. Leave empty to use the Mumbai banner." },
+        { "type": "image_picker", "id": "image_m", "label": "Mobile banner", "info": "Tall, 1080 × 1920 px. Leave empty to use the Mumbai banner." },
+        { "type": "text", "id": "asset", "label": "Or desktop theme image file", "default": "sj-banner-mumbai-wide.webp" },
+        { "type": "text", "id": "asset_m", "label": "Or mobile theme image file", "default": "sj-banner-mumbai-tall.webp" },
+        { "type": "text", "id": "asset_thumb", "label": "Thumbnail theme image file", "default": "sj-banner-mumbai-thumb.webp" },
+        { "type": "textarea", "id": "tab_title", "label": "Name beside the thumbnail", "default": "Shrujan comes\nto Mumbai." },
+        { "type": "textarea", "id": "alt", "label": "The banner in words (screen readers, Google)", "default": "A little bit of Kutch. A world of Heritage. Shrujan comes to Mumbai: 17 to 19 December, Kamalnayan Bajaj Hall, Nariman Point." },
+        { "type": "text", "id": "ends", "label": "Hide after", "info": "Date and time, e.g. 2026-12-19T17:00:00+05:30. Leave empty to keep it.", "default": "2026-12-19T17:00:00+05:30" }
+      ]
+    },
     {
       "type": "story",
       "name": "Story",

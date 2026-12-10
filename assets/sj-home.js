@@ -49,7 +49,7 @@
   // anyone wait longer than this
   var MAX_MS = 4500;
   var t0 = performance.now();
-  var ready = { film: false, fonts: false };
+  var ready = { film: false, fonts: false, banner: true };
   var shown = 0;
   var done = false;
 
@@ -143,6 +143,12 @@
   } else {
     ready.film = true;
   }
+  // the banner, when there is one, is what the window opens onto
+  var banner = document.querySelector('.dh__media--banner img');
+  if (banner && !banner.complete) {
+    ready.banner = false;
+    ['load', 'error'].forEach(function (ev) { banner.addEventListener(ev, function () { ready.banner = true; }, { once: true }); });
+  }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ready.fonts = true; });
   else ready.fonts = true;
 
@@ -150,7 +156,7 @@
     if (done) return;
     var elapsed = now - t0;
     var timeShare = Math.min(1, elapsed / MIN_MS);
-    var loaded = (ready.film ? 0.6 : 0) + (ready.fonts ? 0.4 : 0);
+    var loaded = (ready.film ? 0.4 : 0) + (ready.banner ? 0.2 : 0) + (ready.fonts ? 0.4 : 0);
     var target = Math.min(timeShare, Math.max(loaded, 0.9 * timeShare));
     if (elapsed > MAX_MS) target = 1;
     shown += (target - shown) * 0.08;
@@ -170,13 +176,14 @@
       fold.style.transform = fold.style.opacity = fold.style.clipPath = fold.style.transformOrigin = '';
     }
     loader.remove();
-    html.classList.remove('sj-pre');
+    html.classList.remove('sj-pre', 'sj-opening');
     release();
     if (window.ScrollTrigger) window.ScrollTrigger.refresh();
     document.dispatchEvent(new CustomEvent('sj:revealed'));
   }
 
   function exit() {
+    html.classList.add('sj-opening'); // the film gives way to the banner, if there is one
     if (!gsap || reduced) {
       loader.style.transition = 'opacity .4s ease';
       loader.style.opacity = '0';
@@ -223,7 +230,8 @@
   var media = [].slice.call(root.querySelectorAll('.dh__media'));
   // the first story's other films show at once on desktop (inside the loader
   // window too); a phone shows the first film only and never fetches theirs
-  if (media[0]) [].forEach.call(media[0].querySelectorAll('video[data-poster]'), function (x) {
+  var FIRST = media[0] && media[0].classList.contains('dh__media--banner') ? 1 : 0; // a banner goes before the films
+  if (media[FIRST]) [].forEach.call(media[FIRST].querySelectorAll('video[data-poster]'), function (x) {
     if (getComputedStyle(x).display !== 'none') x.setAttribute('poster', x.getAttribute('data-poster'));
   });
   var slides = [].slice.call(root.querySelectorAll('.dh__slide'));
@@ -285,12 +293,14 @@
   // itself, then the first film starts, and the next story's film is fetched
   // once this one plays (on a phone the films took the bandwidth and the
   // still arrived ~10 s in).
-  var first = film(0), started = false;
+  var first = film(FIRST), started = false;
   function startFirst() {
     if (started) return;
     started = true;
+    // under a banner with no loader to play in, the first film only gets ready
+    if (FIRST && !document.querySelector('.sj-loader')) { ahead(FIRST); return; }
     play(first);
-    var next = function () { ahead(1); };
+    var next = function () { ahead(FIRST + 1); };
     if (!first || first.readyState >= 3) next(); else first.addEventListener('playing', next, { once: true });
   }
   var still0 = first && first.getAttribute('poster');
@@ -314,9 +324,14 @@
     });
   }
 
+  // the event popup opens over the first turn: the turn waits for it to close,
+  // so the banner is still there behind it
+  var pop = document.querySelector('.sj-pop');
+  if (pop && 'MutationObserver' in window) new MutationObserver(sync).observe(pop, { attributes: true, attributeFilter: ['open'] });
+
   function sync() {
     if (!prog) return;
-    if (running && inView && !document.hidden) prog.resume(); else prog.pause();
+    if (running && inView && !document.hidden && !(pop && pop.open)) prog.resume(); else prog.pause();
   }
 
   // the line under the story fills; when it is full, the next story
@@ -357,6 +372,8 @@
     var prev = cur;
     cur = n;
     var inM = media[n], outM = media[prev], tIn = slides[n], tOut = slides[prev];
+    var isBanner = !!FIRST && n === 0;
+    root.classList.toggle('is-banner', isBanner);
     var v = film(n);
     if (v) { prep(v); try { v.currentTime = parseFloat(v.getAttribute('data-start')) || 0; } catch (e) {} play(v); }
     ahead(n + 1);
@@ -378,8 +395,8 @@
       gsap.to(tOut, { x: -10, autoAlpha: 0, duration: 0.45, ease: 'power2.in', onComplete: function () { tOut.classList.remove('is-active'); gsap.set(tOut, { x: 0 }); } });
       tIn.classList.add('is-active');
       gsap.set(tIn, { autoAlpha: 1, x: 0 });
-      gsap.fromTo(tIn.querySelectorAll('.dh__line > span'), { yPercent: 150 }, { yPercent: 0, duration: 1.15, stagger: 0.09, ease: 'expo.out', delay: 0.35 });
-      gsap.fromTo(tIn.querySelector('.dh-btn'), { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.9, ease: 'expo.out', delay: 0.6 });
+      if (!isBanner) gsap.fromTo(tIn.querySelectorAll('.dh__line > span'), { yPercent: 150 }, { yPercent: 0, duration: 1.15, stagger: 0.09, ease: 'expo.out', delay: 0.35 });
+      if (!isBanner) gsap.fromTo(tIn.querySelector('.dh-btn'), { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.9, ease: 'expo.out', delay: 0.6 });
     } else {
       outM.classList.remove('is-active');
       inM.classList.add('is-active');
@@ -419,6 +436,7 @@
   function begin() {
     if (running) return;
     running = true;
+    if (FIRST && cur === 0) pause(first); // it played in the loader's window; the banner is over it now
     timer(cur);
   }
   if (window.__sjRevealed || !document.querySelector('.sj-loader')) begin();

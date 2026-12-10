@@ -6342,3 +6342,124 @@ html body [id$="__home-reels"] > section {
   .ft__trio-mid { grid-column: 1 / -1; grid-row: 2; padding-top: 8px; }
   .ft__trio-pic--low { transform: none; }
 }
+
+/* ---- the hero's banner (2026-12-10) ----
+   A picture with its own words takes the first turn, right after the loader.
+   It is shown clean (no wash, no glass cards over it), as tall as the hero
+   less a dark strip at the foot that holds the numbered stories. Its ground
+   runs on past the artwork at the sides, so any width of screen fills and
+   only that ground is trimmed. A phone gets the tall picture. */
+.hero--delta.has-banner {
+  --dh-foot: 120px;
+}
+
+.dh__media--banner {
+  position: absolute;
+  inset: 0;
+  background: #2f2f30;
+}
+
+.dh__media--banner picture {
+  display: block;
+  height: calc(100% - var(--dh-foot));
+}
+
+.dh__media--banner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.has-banner .dh__bg::after,
+.has-banner .dh__cards {
+  transition: opacity 0.6s ease, visibility 0.6s;
+}
+
+.has-banner.is-banner .dh__bg::after {
+  opacity: 0;
+}
+
+.has-banner.is-banner .dh__cards {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* the loader's window plays the first film; as it opens, the banner comes up
+   over the film */
+html.sj-pre .dh__media--banner {
+  opacity: 0;
+  transition: opacity 0.8s ease 0.5s;
+}
+
+html.sj-pre .dh__media--banner + .dh__media {
+  opacity: 1;
+  visibility: inherit;
+}
+
+html.sj-pre .has-banner.is-banner .dh__bg::after {
+  opacity: 1;
+  transition-delay: 0.5s;
+}
+
+html.sj-pre.sj-opening .dh__media--banner {
+  opacity: 1;
+}
+
+html.sj-pre.sj-opening .has-banner.is-banner .dh__bg::after {
+  opacity: 0;
+}
+
+/* four stories along the foot: in four columns without their thumbnails on a
+   tablet, as numbered lines clear of the chat button on a phone */
+@media (max-width: 1080px) {
+  .hero--delta.has-banner {
+    --dh-foot: 100px;
+  }
+
+  .has-banner .dh__tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding-right: 88px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .has-banner .dh__tab {
+    width: 100%;
+  }
+
+  .has-banner .dh__tthumb {
+    display: none;
+  }
+
+  .has-banner .dh__tcopy {
+    gap: 6px;
+  }
+
+  .has-banner .dh__remain {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .hero--delta.has-banner {
+    --dh-foot: 64px;
+  }
+
+  .has-banner .dh__tabs {
+    gap: 12px;
+  }
+
+  .has-banner .dh__tab {
+    padding-bottom: 16px;
+  }
+
+  .has-banner .dh__tcopy span:last-child {
+    display: none;
+  }
+
+  .has-banner .dh__bottom {
+    padding-bottom: 0;
+  }
+}

@@ -16,6 +16,17 @@
         "show_strip": false
       },
       "blocks": {
+        "hero_banner": {
+          "type": "banner",
+          "settings": {
+            "asset": "sj-banner-mumbai-wide.webp",
+            "asset_m": "sj-banner-mumbai-tall.webp",
+            "asset_thumb": "sj-banner-mumbai-thumb.webp",
+            "tab_title": "Shrujan comes\nto Mumbai.",
+            "alt": "A little bit of Kutch. A world of Heritage. Shrujan comes to Mumbai: 17 to 19 December, Kamalnayan Bajaj Hall, Nariman Point.",
+            "ends": "2026-12-19T17:00:00+05:30"
+          }
+        },
         "hero_soof": {
           "type": "story",
           "settings": {
@@ -66,6 +77,7 @@
         }
       },
       "block_order": [
+        "hero_banner",
         "hero_soof",
         "hero_ajrakh",
         "hero_weaving"
