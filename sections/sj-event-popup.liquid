@@ -20,27 +20,27 @@
   if s.image
     assign evt_img = s.image | image_url: width: 1400
   else
-    assign evt_img = 'sj-event-kutch-mumbai.webp' | asset_url
+    assign evt_img = 'sj-event-mumbai-popup.webp' | asset_url
   endif
 -%}
 {%- if show -%}
 <style>
   html:has(.sj-pop[open]){overflow:hidden}
-  .sj-pop{position:fixed;inset:0;margin:auto;width:min(88vw,560px,calc(100svh - 112px));height:fit-content;max-height:none;padding:48px 0 0;border:0;border-radius:var(--radius,7px);background:var(--sj-pop-bg,#f6f1e5);overflow:hidden;outline:none;box-shadow:0 32px 64px -24px rgba(20,14,10,.6)}
+  .sj-pop{position:fixed;inset:0;margin:auto;width:min(88vw,560px,calc(100svh - 112px));height:fit-content;max-height:none;padding:0;border:0;border-radius:var(--radius,7px);background:var(--sj-pop-bg,#bfae92);overflow:hidden;outline:none;box-shadow:0 32px 64px -24px rgba(20,14,10,.6)}
   .sj-pop::backdrop{background:rgba(20,14,10,.72)}
   .sj-pop[open]{animation:sj-pop-in .5s var(--ease-out,ease) both}
   .sj-pop[open]::backdrop{animation:sj-pop-fade .4s linear both}
   @keyframes sj-pop-in{from{opacity:0;transform:translateY(16px) scale(.98)}}
   @keyframes sj-pop-fade{from{opacity:0}}
-  .sj-pop img{display:block;width:100%;height:auto;border-radius:0;box-shadow:none}
-  .sj-pop__x{position:absolute;top:8px;right:8px;width:32px;height:32px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;color:var(--ink,#2b1d19);cursor:pointer;font-size:16px;transition:background-color var(--dur-quick,.25s) var(--ease,ease)}
+  .sj-pop img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 50%;border-radius:0;box-shadow:none}
+  .sj-pop__x{position:absolute;top:12px;right:12px;width:40px;height:40px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:none;box-shadow:none;color:var(--ink,#2b1d19);cursor:pointer;font-size:16px;transition:background-color var(--dur-quick,.25s) var(--ease,ease)}
   .sj-pop__x:hover{background:rgba(43,29,25,.08)}
-  @media (max-width:720px){.sj-pop__x{top:4px;right:4px;width:40px;height:40px}}
+  @media (max-width:720px){.sj-pop__x{top:4px;right:4px}}
   .sj-pop__x:focus-visible{outline:2px solid var(--gold,#b99155);outline-offset:2px}
   @media (prefers-reduced-motion:reduce){.sj-pop[open],.sj-pop[open]::backdrop{animation:none}}
 </style>
 <dialog class="sj-pop" tabindex="-1" style="--sj-pop-bg: {{ s.bg }}" aria-label="{{ s.title | escape }}" data-key="{{ s.key | default: 'event' | handleize }}" data-end="{{ end_s }}">
-  <img data-src="{{ evt_img }}" alt="{{ s.image_alt | escape }}" width="1080" height="1080">
+  <img data-src="{{ evt_img }}" alt="{{ s.image_alt | escape }}" width="1200" height="1200">
   <form method="dialog"><button class="sj-pop__x" aria-label="Close"><i class="sj-i sj-i--x ms" aria-hidden="true"></i></button></form>
 </dialog>
 <script>
@@ -91,10 +91,10 @@
     { "type": "checkbox", "id": "enabled", "label": "Show the event popup", "default": true },
     { "type": "text", "id": "key", "label": "Event name (short)", "info": "Change this for a new event.", "default": "kutch-to-mumbai-2026" },
     { "type": "text", "id": "ends", "label": "Hide after", "info": "Date and time, e.g. 2026-12-19T17:00:00+05:30", "default": "2026-12-19T17:00:00+05:30" },
-    { "type": "image_picker", "id": "image", "label": "Invitation", "info": "Leave empty to use the Kutch, to Mumbai invitation." },
-    { "type": "color", "id": "bg", "label": "Card colour", "info": "Match the invitation's background; the close button sits on a strip of this colour above it.", "default": "#f6f1e5" },
-    { "type": "text", "id": "title", "label": "Popup name (for screen readers)", "default": "Kutch, to Mumbai: Shrujan in Mumbai, 17 to 19 December" },
-    { "type": "text", "id": "image_alt", "label": "Invitation description", "default": "Shrujan invitation: Kutch, to Mumbai. 17 to 19 December at Kamalnayan Bajaj Hall, Mumbai. 17 and 18 December, 11 AM to 7 PM; 19 December, 11 AM to 5 PM." }
+    { "type": "image_picker", "id": "image", "label": "Invitation", "info": "Square, 1200 × 1200 px. Leave empty to use the Mumbai invitation. Keep its top right corner clear for the close button." },
+    { "type": "color", "id": "bg", "label": "Card colour", "info": "Shows for a moment before the invitation does.", "default": "#bfae92" },
+    { "type": "text", "id": "title", "label": "Popup name (for screen readers)", "default": "Shrujan comes to Mumbai, 17 to 19 December" },
+    { "type": "text", "id": "image_alt", "label": "Invitation description", "default": "A little bit of Kutch. A world of Heritage. Shrujan comes to Mumbai: 17 to 19 December, Kamalnayan Bajaj Hall, Nariman Point." }
   ]
 }
 {% endschema %}

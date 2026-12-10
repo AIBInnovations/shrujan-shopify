@@ -9,10 +9,10 @@
   villages, crafts and land, in a strip of captioned photographs that drifts
   and can be dragged.
 
-  A banner (a block) takes the first turn when there is one: the loader
-  still plays the first film, opens onto the banner, and the films follow.
-  Its picture carries its own words, so it is shown clean, with the numbered
-  stories in a strip beneath it. It goes by itself after its "Hide after" time.
+  A banner (a block) takes the first turn when there is one: the first film
+  plays for three seconds after the loader, the banner comes up over it, and
+  the films follow. The title, button, cards and stories stay over it, the
+  first story's. It goes by itself after its "Hide after" time.
 
   Stories and heritage tiles are blocks; with none added, the defaults
   below are shown. Styles and behaviour are the home page layer's
@@ -97,11 +97,11 @@
 {%- assign first_row = rows | first | split: '|' -%}
 {%- comment -%} the first still is what a visitor sees first (the largest paint): fetched early and first {%- endcomment -%}
 <link rel="preload" as="image" href="{{ first_row[1] }}" fetchpriority="high">
-<section class="hero hero--delta{% if ban_n == 1 %} has-banner is-banner{% endif %}" aria-roledescription="carousel" aria-label="{{ h.aria_label | escape }}" data-duration="{{ h.duration }}">
+<section class="hero hero--delta{% if ban_n == 1 %} has-banner is-intro{% endif %}" aria-roledescription="carousel" aria-label="{{ h.aria_label | escape }}" data-duration="{{ h.duration }}">
   <div class="dh__fold">
     <div class="dh__bg" aria-hidden="true">
       {%- if ban_n == 1 %}
-        <div class="dh__media dh__media--banner is-active" {{ ban.shopify_attributes }}><picture><source media="(max-width: 720px), (max-aspect-ratio: 9/10)" srcset="{{ ban_tall }}"><img src="{{ ban_wide }}" alt="{{ bn.alt | escape }}" fetchpriority="high" decoding="async"></picture></div>
+        <div class="dh__media dh__media--banner{% if bn.image == blank %} dh__media--art{% endif %} is-active" {{ ban.shopify_attributes }}><picture><source media="(max-width: 720px), (max-aspect-ratio: 9/10)" srcset="{{ ban_tall }}"><img src="{{ ban_wide }}" alt="{{ bn.alt | escape }}" decoding="async"></picture></div>
       {%- endif -%}
       {%- for r in rows -%}
         {%- assign f = r | split: '|' -%}
@@ -114,16 +114,24 @@
       <div class="dh__top">
         <div class="dh__titles">
           {%- if ban_n == 1 %}
-            <div class="dh__slide is-active" id="dh-slide-1" role="group" aria-roledescription="slide" aria-label="1 of {{ turns }}"><p class="sr-only">{{ bn.alt | escape }}</p></div>
+            {%- assign f = first_row -%}
+            {%- assign lines = f[3] | split: '~' -%}
+            <div class="dh__slide dh__slide--banner is-active" id="dh-slide-1" role="group" aria-roledescription="slide" aria-label="1 of {{ turns }}">
+              <p class="sr-only">{{ bn.alt | escape }}</p>
+              <h1 class="dh__title">{% for l in lines %}<span class="dh__line"><span>{{ l | strip | escape }}</span></span>{% endfor %}</h1>
+              {%- if f[4] != blank -%}
+              <a class="dh-btn" href="{{ f[5] | escape }}"><span class="dh-btn__bg"></span><span class="dh-btn__icon"><span class="dh-btn__ic">{{ arrow }}</span><span class="dh-btn__ic dh-btn__ic--ghost">{{ arrow }}</span></span><span class="dh-btn__label">{{ f[4] | escape }}</span></a>
+              {%- endif -%}
+            </div>
           {%- endif -%}
           {%- for r in rows -%}
             {%- assign n = forloop.index | plus: ban_n -%}
             {%- assign f = r | split: '|' -%}
             {%- assign lines = f[3] | split: '~' -%}
             <div class="dh__slide{% if n == 1 %} is-active{% endif %}" id="dh-slide-{{ n }}" role="group" aria-roledescription="slide" aria-label="{{ n }} of {{ turns }}">
-              {%- if forloop.first %}<h1 class="dh__title">{% else %}<h2 class="dh__title">{% endif -%}
+              {%- if n == 1 %}<h1 class="dh__title">{% else %}<h2 class="dh__title">{% endif -%}
               {%- for l in lines %}<span class="dh__line"><span>{{ l | strip | escape }}</span></span>{% endfor -%}
-              {%- if forloop.first %}</h1>{% else %}</h2>{% endif -%}
+              {%- if n == 1 %}</h1>{% else %}</h2>{% endif -%}
               {%- if f[4] != blank -%}
               <a class="dh-btn" href="{{ f[5] | escape }}"><span class="dh-btn__bg"></span><span class="dh-btn__icon"><span class="dh-btn__ic">{{ arrow }}</span><span class="dh-btn__ic dh-btn__ic--ghost">{{ arrow }}</span></span><span class="dh-btn__label">{{ f[4] | escape }}</span></a>
               {%- endif -%}
@@ -270,7 +278,7 @@
       "name": "Banner",
       "limit": 1,
       "settings": [
-        { "type": "paragraph", "content": "Shown first, as soon as the page loader ends; the films follow. The picture carries its own words." },
+        { "type": "paragraph", "content": "The first film plays for 3 seconds after the page loader, then this banner comes up, then the films." },
         { "type": "image_picker", "id": "image", "label": "Desktop banner", "info": "Wide, 2560 × 1440 px. Leave empty to use the Mumbai banner." },
         { "type": "image_picker", "id": "image_m", "label": "Mobile banner", "info": "Tall, 1080 × 1920 px. Leave empty to use the Mumbai banner." },
         { "type": "text", "id": "asset", "label": "Or desktop theme image file", "default": "sj-banner-mumbai-wide.webp" },

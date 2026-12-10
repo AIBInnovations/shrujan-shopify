@@ -6344,84 +6344,113 @@ html body [id$="__home-reels"] > section {
 }
 
 /* ---- the hero's banner (2026-12-10) ----
-   A picture with its own words takes the first turn, right after the loader.
-   It is shown clean (no wash, no glass cards over it), as tall as the hero
-   less a dark strip at the foot that holds the numbered stories. Its ground
-   runs on past the artwork at the sides, so any width of screen fills and
-   only that ground is trimmed. A phone gets the tall picture. */
-.hero--delta.has-banner {
-  --dh-foot: 120px;
-}
-
+   The first film plays for three seconds, then a banner comes up over it
+   (hero.js, reveal). The title, the button, the glass cards and the stories
+   stay over it, as over the films, on a soft shade of its own. The picture
+   fills the hero; its wall runs on past the artwork at the sides, so any
+   width of screen fills and only that wall is trimmed. A phone gets the tall
+   picture. */
 .dh__media--banner {
   position: absolute;
   inset: 0;
-  background: #2f2f30;
-}
-
-.dh__media--banner picture {
-  display: block;
-  height: calc(100% - var(--dh-foot));
+  background: #c2ae8c;
 }
 
 .dh__media--banner img {
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.has-banner .dh__bg::after,
-.has-banner .dh__cards {
-  transition: opacity 0.6s ease, visibility 0.6s;
+/* the shade: under the title at the left and the stories along the foot */
+.dh__media--banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(24, 17, 11, 0) 80%, rgba(24, 17, 11, 0.62) 92%, rgba(24, 17, 11, 0.74) 100%),
+    radial-gradient(ellipse 50% 78% at 0% 100%, rgba(24, 17, 11, 0.82) 0%, rgba(24, 17, 11, 0.66) 42%, rgba(24, 17, 11, 0.24) 76%, rgba(24, 17, 11, 0) 100%);
+  pointer-events: none;
+}
+
+.has-banner .dh__bg::after {
+  transition: opacity 1s ease;
 }
 
 .has-banner.is-banner .dh__bg::after {
   opacity: 0;
 }
 
-.has-banner.is-banner .dh__cards {
+/* the cards' glass is a little darker over the pale wall, so their words read */
+.has-banner .dh__cell::before {
+  transition: background-color 1s ease;
+}
+
+.has-banner.is-banner .dh__cell::before {
+  background: rgba(22, 15, 7, 0.66);
+}
+
+/* while the first film has its three seconds */
+.is-intro .dh__media--banner {
   opacity: 0;
   visibility: hidden;
 }
 
-/* the loader's window plays the first film; as it opens, the banner comes up
-   over the film */
-html.sj-pre .dh__media--banner {
-  opacity: 0;
-  transition: opacity 0.8s ease 0.5s;
-}
-
-html.sj-pre .dh__media--banner + .dh__media {
+.is-intro .dh__media--banner + .dh__media {
   opacity: 1;
   visibility: inherit;
+  z-index: 2;
 }
 
-html.sj-pre .has-banner.is-banner .dh__bg::after {
-  opacity: 1;
-  transition-delay: 0.5s;
-}
-
-html.sj-pre.sj-opening .dh__media--banner {
-  opacity: 1;
-}
-
-html.sj-pre.sj-opening .has-banner.is-banner .dh__bg::after {
-  opacity: 0;
-}
-
-/* four stories along the foot: in four columns without their thumbnails on a
-   tablet, as numbered lines clear of the chat button on a phone */
-@media (max-width: 1080px) {
+/* Desktop: the picture is placed so that its own words end just left of the
+   cards, and the title stops short of them. The file is the banner (1600 x
+   899) with more wall round it (1700 left, 900 right, 600 above) and 300 more
+   of the coat below, 136 of it on show behind the stories; --s is one of its pixels on screen. */
+@media (min-width: 721px) and (min-aspect-ratio: 9/10) {
   .hero--delta.has-banner {
-    --dh-foot: 100px;
+    --dh-h: max(540px, calc(100svh - var(--header-h, 110px) - var(--offer-h, 0px)));
+    --dh-side: 24px;
+    --s: min(calc(var(--dh-h) / 1105), calc((100vw - var(--dh-side)) / 1370));
   }
 
+  .dh__media--art img {
+    inset: auto;
+    bottom: calc(-164 * var(--s));
+    right: calc(var(--dh-side) - 1030 * var(--s));
+    width: auto;
+    max-width: none;
+    height: calc(1799 * var(--s));
+    object-fit: fill;
+  }
+
+  .dh__slide--banner .dh__title {
+    font-size: max(26px, min(var(--fs-display), calc((100vw - var(--dh-side) - 704 * var(--s) - 48px) / 8.4)));
+  }
+}
+
+@media (min-width: 901px) and (min-aspect-ratio: 9/10) {
+  .hero--delta.has-banner {
+    --dh-side: 440px;
+  }
+}
+
+/* a small laptop or a tablet on its side: the picture sits higher, so its
+   words clear the button and the stories */
+@media (min-width: 901px) and (max-width: 1240px) and (min-aspect-ratio: 9/10) {
+  .dh__media--art img {
+    bottom: 0;
+  }
+}
+
+/* four stories along the foot */
+@media (max-width: 1000px) {
   .has-banner .dh__tabs {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    padding-right: 88px;
     width: 100%;
+    padding-right: 88px;
     box-sizing: border-box;
   }
 
@@ -6442,24 +6471,28 @@ html.sj-pre.sj-opening .has-banner.is-banner .dh__bg::after {
   }
 }
 
+/* a phone: the four titles, each column as wide as its words need, clear of
+   the chat button */
 @media (max-width: 720px) {
-  .hero--delta.has-banner {
-    --dh-foot: 64px;
-  }
-
   .has-banner .dh__tabs {
-    gap: 12px;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: 8px;
   }
 
-  .has-banner .dh__tab {
-    padding-bottom: 16px;
+  .has-banner .dh__tcopy {
+    letter-spacing: 0;
   }
+}
 
-  .has-banner .dh__tcopy span:last-child {
-    display: none;
+@media (max-width: 720px), (max-aspect-ratio: 9/10) {
+  .dh__media--banner::after {
+    background: linear-gradient(180deg, rgba(24, 17, 11, 0) 58%, rgba(24, 17, 11, 0.55) 73%, rgba(24, 17, 11, 0.82) 100%);
   }
+}
 
-  .has-banner .dh__bottom {
-    padding-bottom: 0;
+/* short phones: the title sits higher, so the shade does */
+@media (max-width: 720px) and (max-height: 760px) {
+  .dh__media--banner::after {
+    background: linear-gradient(180deg, rgba(24, 17, 11, 0) 46%, rgba(24, 17, 11, 0.58) 62%, rgba(24, 17, 11, 0.82) 100%);
   }
 }
