@@ -360,8 +360,35 @@
     });
   }
 
-  // the opening: the first film has had its three seconds, and the banner
-  // comes up over it; the title, button and cards stay where they are
+  // the banner's entrance: it is drawn across the film like a wrapper, from the
+  // left, the right, the top or the bottom (chance, never the same side twice
+  // running), no fade. Its frame slides in while the picture inside slides the
+  // other way, so the picture all but stands still as it is uncovered, and the
+  // film is pushed a little the way the frame travels. Transforms only.
+  var lastSide = -1, WIPE = 1.5;
+  function wipe(b, under, done) {
+    var side = Math.floor(Math.random() * 4);
+    if (side === lastSide) side = (side + 1 + Math.floor(Math.random() * 3)) % 4;
+    lastSide = side;
+    var axis = side < 2 ? 'xPercent' : 'yPercent', d = side % 2 ? 1 : -1; // left, right, top, bottom
+    var at = function (n) { var o = {}; o[axis] = n; return o; };
+    var to = function () { var o = at(0); o.duration = WIPE; o.ease = 'power3.inOut'; return o; };
+    var end = to();
+    end.onComplete = function () { gsap.set(under, { xPercent: 0, yPercent: 0 }); done(); };
+    var push = to();
+    push[axis] = -10 * d;
+    gsap.set(b, { autoAlpha: 1, zIndex: 4, xPercent: 0, yPercent: 0, y: 0, scale: 1 });
+    gsap.set(picture, { xPercent: 0, yPercent: 0 });
+    gsap.fromTo(b, at(100 * d), end);
+    gsap.fromTo(picture, at(-86 * d), to());
+    gsap.fromTo(under, at(0), push);
+  }
+  var picture = FIRST ? media[0].querySelector('picture') : null;
+  var bannerLines = FIRST ? slides[0].querySelectorAll('.dh__line > span') : [];
+
+  // the opening: the first film has had its three seconds, and the banner is
+  // drawn over it; the title goes (the banner has its own words), the button
+  // and the cards stay where they are
   function reveal() {
     if (!intro) return;
     var b = media[0], under = media[1], pic = b.querySelector('img');
@@ -372,14 +399,10 @@
     intro = false;
     if (gsap && !reduced) {
       gsap.set(under, { autoAlpha: 1, zIndex: 2 });
-      gsap.fromTo(b, { autoAlpha: 0, scale: 1.06, zIndex: 3 }, {
-        autoAlpha: 1, scale: 1, duration: 1.4, ease: 'power2.out',
-        onComplete: function () {
-          if (cur !== 0) return;
-          gsap.set(b, { zIndex: 2 });
-          gsap.set(under, { autoAlpha: 0, zIndex: 1 });
-          pause(film(1));
-        },
+      gsap.to(bannerLines, { yPercent: -150, duration: 0.6, stagger: 0.05, ease: 'power3.in' });
+      wipe(b, under, function () {
+        gsap.set(under, { autoAlpha: 0, zIndex: 1 });
+        pause(film(1));
       });
     } else pause(film(1));
     root.classList.remove('is-intro');
@@ -402,15 +425,29 @@
       root.classList.remove('is-intro');
     }
     var outV = outM.querySelector('video');
-    root.classList.toggle('is-banner', FIRST === 1 && n === 0);
+    var toBanner = FIRST === 1 && n === 0;
+    root.classList.toggle('is-banner', toBanner);
     var v = film(n);
     if (v) { prep(v); try { v.currentTime = parseFloat(v.getAttribute('data-start')) || 0; } catch (e) {} play(v); }
     ahead(n + 1);
     if (gsap && !reduced) {
       gsap.killTweensOf([inM, outM, tIn, tOut]);
-      media.forEach(function (m) { if (m !== inM && m !== outM) { m.classList.remove('is-active'); gsap.set(m, { autoAlpha: 0, zIndex: 1 }); } });
+      if (FIRST) {
+        // a banner still on its way in is simply there
+        gsap.killTweensOf(media, 'xPercent,yPercent');
+        gsap.killTweensOf([picture].concat([].slice.call(bannerLines)));
+        gsap.set(media.concat(picture), { xPercent: 0, yPercent: 0 });
+        if (outM === media[0]) gsap.set(outM, { zIndex: 2 });
+      }
+      media.forEach(function (m) { if (m !== inM && m !== outM) { m.classList.remove('is-active'); gsap.set(m, { autoAlpha: 0, zIndex: 1 }); pause(m.querySelector('video')); } });
       inM.classList.add('is-active');
-      if (inM !== outM) {
+      if (toBanner) {
+        wipe(inM, outM, function () {
+          outM.classList.remove('is-active');
+          gsap.set(outM, { autoAlpha: 0, zIndex: 1 });
+          pause(outV);
+        });
+      } else if (inM !== outM) {
       gsap.set(inM, { zIndex: 3, autoAlpha: 0, scale: 1.12, y: 0 });
       gsap.to(inM, { autoAlpha: 1, scale: 1, duration: 1.6, ease: 'expo.out' });
       gsap.to(outM, {
@@ -426,7 +463,8 @@
       gsap.to(tOut, { x: -10, autoAlpha: 0, duration: 0.45, ease: 'power2.in', onComplete: function () { tOut.classList.remove('is-active'); gsap.set(tOut, { x: 0 }); } });
       tIn.classList.add('is-active');
       gsap.set(tIn, { autoAlpha: 1, x: 0 });
-      gsap.fromTo(tIn.querySelectorAll('.dh__line > span'), { yPercent: 150 }, { yPercent: 0, duration: 1.15, stagger: 0.09, ease: 'expo.out', delay: 0.35 });
+      if (toBanner) gsap.set(bannerLines, { yPercent: -150 });
+      else gsap.fromTo(tIn.querySelectorAll('.dh__line > span'), { yPercent: 150 }, { yPercent: 0, duration: 1.15, stagger: 0.09, ease: 'expo.out', delay: 0.35 });
       gsap.fromTo(tIn.querySelector('.dh-btn'), { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.9, ease: 'expo.out', delay: 0.6 });
     } else {
       outM.classList.remove('is-active');

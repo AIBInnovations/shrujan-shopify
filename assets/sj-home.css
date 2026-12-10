@@ -6344,9 +6344,10 @@ html body [id$="__home-reels"] > section {
 }
 
 /* ---- the hero's banner (2026-12-10) ----
-   The first film plays for three seconds, then a banner comes up over it
-   (hero.js, reveal). The title, the button, the glass cards and the stories
-   stay over it, as over the films, on a soft shade of its own. The picture
+   The first film plays for three seconds, then a banner is drawn across it
+   from one side or another (sj-home.js, wipe). The title goes, as the banner
+   has its own words; the button, the glass cards and the stories stay over
+   it, the stories on a soft shade. The picture
    fills the hero; its wall runs on past the artwork at the sides, so any
    width of screen fills and only that wall is trimmed. A phone gets the tall
    picture. */
@@ -6354,6 +6355,11 @@ html body [id$="__home-reels"] > section {
   position: absolute;
   inset: 0;
   background: #c2ae8c;
+}
+
+.dh__media--banner picture {
+  position: absolute;
+  inset: 0;
 }
 
 .dh__media--banner img {
@@ -6364,23 +6370,34 @@ html body [id$="__home-reels"] > section {
   object-fit: cover;
 }
 
-/* the shade: under the title at the left and the stories along the foot */
-.dh__media--banner::after {
+/* the shade, under the stories along the foot; it belongs to the picture, so
+   it is uncovered with it */
+.dh__media--banner picture::after {
   content: '';
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(180deg, rgba(24, 17, 11, 0) 80%, rgba(24, 17, 11, 0.62) 92%, rgba(24, 17, 11, 0.74) 100%),
-    radial-gradient(ellipse 50% 78% at 0% 100%, rgba(24, 17, 11, 0.82) 0%, rgba(24, 17, 11, 0.66) 42%, rgba(24, 17, 11, 0.24) 76%, rgba(24, 17, 11, 0) 100%);
+  background: linear-gradient(180deg, rgba(24, 17, 11, 0) 78%, rgba(24, 17, 11, 0.6) 91%, rgba(24, 17, 11, 0.74) 100%);
   pointer-events: none;
+}
+
+/* once the banner is up, the title over it goes */
+.has-banner.is-banner .dh__slide--banner .dh__title {
+  visibility: hidden;
+  transition: visibility 0s 0.7s;
+}
+
+.has-banner.is-banner .dh__media--banner {
+  z-index: 4;
 }
 
 .has-banner .dh__bg::after {
   transition: opacity 1s ease;
 }
 
+/* the films' wash goes only after the banner has covered the film */
 .has-banner.is-banner .dh__bg::after {
   opacity: 0;
+  transition: opacity 0.2s linear 1.5s;
 }
 
 /* the cards' glass is a little darker over the pale wall, so their words read */
@@ -6405,7 +6422,7 @@ html body [id$="__home-reels"] > section {
 }
 
 /* Desktop: the picture is placed so that its own words end just left of the
-   cards, and the title stops short of them. The file is the banner (1600 x
+   cards. The file is the banner (1600 x
    899) with more wall round it (1700 left, 900 right, 600 above) and 300 more
    of the coat below, 136 of it on show behind the stories; --s is one of its pixels on screen. */
 @media (min-width: 721px) and (min-aspect-ratio: 9/10) {
@@ -6423,10 +6440,6 @@ html body [id$="__home-reels"] > section {
     max-width: none;
     height: calc(1799 * var(--s));
     object-fit: fill;
-  }
-
-  .dh__slide--banner .dh__title {
-    font-size: max(26px, min(var(--fs-display), calc((100vw - var(--dh-side) - 704 * var(--s) - 48px) / 8.4)));
   }
 }
 
@@ -6485,14 +6498,7 @@ html body [id$="__home-reels"] > section {
 }
 
 @media (max-width: 720px), (max-aspect-ratio: 9/10) {
-  .dh__media--banner::after {
-    background: linear-gradient(180deg, rgba(24, 17, 11, 0) 58%, rgba(24, 17, 11, 0.55) 73%, rgba(24, 17, 11, 0.82) 100%);
-  }
-}
-
-/* short phones: the title sits higher, so the shade does */
-@media (max-width: 720px) and (max-height: 760px) {
-  .dh__media--banner::after {
-    background: linear-gradient(180deg, rgba(24, 17, 11, 0) 46%, rgba(24, 17, 11, 0.58) 62%, rgba(24, 17, 11, 0.82) 100%);
+  .dh__media--banner picture::after {
+    background: linear-gradient(180deg, rgba(24, 17, 11, 0) 70%, rgba(24, 17, 11, 0.62) 87%, rgba(24, 17, 11, 0.8) 100%);
   }
 }
